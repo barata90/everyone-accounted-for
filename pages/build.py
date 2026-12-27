@@ -8,7 +8,23 @@ import sys
 
 from . import words
 
-PAGES = ["start", "check", "build_page", "desk", "privacy", "training", "skills", "tests_page", "better", "calendar_page", "systems", "nusabi_page", "downloads", "method", "missing"]
+PAGES = [
+    "start",
+    "check",
+    "build_page",
+    "desk",
+    "privacy",
+    "training",
+    "skills",
+    "tests_page",
+    "better",
+    "calendar_page",
+    "systems",
+    "nusabi_page",
+    "downloads",
+    "method",
+    "missing",
+]
 
 
 def main(names: list[str]) -> None:

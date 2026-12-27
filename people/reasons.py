@@ -96,6 +96,7 @@ def run(months: list[str] | None = None, store=STORE, say=print) -> duckdb.DuckD
     con = duckdb.connect(str(store))
     con.execute("set memory_limit='10GB'")
     con.execute("set preserve_insertion_order=false")
+    con.execute("set enable_progress_bar=false")
     load(con, months)
     for people, records, why in (("gone", "leaving", "gone_why"), ("fresh", "joining", "fresh_why")):
         for i, (shift, key) in enumerate(RECORD_ROUNDS):
@@ -112,5 +113,8 @@ def run(months: list[str] | None = None, store=STORE, say=print) -> duckdb.DuckD
         from gone g left join gone_why using (id) group by all""")
     con.execute(f"""create or replace table came as select g.mi, g.u, g.ag, {FRESH_WORDS} why, count(*)::int n
         from fresh g left join fresh_why using (id) group by all""")
+    traced = sorted(p.stem[5:] for p in FOLDER.glob("done_*")) if months is None else months
+    con.execute(f"""create or replace table links as select {NUMBER} mi, ua, ub, aa, ab, n, grade_changed, job_changed
+        from read_parquet({[f"{FOLDER}/links_{m}.parquet" for m in traced]})""")
     say(f"reasons found, {time.time() - start:.0f} s")
     return con

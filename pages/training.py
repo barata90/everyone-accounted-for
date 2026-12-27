@@ -67,8 +67,14 @@ TASKS = [
 
 def write():
     ls = lessons()
-    (DATA / "training.json").write_text(json.dumps({"lessons": ls, "quiz": QUIZ, "answers": ANSWERS, "days": [{"name": a, "goal": b, "steps": c, "done": d} for a, b, c, d in DAYS], "tasks": TASKS}, ensure_ascii=False))
-    months = "".join(f'<li><button type="button" data-l="{i}" aria-pressed="{str(i == 0).lower()}"><i class="tag c-{x["color"]}"></i>{x["name"]}</button></li>' for i, x in enumerate(ls))
+    (DATA / "training.json").write_text(
+        json.dumps(
+            {"lessons": ls, "quiz": QUIZ, "answers": ANSWERS, "days": [{"name": a, "goal": b, "steps": c, "done": d} for a, b, c, d in DAYS], "tasks": TASKS}, ensure_ascii=False
+        )
+    )
+    months = "".join(
+        f'<li><button type="button" data-l="{i}" aria-pressed="{str(i == 0).lower()}"><i class="tag c-{x["color"]}"></i>{x["name"]}</button></li>' for i, x in enumerate(ls)
+    )
     body = f"""<div class="wrap intro"><h1>Six reasons why two headcounts differ</h1><p class="lead">Every reporting team hears this question. Learn the six reasons with real months, practise on eight cases, and use the plan for the first 30 days of a new colleague.</p></div>
 <div class="wrap lesson"><ol id="lessons" class="steps">{months}</ol><div class="with-answer"><div><p id="lesson-real" class="lead" style="font-size:20px"></p><div id="lesson-chart" style="margin-top:20px"></div><p id="lesson-bar" class="said" aria-live="polite"></p></div><div class="answer move" id="said" aria-live="polite"><h2>&nbsp;</h2></div></div></div>
 
@@ -85,4 +91,12 @@ def write():
 .days{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 30px}.days ul{list-style:none;margin:14px 0}.days li{margin:0}.days label{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:8px 0;cursor:pointer;line-height:1.4;font-size:16.5px}.days .goal{font-weight:600;margin-top:4px}.days .done{padding-top:12px;border-top:2px solid var(--ink);font-size:16px}
 #tasks .gap td{background:var(--miss-soft)}
 @media(max-width:1000px){.days{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.quiz{grid-template-columns:1fr}}@media(max-width:560px){.days,.steps{grid-template-columns:1fr}.quiz{padding:20px 18px}}"""
-    page("training", "Training: six reasons why two headcounts differ", "Real months, a practice quiz, a plan for the first 30 days and a cover plan for a reporting team.", body, "/training", ["training"], style=style)
+    page(
+        "training",
+        "Training: six reasons why two headcounts differ",
+        "Real months, a practice quiz, a plan for the first 30 days and a cover plan for a reporting team.",
+        body,
+        "/training",
+        ["training"],
+        style=style,
+    )

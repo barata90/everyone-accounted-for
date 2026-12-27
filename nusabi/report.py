@@ -208,17 +208,19 @@ class Report:
         can = (r["Eligible people"] / r["Permanent people"]).tolist()
         year = [str(y) for y in range(2012, 2027)]
         recent = self.frames["months"]["Month name"].tolist()[-14:]
+
         def month(id_, at, first="Sep 2026"):
             return visual(
-                    id_,
-                    "slicer",
-                    at,
-                    "Month",
-                    {"slicerMode": "dropdown", "singleSelect": True, "required": True, "sort": "axisDesc"},
-                    selection=[first],
-                    field=col("months", "Month name"),
-                    filters=[since(f"{id_}f", "months", "Month", f"{self.first[:4]}-{self.first[4:]}-01")],
-                )
+                id_,
+                "slicer",
+                at,
+                "Month",
+                {"slicerMode": "dropdown", "singleSelect": True, "required": True, "sort": "axisDesc"},
+                selection=[first],
+                field=col("months", "Month name"),
+                filters=[since(f"{id_}f", "months", "Month", f"{self.first[:4]}-{self.first[4:]}-01")],
+            )
+
         dept = lambda id_, at: visual(id_, "slicer", at, "Department", {"slicerMode": "dropdown"}, field=col("departments", "Department"))  # noqa: E731
         return [
             {"id": "summary", "name": "Summary", "visuals": [

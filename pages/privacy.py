@@ -14,7 +14,11 @@ def write():
     mark = {"y": "Yes", "g": "As a group", "n": "No"}
     head = "".join(f'<th scope="col">{r}</th>' for r in ROLES)
     rows = "".join(
-        f'<tr><th scope="row">{field}</th>' + "".join(f'<td class="m-{a}" data-a="{a}" data-r="{r}" data-f="{field.lower()}" data-w="{w}" tabindex="0">{mark[a]}</td>' for a, r, w in zip(marks, ROLES, why, strict=True)) + "</tr>"
+        f'<tr><th scope="row">{field}</th>'
+        + "".join(
+            f'<td class="m-{a}" data-a="{a}" data-r="{r}" data-f="{field.lower()}" data-w="{w}" tabindex="0">{mark[a]}</td>' for a, r, w in zip(marks, ROLES, why, strict=True)
+        )
+        + "</tr>"
         for field, marks, why in DATA
     )
     checks = [
@@ -47,4 +51,12 @@ def write():
 #matrix th[scope=row]{font-weight:600;min-width:170px}#matrix td{cursor:pointer;white-space:nowrap;padding:11px 14px 11px 0}#matrix td::before{content:'';display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:3px;vertical-align:-1px}#matrix .m-y::before{background:var(--in)}#matrix .m-g::before{background:linear-gradient(90deg,var(--in) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--in)}#matrix .m-n::before{box-shadow:inset 0 0 0 1.5px var(--ink-3)}#matrix td:hover,#matrix td.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .cases{list-style:none;margin-top:18px;border-top:2px solid var(--ink)}.cases li{padding:20px 0;border-bottom:1px solid var(--line-2)}.cases li>p:first-child{font-size:19px;font-weight:560;max-width:80ch;margin-bottom:12px}.cases .verdict{max-width:92ch}
 .before{margin:16px 0 0 22px}.before li{padding:7px 0 7px 6px}"""
-    page("privacy", "Privacy: a file without names can still point to one person", "See how few facts are enough to find a person, why one hidden number is not hidden, and decide on seven real-life requests.", body, "/privacy", ["privacy"], style=style)
+    page(
+        "privacy",
+        "Privacy: a file without names can still point to one person",
+        "See how few facts are enough to find a person, why one hidden number is not hidden, and decide on seven real-life requests.",
+        body,
+        "/privacy",
+        ["privacy"],
+        style=style,
+    )

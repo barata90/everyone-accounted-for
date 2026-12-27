@@ -1,9 +1,17 @@
 from .shell import code, load, n, page, table
 
+
 def write():
     c = load("checks")
     word = {"publish": '<span class="pill ok">Publish</span>', "note": '<span class="pill note">Note</span>', "hold": '<span class="pill hold">Stop</span>'}
-    names = {"adds_up": "the sum was off", "emptied": "units lost many people", "records": "leaving records were missing", "twice": "people were counted twice", "codes": "unknown unit codes", "fields": "fields were empty"}
+    names = {
+        "adds_up": "the sum was off",
+        "emptied": "units lost many people",
+        "records": "leaving records were missing",
+        "twice": "people were counted twice",
+        "codes": "unknown unit codes",
+        "fields": "fields were empty",
+    }
     later = {
         "202509": "Not corrected. The gap closed one month later: most people who left had their last day on 30 September.",
         "202510": "The other side of September. Together the two months add up.",
@@ -15,7 +23,13 @@ def write():
     }
     label = lambda m: f"{['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(m[4:]) - 1]} {m[:4]}"  # noqa: E731
     rows = [
-        [f'<button type="button" class="link nowrap" data-jump="{r["month"]}">{label(r["month"])}</button>', n(r["head"]), word[r["decision"]], ", ".join(names[f["check"]] for f in r["found"]).capitalize() or "Nothing", later.get(r["month"], "")]
+        [
+            f'<button type="button" class="link nowrap" data-jump="{r["month"]}">{label(r["month"])}</button>',
+            n(r["head"]),
+            word[r["decision"]],
+            ", ".join(names[f["check"]] for f in r["found"]).capitalize() or "Nothing",
+            later.get(r["month"], ""),
+        ]
         for r in c["first"]
     ]
     body = f"""<div class="wrap intro"><h1>Does this month add up?</h1><p class="lead">Choose a month since July 2011, a department or a unit. The page shows where every person went, decides whether the number can go out, and writes the note and the question to the unit.</p></div>
@@ -42,4 +56,12 @@ def write():
 .checks{list-style:none;border-top:2px solid var(--ink)}.checks li{border-bottom:1px solid var(--line-2)}.checks button{display:grid;grid-template-columns:74px 1fr;gap:16px;width:100%;padding:14px 8px;border:0;background:none;text-align:left;cursor:pointer;line-height:1.42}.checks button:hover{background:rgb(255 255 255/.7)}.checks button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:8px}.checks .pill{justify-self:start;align-self:start}.pill.hold{background:var(--miss);color:#fff}.checks .pill.ok{background:var(--in-soft)}
 .nowrap{white-space:nowrap}td small{color:var(--ink-3);font-size:15px}
 @media(max-width:640px){.choices .field{flex:1 1 100%}.tight-row select{flex:1}}"""
-    page("check", "Headcount check: does this month add up?", "Choose a month and a unit. See where every person went, whether the number can be published, and the text for the note.", body, "/check", ["check"], style=style)
+    page(
+        "check",
+        "Headcount check: does this month add up?",
+        "Choose a month and a unit. See where every person went, whether the number can be published, and the text for the note.",
+        body,
+        "/check",
+        ["check"],
+        style=style,
+    )

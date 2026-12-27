@@ -24,4 +24,12 @@ def write():
 .grid thead th{vertical-align:bottom}.cross{font-size:15.5px}.cross th.r{padding-left:10px;padding-right:10px;max-width:130px}.cross td.r{padding:9px 10px}#result[aria-busy]{opacity:.55}
 .tabs{display:flex;flex-wrap:wrap;gap:4px}.tabs button{padding:11px 18px;border:0;border-radius:10px 10px 0 0;background:none;font-weight:600;cursor:pointer}.tabs button[aria-selected=true]{background:#fff}.panel{padding:16px 22px 20px;background:#fff;border-radius:0 12px 12px 12px;max-width:980px}.panel pre{background:none;padding:6px 0;white-space:pre-wrap}.panel th{width:240px;border-bottom:1px solid var(--line);font-weight:600}
 @media(max-width:640px){.askbar{flex-wrap:wrap}.askbar .btn{flex:1}.zones .field{flex:1 1 42%}.grid .bar{width:30%}.grid th[scope=row]{max-width:150px;font-size:15px}}"""
-    page("build", "Build a report from two million real staff records", "Ask in plain English or choose the fields. The report is counted in your browser, explained in words, and written for Workday, Power BI and SQL.", body, "/build", ["build"], style=style)
+    page(
+        "build",
+        "Build a report from two million real staff records",
+        "Ask in plain English or choose the fields. The report is counted in your browser, explained in words, and written for Workday, Power BI and SQL.",
+        body,
+        "/build",
+        ["build"],
+        style=style,
+    )

@@ -23,4 +23,12 @@ def write():
 <section><div class="wrap"><h2>How I run a shared queue</h2><dl class="rules"><div><dt>One owner for every case</dt><dd>The owner may ask others for help, but does not hand the case over. The requester knows one name.</dd></div><div><dt>A first reply on the same day</dt><dd>What we understood, what happens next, and when. Even if the solution takes a week.</dd></div><div><dt>Ten minutes every morning</dt><dd>The team looks at the first ten cases of the list together. Who is stuck says so, and somebody helps at once.</dd></div><div><dt>The same question three times becomes a guide</dt><dd>One page, with a picture. The next answer is a link, and new colleagues learn from it.</dd></div><div><dt>Once a month, the numbers</dt><dd>Share in time, cases that were handed over, questions that came back. Shown to the team first, not used to compare people.</dd></div></dl>
 <p class="note" style="margin-top:20px">The rule and its test are in {code("people/cases.py")}.</p></div></section>"""
     style = """#list td{vertical-align:middle}.rules{margin-top:22px;border-top:2px solid var(--ink)}.rules div{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:6px 36px;padding:16px 0;border-bottom:1px solid var(--line-2)}.rules dt{font-weight:680;font-size:19px}@media(max-width:640px){.rules div{grid-template-columns:1fr}}.pill.hold{background:var(--miss);color:#fff}"""
-    page("desk", "Question desk: which question comes first this morning?", "A list of the cases that are in danger, the reason, the next step and the first reply. Tested on 24,918 real cases.", body, "/desk", ["desk"], style=style)
+    page(
+        "desk",
+        "Question desk: which question comes first this morning?",
+        "A list of the cases that are in danger, the reason, the next step and the first reply. Tested on 24,918 real cases.",
+        body,
+        "/desk",
+        ["desk"],
+        style=style,
+    )

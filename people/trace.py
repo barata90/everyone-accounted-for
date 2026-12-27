@@ -43,6 +43,7 @@ def connect(memory: str = "10GB") -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
     con.execute(f"set memory_limit='{memory}'")
     con.execute("set preserve_insertion_order=false")
+    con.execute("set enable_progress_bar=false")
     return con
 
 

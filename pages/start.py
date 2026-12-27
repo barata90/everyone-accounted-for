@@ -41,7 +41,8 @@ def write():
         ),
     ]
     found = "".join(
-        f'<li><button type="button" data-find aria-expanded="false" aria-controls="find{k}"><b>{t}</b></button><div id="find{k}" hidden><div class="two"><div><p>{why}</p><p class="do">{do}</p></div><div class="mini"><p class="mini-said" aria-live="polite"></p><div class="mini-chart"></div></div></div></div></li>' for k, (t, why, do) in enumerate(finds)
+        f'<li><button type="button" data-find aria-expanded="false" aria-controls="find{k}"><b>{t}</b></button><div id="find{k}" hidden><div class="two"><div><p>{why}</p><p class="do">{do}</p></div><div class="mini"><p class="mini-said" aria-live="polite"></p><div class="mini-chart"></div></div></div></div></li>'
+        for k, (t, why, do) in enumerate(finds)
     )
     inside = [
         ("Headcount check", "/check", "Any month since 2011, any unit: where every person went, and whether the number can go out."),
@@ -102,4 +103,13 @@ def write():
 .finds{list-style:none;margin-top:26px;border-top:2px solid var(--ink)}.finds li{border-bottom:1px solid var(--line-2)}.finds button{display:flex;width:100%;justify-content:space-between;gap:20px;align-items:center;padding:19px 0;border:0;background:none;text-align:left;cursor:pointer;font-size:clamp(19px,1.8vw,23px);line-height:1.25}.finds button b{font-weight:690}
 .finds button::after{content:'';flex:none;width:12px;height:12px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px)}.finds button[aria-expanded=true]::after{transform:rotate(225deg) translate(-3px,-3px)}.finds li>div{padding:0 0 28px}.mini-said{min-height:3.2em;font-weight:620;padding-left:6px}.finds .do{margin-top:10px;font-weight:640}
 @media(max-width:900px){.hero-two{grid-template-columns:1fr}}@media(max-width:719px){#crowd button span{max-width:none!important}}"""
-    page("index", "Everyone Accounted For: a reason for every person in a headcount", "A monthly headcount of two million people was wrong by 15,624. See where every person went, and use the same check on your own reports.", body, "/", ["start"], True, style)
+    page(
+        "index",
+        "Everyone Accounted For: a reason for every person in a headcount",
+        "A monthly headcount of two million people was wrong by 15,624. See where every person went, and use the same check on your own reports.",
+        body,
+        "/",
+        ["start"],
+        True,
+        style,
+    )

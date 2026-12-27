@@ -11,4 +11,12 @@ def write():
 <div><h3>Also tested with every change</h3><p style="margin-top:8px">The same rules run by machine whenever the code changes: the reading of questions, the rule for small groups, the balance of every month, the Power BI model with Microsoft's own library, and every page of this site on three screen sizes. The results are public: {code(".github/workflows/checks.yml", "the list of checks")}.</p><p style="margin-top:12px"><a href="/files/test-script.xlsx">The test script as an Excel file</a>, with an empty version for the next report.</p></div></div></section>"""
     style = """.faults{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}.faults legend{font-weight:640;margin-bottom:10px}.faults label{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1.5px solid var(--line-2);border-radius:10px;cursor:pointer;font-weight:540;font-size:16.5px}.faults label:has(:checked){border-color:var(--ink);background:var(--peach-2)}
 #tests small{color:var(--ink-3);font-size:15px}#tests td:nth-child(3),#tests td:nth-child(4){max-width:200px;font-size:16px}.pill.stop{background:var(--miss);color:#fff}.hand{list-style:none;margin-top:18px;border-top:2px solid var(--ink)}.hand li{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line-2)}.hand b{font-weight:640}.hand p{font-size:16px;color:var(--ink-2);margin-top:3px}@media(max-width:640px){.hand li{grid-template-columns:1fr}}"""
-    page("tests", "Tests before release: break it on purpose", "Seventeen tests for a report on two million real records, run in your browser. Add a fault and see which test finds it.", body, "/tests", ["tests"], style=style)
+    page(
+        "tests",
+        "Tests before release: break it on purpose",
+        "Seventeen tests for a report on two million real records, run in your browser. Add a fault and see which test finds it.",
+        body,
+        "/tests",
+        ["tests"],
+        style=style,
+    )
