@@ -10,7 +10,7 @@ from .counts import counts
 from .nusabi_asked import ADS, COMPARED, PAGES, READ, asked
 from .shell import esc, hint, n, page, pic
 
-NUSABI, SOURCE = "https://nusabi.vercel.app", "https://github.com/barata90/NusaBI"
+NUSABI, SOURCE = "https://nusabi.vercel.app/?lang=en", "https://github.com/barata90/NusaBI"
 QUESTIONS = [
     {"q": "Why is this number different from last month's?", "pic": "nusabi-walk.webp", "alt": "Every reason as one step between the people at the start and at the end of September 2026", "name": "Headcount walk", "kind": "miss",
      "read": "Read it from top to bottom. The first bar is last month. Every step adds or takes away one group, and the last bar is this month.", "care": "The steps are small next to two million people. So the scale starts just below the smallest number, and a cut in the full bars says so.", "use": "Use it for every number that is compared with the month before."},
@@ -129,7 +129,7 @@ def write():
     } use charts that Power BI does not have. NusaBI understands {about["functions"]} functions of the formula language that Power BI uses.</p>
 <label class="field" style="max-width:420px">Number<select id="m-pick">{options}</select></label><p id="m-why" class="said" aria-live="polite" style="margin-top:20px"></p>
 <div class="two" style="margin-top:18px"><div><h3>In NusaBI</h3><pre class="wrapped" id="m-nusabi"></pre></div><div><h3>In Power BI</h3><pre class="wrapped" id="m-bi"></pre></div></div>
-<p style="margin-top:18px"><a href="/files/power-bi-project.zip">Download the Power BI project</a>. It opens in Power BI Desktop and reads its data from this site.</p></div></section>
+<p style="margin-top:18px"><a href="/files/power-bi-project.zip">Download the Power BI project</a>. It is made for Power BI Desktop and reads its data from this site. Microsoft's own library reads the model without an error.</p></div></section>
 
 <section><div class="wrap two"><div><h2>How it is made</h2><p style="margin-top:12px">TypeScript and React for the screens. My own translator turns each formula into database language, and DuckDB calculates it inside the browser.</p><p style="margin-top:12px">Today it has {
         about["visuals"]
