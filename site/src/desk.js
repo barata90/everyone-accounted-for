@@ -6,7 +6,7 @@ import { $, $$, answer, copy, esc, hours, n, one, pct, people } from './lib/say.
 const said = $('#said');
 const days = D.days.map((d) => d.day);
 const long = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const s = { day: 9, list: 'top', pick: 0, open: false };
+const s = { day: 0, list: 'top', pick: 0, open: false };
 // what the columns of a case mean
 const K = { id: 0, opened: 1, age: 2, state: 3, moves: 4, team: 5, category: 6, position: 7, record: 8, score: 9, late: 10, took: 11, nobody: 12 };
 const avg = D.test.average;

@@ -263,7 +263,7 @@ class Report:
                 dept("w_dept", (0, 5, 8, 4)),
                 visual("w_span", "card", (8, 5, 8, 4), None, values=m("span")),
                 visual("w_man", "card", (16, 5, 8, 4), None, values=m("managers")),
-                visual("w_age", "pyramid", (0, 9, 14, 17), f"Age, October 2016 and {self.now}", {"slots": [GREY, JOINED], "next": "Click a department first. The shape is very different between them."}, axis=col("ages", "Age"), values=m("age_ago"), y=m("age_now"), filters=[only("fw1", "ages", "Age", *AGE)]),
+                visual("w_age", "pyramid", (0, 9, 14, 17), "Age, October 2016 and October 2026", {"slots": [GREY, JOINED], "next": "Click a department first. The shape is very different between them."}, axis=col("ages", "Age"), values=m("age_ago"), y=m("age_now"), filters=[only("fw1", "ages", "Age", *AGE)]),
                 visual("w_line", "line", (14, 9, 10, 17), "Share of young and older people", {"sort": "axisAsc", "slots": [JOINED, MOVED], "endLabels": True, "subtitle": "Every October."}, axis=col("months", "Year"), values=[m("young"), m("older")], filters=[only("fw2", "months", "Month name", *[f"Oct {y}" for y in range(2011, 2027)])]),
                 visual("w_serv", "column", (0, 26, 12, 12), "Years of service", {"sort": "axisAsc", "dataLabels": False, "slots": [BLUE]}, axis=col("service", "Service"), values=m("service_now")),
                 visual("w_edu", "bar", (12, 26, 12, 12), "Education", {"sort": "axisAsc", "dataLabels": True, "slots": [OLIVE]}, axis=col("education", "Education"), values=m("edu_now")),
@@ -285,7 +285,7 @@ class Report:
             ]},
             {"id": "others", "name": "Compared with others", "visuals": [
                 text("o_text", (0, 0, 24, 5), "People quit the government much less often than other jobs", "Official monthly survey of the U.S. Bureau of Labor Statistics. The same definition for every industry, so the comparison is fair."),
-                visual("o_line", "line", (0, 5, 24, 13), "People who quit in a month", {"sort": "axisAsc", "maxCategories": 400, "endLabels": True, "slots": [GREY, LEFT, JOINED, MOVED], "subtitle": "Share of all jobs. Not adjusted for seasons."}, axis=col("months", "Month"), legend=col("outside", "Industry"), values=m("quit_rate"), filters=[only("fo1", "outside", "Industry", "All private industries", "Federal government", "Professional and business services", "Private education and health")]),
+                visual("o_line", "line", (0, 5, 24, 13), "People who quit in a month", {"sort": "axisAsc", "maxCategories": 400, "endLabels": True, "slots": [GREY, LEFT, JOINED, MOVED], "subtitle": "Share of all jobs. Not adjusted for seasons."}, axis=col("months", "Month name"), legend=col("outside", "Industry"), values=m("quit_rate"), filters=[only("fo1", "outside", "Industry", "All private industries", "Federal government", "Professional and business services", "Private education and health")]),
                 reading("o_say", (0, 18, 24, 5), "The industries, in words", col("outside", "Industry"), m("quit_rate"), "industry", "industries", [since("fo2", "months", "Month", "2025-11-01")], overlap=True),
                 visual("o_bar", "bar", (0, 23, 12, 15), "Quit in a month, average of the last twelve months", {"sort": "valueDesc", "dataLabels": True, "slots": [LEFT]}, axis=col("outside", "Industry"), values=m("quit_rate"), filters=[since("fo3", "months", "Month", "2025-11-01")]),
                 visual("o_hire", "bar", (12, 23, 12, 15), "Hired in a month, average of the last twelve months", {"sort": "valueDesc", "dataLabels": True, "slots": [JOINED]}, axis=col("outside", "Industry"), values=m("hired_rate"), filters=[since("fo4", "months", "Month", "2025-11-01")]),
@@ -304,7 +304,7 @@ class Report:
         ]  # fmt: skip
 
     def words(self):
-        out = {r[0]: f"{r[4]} {r[5]}" for r in REASONS}
+        out = {r[0]: f"{r[4]} What to do: {r[5][0].lower() + r[5][1:]}" for r in REASONS}
         out |= {
             "Headcount": "People at one moment, not a change.",
             "Not explained": "The file changed and no record says why. This is the list to send to the units.",

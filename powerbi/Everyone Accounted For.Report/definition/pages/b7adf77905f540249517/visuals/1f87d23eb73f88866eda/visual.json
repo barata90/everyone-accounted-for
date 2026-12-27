@@ -256,7 +256,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Age, October 2016 and Oct 2026'"
+                  "Value": "'Age, October 2016 and October 2026'"
                 }
               }
             },
@@ -294,7 +294,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Age, October 2016 and Oct 2026'"
+                  "Value": "'Age, October 2016 and October 2026'"
                 }
               }
             }

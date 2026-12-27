@@ -1,0 +1,6 @@
+{
+  "name": "training-slides",
+  "private": true,
+  "type": "module",
+  "dependencies": { "pptxgenjs": "^4.0.1" }
+}

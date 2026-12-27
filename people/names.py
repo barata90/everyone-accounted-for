@@ -26,7 +26,7 @@ SHORT = {
     "ARNG": "Army National Guard", "AFNG": "Air National Guard", "IN01": "Office of the Secretary of the Interior",
     "DD53": "Defense POW/MIA Accounting Agency",
 }  # fmt: skip
-UPPER = {"NASA", "U.S.", "US", "USAF", "DHS", "FBI", "VA", "II", "III", "NOAA", "HQ", "DHA", "IT", "HHS"}
+UPPER = {"NASA", "U.S.", "US", "USAF", "DHS", "FBI", "VA", "II", "III", "NOAA", "HQ", "DHA", "IT", "HHS", "GSA", "FPAC", "JCS", "FMBTS"}
 LOWER = {"of", "the", "and", "for", "in", "to", "on", "at", "by", "under", "or", "with", "from"}
 
 
@@ -46,7 +46,7 @@ def nice(name: str, code: str = "") -> str:
         elif low in LOWER and i:
             words.append(low)
         else:
-            words.append("-".join("/".join(p.capitalize() for p in part.split("/")) for part in w.split("-")))
+            words.append("-".join("/".join(p if p in UPPER else p.capitalize() for p in part.split("/")) for part in w.split("-")))
     return " ".join(words)
 
 
