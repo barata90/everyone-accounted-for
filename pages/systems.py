@@ -8,7 +8,7 @@ import yaml
 from people.paths import DATA, ROOT, SITE
 
 from .counts import counts, flow_tests, word
-from .shell import code, folder, load, n, page, table
+from .shell import code, folder, hint, load, n, page, table
 
 sys.path.insert(0, str(ROOT / "power-platform" / "simulator"))
 sys.path.insert(0, str(ROOT))
@@ -116,10 +116,16 @@ def write():
 
 <section class="tight" id="workday"><div class="wrap"><h2>{
         word(k["reports"]).capitalize()
-    } report designs for Workday</h2><p style="margin:10px 0 22px;max-width:78ch">Each design starts with a question from a reader, not with a data source. Choose one.</p>
+    } report designs for Workday</h2><p style="margin:10px 0 22px;max-width:78ch">Each design starts with a question from a reader, not with a data source.</p>{
+        hint(
+            "Click a design.",
+            "The card gives the reason for this type of report.",
+            ("#reports li:nth-child(2) button", "#reports li:nth-child(4) button", "#reports li:nth-child(6) button"),
+        )
+    }
 <ol class="picks" id="reports">{
         names
-    }</ol><div class="with-answer" style="margin-top:26px"><div><h3 id="r-name"></h3><p id="r-question" class="lead" style="margin-top:6px;font-size:20px"></p><dl class="facts" id="r-facts"></dl></div><div class="answer out" id="r-said" aria-live="polite"><h2>&nbsp;</h2></div></div>
+    }</ol><div class="with-answer" style="margin-top:26px"><div><h3 id="r-name"></h3><p id="r-question" class="lead" style="margin-top:6px;font-size:20px"></p><dl class="facts" id="r-facts"></dl></div><div class="answer out" id="r-said" data-act="Click a design" aria-live="polite"><h2>&nbsp;</h2></div></div>
 <div class="two" style="margin-top:44px"><div><h3>{
         word(k["fields"]).capitalize()
     } calculated fields, each with a test</h3><p style="margin:8px 0 14px">A field may be used only after its test came out as written.</p><label class="field">Field<select id="f-pick">{
@@ -143,7 +149,7 @@ def write():
 
 <section id="release"><div class="wrap"><h2>No number goes out without a person</h2><p style="margin:10px 0 22px;max-width:78ch">This flow runs on every reporting day. Choose what the checks say and what the people answer. The steps come from a real run of the flow file.</p>
 <div class="row" style="gap:14px 26px;align-items:end"><label class="field">The checks say<select id="p-checks"><option>Publish</option><option selected>Publish with a note</option><option value="Hold">Do not publish yet</option></select></label><label class="field" id="w-lead">The reporting lead<select id="p-lead"><option value="Approve">says yes</option><option value="Reject">says no</option><option value="silent" selected>does not answer</option></select></label><label class="field" id="w-deputy">The deputy<select id="p-deputy"><option value="Approve">says yes</option><option value="Reject">says no</option><option value="silent">does not answer</option></select></label></div>
-<div class="with-answer" style="margin-top:26px"><div><ol class="flow" id="p-steps"></ol></div><div><div class="answer in" id="p-said" aria-live="polite"><h2>&nbsp;</h2></div></div></div><div id="p-mail" style="margin-top:22px"></div>
+<div class="with-answer" style="margin-top:26px"><div><ol class="flow" id="p-steps"></ol></div><div><div class="answer in" id="p-said" data-act="Change an answer" aria-live="polite"><h2>&nbsp;</h2></div></div></div><div id="p-mail" style="margin-top:22px"></div>
 <p style="margin-top:22px">{folder("power-platform", "The flows, the form and the lists")} are in the repository as one solution. {
         code("tests/test_flows.py", f"The {tests} tests")
     } cover the days on which something goes wrong: nobody answers, a service is down, or the file of last month is still missing.</p></div></section>

@@ -5,7 +5,7 @@ import json
 from people.paths import DATA, ROOT, SITE
 
 from .counts import counts
-from .shell import code, n, page, pic, table
+from .shell import code, hint, n, page, pic, table
 
 NUSABI, SOURCE = "https://nusabi.vercel.app", "https://github.com/barata90/NusaBI"
 QUESTIONS = [
@@ -49,10 +49,16 @@ def write():
         pic("report.webp", "The dashboard of this site, made with NusaBI: 30,232 people disappeared from the report in September 2026", lazy=False)
     }</a></div></section>
 
-<section><div class="wrap"><h2>New charts for people data</h2><p style="margin:10px 0 22px;max-width:78ch">I added these for this project, because standard charts did not answer the questions that HR teams ask. Choose a question.</p>
+<section><div class="wrap"><h2>New charts for people data</h2><p style="margin:10px 0 22px;max-width:78ch">I added these for this project, because standard charts did not answer the questions that HR teams ask.</p>{
+        hint(
+            "Click a question.",
+            "The picture changes, and the card says how to read it.",
+            ("#questions li:nth-child(2) button", "#questions li:nth-child(4) button", "#questions li:nth-child(6) button"),
+        )
+    }
 <ol class="picks" id="questions">{buttons}</ol><div class="with-answer" style="margin-top:28px"><figure><img class="shot" id="q-pic" src="/img/{QUESTIONS[0]["pic"]}" alt="{
         QUESTIONS[0]["alt"]
-    }" width="1200" height="569"></figure><div class="answer miss" id="q-said" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
+    }" width="1200" height="569"></figure><div class="answer miss" id="q-said" data-act="Click a question" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
 
 <section class="soft" id="formulas"><div class="wrap"><h2>One formula, two tools</h2><p style="margin:10px 0 22px;max-width:78ch">The dashboard exists twice: in NusaBI and as a Power BI project. Both are written from the same {
         k["tables"]

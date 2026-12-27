@@ -120,7 +120,7 @@ function pick(k) {
 }
 
 function hello() {
-  answer(said, { kind: 'miss', title: `Only ${pct((total[0] + total[1]) / all)} have a leaving record`, lines: [`${n(all)} people were in the ${last} report and not in the ${now} report. ${n(total[0] + total[1])} of them left, and a record says so.`, `The other ${n(total[2] + total[3])} are the reason why the usual sum is wrong by 15,624.`], todo: 'Click a group to read who they are and what to do.' });
+  answer(said, { kind: 'miss', title: `Only ${pct((total[0] + total[1]) / all)} have a leaving record`, lines: [`${n(all)} people were in the ${last} report and not in the ${now} report. ${n(total[0] + total[1])} of them left, and a record says so.`, `The other ${n(total[2] + total[3])} are the reason why the usual sum is wrong by 15,624.`]});
 }
 
 plan = layout();

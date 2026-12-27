@@ -58,6 +58,22 @@ h2 + p, h2 + .lead { margin-top: 14px; }
 .foot ul { list-style: none; display: grid; gap: 7px; }
 .foot .fine { grid-column: 1 / -1; max-width: 110ch; padding-top: 22px; border-top: 1px solid #5b4775; color: #d6cae2; font-size: 15px; }
 
+/* signs: what can be clicked, and what happens then */
+.hint { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; margin: 0 0 18px; padding: 10px 14px 10px 12px; border-radius: 12px; background: var(--peach-2); font-size: 16.5px; line-height: 1.35; }
+.peach .hint { background: #fff; }
+.hint { scroll-margin-top: 22px; }
+.hint > svg { width: 30px; height: 30px; flex: none; }
+.hint b { font-weight: 700; }
+.hint .demo { flex: none; margin-left: 4px; background: #fff; }
+.beacon, .demo-hand { position: absolute; z-index: 5; width: 0; height: 0; pointer-events: none; }
+.beacon i { position: absolute; left: -23px; top: -23px; width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--miss); animation: ring 1.7s ease-out infinite; }
+.beacon svg, .demo-hand svg { position: absolute; left: -11px; top: -4px; width: 38px; height: 38px; filter: drop-shadow(0 2px 4px rgb(43 24 64 / 0.35)); }
+.beacon b { position: absolute; left: 32px; top: 1px; padding: 5px 11px 6px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 640; line-height: 1.2; white-space: nowrap; }
+@keyframes ring { from { transform: scale(0.45); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+.demo-hand { z-index: 6; transition: left 0.85s cubic-bezier(0.4, 0, 0.2, 1), top 0.85s cubic-bezier(0.4, 0, 0.2, 1); }
+.demo-hand svg { width: 46px; height: 46px; transition: transform 0.12s; } .demo-hand.press svg { transform: scale(0.8); }
+@media (prefers-reduced-motion: reduce) { .beacon i { animation: none; opacity: 0.8; } .demo-hand { transition: none; } }
+
 /* controls */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 10px 20px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 17px; font-weight: 640; line-height: 1.2; text-decoration: none; cursor: pointer; }
 .btn:hover { background: var(--mist); }
@@ -77,6 +93,12 @@ input[type='checkbox'], input[type='radio'] { width: 20px; height: 20px; accent-
 .answer { position: relative; padding: 46px 26px 24px; border-radius: 16px; background: var(--paper); box-shadow: 0 2px 0 var(--line-2), 0 14px 40px rgb(43 24 64 / 0.13); }
 .answer::before { content: ''; position: absolute; inset: 0 0 auto; height: 14px; border-radius: 16px 16px 0 0; background: var(--band, var(--out)); }
 .answer::after { content: ''; position: absolute; top: 24px; left: 50%; width: 58px; height: 9px; margin-left: -29px; border-radius: 5px; background: var(--slot, #ebe4f0); }
+.answer .auto { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; white-space: nowrap; margin: 0 0 14px; font-size: 15px; font-weight: 620; color: var(--ink-2); }
+.answer .auto svg { width: 18px; height: 18px; flex: none; }
+.answer .state { margin-left: auto; padding: 3px 10px 4px; border-radius: 12px; background: var(--mist); font-size: 14px; font-weight: 560; line-height: 1.25; }
+.answer.told .state { background: var(--peach); color: var(--ink); }
+.answer.told { animation: told 1.3s ease-out; } @keyframes told { from { background: #ffe2c9; } 35% { background: #fff1e4; } to { background: var(--paper); } }
+.answer .self { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--ink-3); }
 .answer h2, .answer h3 { font-size: 23px; font-weight: 720; line-height: 1.22; letter-spacing: -0.01em; }
 .answer p { margin-top: 9px; }
 .answer .do { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 600; }
@@ -129,6 +151,7 @@ tr[aria-selected='true'] td { background: var(--peach-2); box-shadow: inset 0 1p
 /* Parts that a script fills keep their room from the start (pages/space.py), so nothing jumps while a page loads. */
 [style*='--h:']:empty { min-height: var(--h); } tbody[style*='--h:']:empty { display: block; } select[style*='--h:']:empty { min-height: 46px; width: var(--h); }
 @media (max-width: 1080px) {
+  .hint .demo { display: none; }
   [style*='--h:']:empty { min-height: var(--m); } select[style*='--h:']:empty { width: var(--m); }
   .with-answer, .two { grid-template-columns: minmax(0, 1fr); }
   .with-answer > .answer, .with-answer > .side { position: relative; top: auto; }

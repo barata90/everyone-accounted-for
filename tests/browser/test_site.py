@@ -66,6 +66,33 @@ def test_nothing_shuts_a_reader_out(visit, path, width):
     assert found == []
 
 
+@pytest.mark.parametrize("path", [p for p in PAGES if p != "/downloads"])
+def test_every_page_shows_where_to_click(visit, path):
+    """A visitor who only looks would miss the explanations. So a sign, a ring and the card itself say that a click changes the text."""
+    page = visit(path)
+    page.wait_for_timeout(9000 if path == "/build" else 2600)
+    assert page.locator(".hint").count() >= 1
+    assert "Automatic explanation" in page.locator(".answer").first.inner_text()
+    assert "and it changes" in page.locator(".answer .self").first.inner_text()
+    ring = page.locator(".beacon")
+    assert ring.count() == 1 and ring.locator("b").is_visible()
+    before = page.locator(".answer").first.inner_text()
+    page.locator(".hint .demo").first.click()
+    until(page, "(old) => document.querySelector('.answer').innerText !== old", before)
+    assert ring.count() == 0, "the ring stays after the first click"
+    until(page, "document.querySelector('.answer .state').innerText === 'Just changed'")
+    until(page, "[...document.querySelectorAll('.demo')].some((b) => b.innerText === 'Show me again')", seconds=30)
+
+
+def test_a_visitor_can_stop_the_examples(visit):
+    page = visit("/")
+    page.locator(".hint .demo").first.click()
+    until(page, "document.querySelector('.demo').innerText === 'Example 1 of 3'")
+    page.keyboard.press("Escape")
+    until(page, "document.querySelector('.demo').innerText === 'Show me again'", seconds=6)
+    assert page.locator(".demo-hand").count() == 0
+
+
 def test_a_wrong_address_leads_to_all_pages(visit):
     page = visit("/404")
     assert page.locator("main .list a").count() == 8

@@ -1,4 +1,4 @@
-from .shell import code, load, n, page, pct
+from .shell import code, hint, load, n, page, pct
 
 
 def write():
@@ -8,8 +8,9 @@ def write():
     body = f"""<div class="wrap intro"><h1>Which question comes first this morning?</h1><p class="lead">A reporting team answers many questions every day, and some of them are already in danger. This list puts them first, says why, and gives the next step.</p>
 <p class="note" style="margin-top:14px">The cases are real: {n(f["cases"])} requests to an IT service desk, with every step and its time. HR teams do not publish such data, so I use it to test how a shared queue should be handled. The company and the people are anonymous.</p></div>
 <div class="wrap"><div class="row" style="align-items:end;gap:16px 22px"><label class="field">Morning<select id="day"></select></label><div class="row" role="group" aria-label="List"><button type="button" class="btn small" data-list="top" aria-pressed="true">Take these first</button><button type="button" class="btn small" data-list="young" aria-pressed="false">New, and likely to be late</button></div></div></div>
-<section class="tight"><div class="wrap"><p id="day-text" style="font-weight:620"></p><div class="with-answer" style="margin-top:14px"><div><div class="scroll"><table id="list" class="folds brief"></table></div><div class="row" style="margin-top:16px"><button type="button" class="btn small" id="reveal">Show how it ended</button><span id="outcome" class="note" aria-live="polite"></span></div></div>
-<div class="answer miss" id="said" aria-live="polite"><h2>&nbsp;</h2></div></div>
+<section class="tight"><div class="wrap"><p id="day-text" style="font-weight:620"></p><div style="margin-top:14px">{hint("Click a case.", "The card says why it may be late and what to do next.", ("#list tbody tr:nth-child(2)", "#list tbody tr:nth-child(4)", "#list tbody tr:nth-child(9)"))}</div>
+<div class="with-answer"><div><div class="scroll"><table id="list" class="folds brief"></table></div><div class="row" style="margin-top:16px"><button type="button" class="btn small" id="reveal">Show how it ended</button><span id="outcome" class="note" aria-live="polite"></span></div></div>
+<div class="answer miss" id="said" data-act="Click a case" aria-live="polite"><h2>&nbsp;</h2></div></div>
 <h3 style="margin-top:34px">The first reply for this case</h3><pre class="paper" id="reply"></pre><button type="button" class="btn small" id="copy-reply">Copy the reply</button></div></section>
 
 <section class="soft"><div class="wrap"><h2>Does the list work?</h2><p style="margin:10px 0 24px;max-width:78ch">I let the rule learn from five weeks and tested it on the next {d["test"]["mornings"]} mornings. The bars show how many of the cases at the top were really late in the end. Click a bar.</p>

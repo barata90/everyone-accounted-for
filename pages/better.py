@@ -2,7 +2,7 @@ import json
 
 from people.paths import DATA, ROOT
 
-from .shell import code, page
+from .shell import code, hint, page
 
 STEPS = [
     {"name": "Collect the files of the month", "now": "Fetched by itself as soon as they are there", "minutes": 30, "who": "Nobody has to", "stays": False},
@@ -33,11 +33,11 @@ def write():
     timing = json.loads((ROOT / "gate" / "timing.json").read_text())
     (DATA / "better.json").write_text(json.dumps({"steps": STEPS, "changes": CHANGES, "seconds": round(timing["seconds"])}, ensure_ascii=False))
     body = f"""<div class="wrap intro"><h1>Six changes, and the one I would start with</h1><p class="lead">I look for the place where people wait, not for the place where a new tool would be nice. Every proposal here has a number behind it, a first step and a way to see whether it worked.</p></div>
-<div class="wrap with-answer"><div><div class="scroll"><table class="folds"><thead><tr><th scope="col">Order</th><th scope="col">Change</th><th scope="col">Work to do</th><th scope="col">Who benefits</th></tr></thead><tbody id="changes"></tbody></table></div><p class="note" style="margin-top:14px">Click a change to read the reason, the effect and the first step.</p></div><div class="answer in" id="change-said" aria-live="polite"><h2>&nbsp;</h2></div></div>
+<div class="wrap with-answer"><div>{hint("Click a change.", "The card gives the reason, the effect and the first step.", ("#changes tr:nth-child(2)", "#changes tr:nth-child(4)", "#changes tr:nth-child(5)"))}<div class="scroll"><table class="folds"><thead><tr><th scope="col">Order</th><th scope="col">Change</th><th scope="col">Work to do</th><th scope="col">Who benefits</th></tr></thead><tbody id="changes"></tbody></table></div></div><div class="answer in" id="change-said" data-act="Click a change" aria-live="polite"><h2>&nbsp;</h2></div></div>
 
 <section class="soft" style="margin-top:56px"><div class="wrap"><h2>What would it bring?</h2><p style="margin:10px 0 24px;max-width:78ch">Move the sliders. The calculation uses the 24,918 real cases of the <a href="/desk">question desk</a>.</p>
-<div class="with-answer"><div><label class="slide"><span>Of the cases that waited for a missing fact, a better form prevents <b id="form-v"></b></span><input type="range" id="form" min="0" max="100" step="5"></label>
-<label class="slide"><span>Of the cases that were handed over twice or more, a clear list of who knows what brings this share to the right person earlier: <b id="route-v"></b></span><input type="range" id="route" min="0" max="100" step="5"></label><div id="desk-chart" style="margin-top:26px"></div></div><div class="answer in" id="desk-said" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
+<div class="with-answer"><div>{hint("Move a slider.", "The card counts the late cases again.")}<label class="slide"><span>Of the cases that waited for a missing fact, a better form prevents <b id="form-v"></b></span><input type="range" id="form" min="0" max="100" step="5"></label>
+<label class="slide"><span>Of the cases that were handed over twice or more, a clear list of who knows what brings this share to the right person earlier: <b id="route-v"></b></span><input type="range" id="route" min="0" max="100" step="5"></label><div id="desk-chart" style="margin-top:26px"></div></div><div class="answer in" id="desk-said" data-act="Move a slider" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
 
 <section><div class="wrap"><h2>The time of one monthly headcount</h2><p style="margin:10px 0 20px;max-width:78ch">The minutes are my estimates for a careful person with a spreadsheet. Change them to yours.</p>
 <div class="scroll"><table class="folds"><thead><tr><th scope="col">Step</th><th scope="col">How it works now</th><th scope="col">Minutes by hand</th><th scope="col">Who decides</th></tr></thead><tbody id="steps"></tbody></table></div><p id="month-said" class="said" aria-live="polite"></p></div></section>

@@ -1,4 +1,4 @@
-from .shell import folder, load, n, page, pct
+from .shell import folder, hint, load, n, page, pct
 
 
 def write():
@@ -13,7 +13,7 @@ def write():
     left_by = {ag: dict(rows) for ag, rows in f["left"].items()}
     army, air = ({ym: "fewer than 10" if v is None else v for ym, v in left_by[ag].items()} for ag in ("AR", "AF"))
     big = f["twice"]["units"][0]
-    groups = [("left", "Left"), ("last_day", "Left on 31 August"), ("missing", "Missing here, back in October"), ("gone", "Gone without a record")]
+    groups = [("left", "Left"), ("last_day", "Left on 31\u00a0August"), ("missing", "Missing here, back in October"), ("gone", "Gone without a record")]
     crowd = "".join(f'<button type="button" data-k="{k}" aria-pressed="false"><b>{n(v)}</b><span>{t}</span></button>' for (k, t), v in zip(groups, s["total"], strict=False))
     finds = [
         (
@@ -41,7 +41,7 @@ def write():
         ),
     ]
     found = "".join(
-        f'<li><button type="button" data-find aria-expanded="false" aria-controls="find{k}"><b>{t}</b></button><div id="find{k}" hidden><div class="two"><div><p>{why}</p><p class="do">{do}</p></div><div class="mini"><p class="mini-said" aria-live="polite"></p><div class="mini-chart"></div></div></div></div></li>'
+        f'<li><button type="button" data-find aria-expanded="false" aria-controls="find{k}"><b>{t}</b></button><div id="find{k}" hidden><div class="two"><div><p>{why}</p><p class="do">{do}</p></div><div class="mini"><p class="mini-said" aria-live="polite"></p><div class="mini-chart"></div><p class="note" style="margin-top:8px">Click a bar, and the line above the chart explains it.</p></div></div></div></li>'
         for k, (t, why, do) in enumerate(finds)
     )
     inside = [
@@ -64,7 +64,8 @@ def write():
 <dl class="sum"><div><dt>What the records say</dt><dd>+{n(joined - left)}</dd></div><div><dt>What the report shows</dt><dd>−{n(opening - closing)}</dd></div><div class="apart"><dt>Difference</dt><dd>{n(gap)} people</dd></div></dl></div>
 <h2 class="crowd-h">{n(gone)} people disappeared from this report in one month</h2>
 <p>Nobody is named in the data. Each badge is a person who was in the August report and is not in the September report. <span class="scale">One badge is one person.</span></p>
-<div class="with-answer crowd"><div><div id="crowd"><canvas aria-hidden="true"></canvas>{crowd}</div></div><div class="answer miss" id="said" aria-live="polite"><h2>&nbsp;</h2></div></div>
+<div style="margin-top:16px">{hint("Click a group of badges.", "The card explains who these people are and what to do.", ("#crowd [data-k=gone]", "#crowd [data-k=missing]", "#crowd [data-k=last_day]"))}</div>
+<div class="with-answer crowd"><div><div id="crowd"><canvas aria-hidden="true"></canvas>{crowd}</div></div><div class="answer miss" id="said" data-act="Click a group" aria-live="polite"><h2>&nbsp;</h2></div></div>
 </div></section>
 
 <section><div class="wrap two">

@@ -4,7 +4,7 @@ import json
 
 from people.paths import DATA, ROOT
 
-from .shell import folder, page, table
+from .shell import folder, hint, page, table
 
 TRACKS = ["Listen", "Numbers", "Questions", "Knowledge"]
 # track, name, first week, last week, what happens, my hours, hours of others, who, it worked when, what can go wrong
@@ -94,15 +94,15 @@ def write():
     weeks = "".join(f"<span>{w}</span>" for w in range(1, 14))
     partners = "".join(f'<li><button type="button" data-p="{i}" aria-pressed="{str(i == 1).lower()}">{p["name"]}</button></li>' for i, p in enumerate(PARTNERS))
     asked = "".join(f"<details{' open' if i == 1 else ''}><summary>{q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(EMPLOYEES))
-    body = f"""<div class="wrap intro"><h1>My first 90 days in your team</h1><p class="lead">You already have reports, habits and people who know them. This plan brings the monthly check in without stopping the daily work. Click a step.</p></div>
-<section class="tight"><div class="wrap with-answer"><div class="plan"><div class="weeks" aria-hidden="true"><b>Week</b><div>{weeks}</div></div>{rows}</div><div class="answer in" id="s-said" aria-live="polite"><h2>&nbsp;</h2></div></div></section>
+    body = f"""<div class="wrap intro"><h1>My first 90 days in your team</h1><p class="lead">You already have reports, habits and people who know them. This plan brings the monthly check in without stopping the daily work.</p></div>
+<section class="tight"><div class="wrap with-answer"><div>{hint("Click a step.", "The card says what happens, who helps and what you get.", (".plan button[data-s='2']", ".plan button[data-s='5']", ".plan button[data-s='8']"))}<div class="plan"><div class="weeks" aria-hidden="true"><b>Week</b><div>{weeks}</div></div>{rows}</div></div><div class="answer in" id="s-said" data-act="Click a step" aria-live="polite"><h2>&nbsp;</h2></div></div></section>
 
 <section class="soft" id="costs"><div class="wrap two"><div><h2>What it costs</h2><p style="margin-top:12px">I estimate {mine} hours of my time and {others} hours of other people. Every step has its own estimate, and after every two weeks I compare it with the real hours.</p>
 <label class="field" style="margin-top:20px"><span>Hours a week that I can use for this plan: <b id="h-v"></b></span><input type="range" id="hours" min="3" max="20" value="10"></label><p id="h-said" class="said" aria-live="polite"></p></div>
 <div><h2>How we know that it worked</h2><p style="margin:12px 0 14px">First we measure how it is today. Otherwise nobody can say later what has changed.</p>{table(["Measure", "How we know the start", "Aim"], MEASURES)}</div></div></section>
 
 <section id="partners"><div class="wrap"><h2>Six partners, and the first question to each</h2><p style="margin:10px 0 22px;max-width:78ch">A report changes only when the people around it want the change. So I start with a question, not with a proposal.</p><ol class="picks" id="partner-list">{partners}</ol>
-<div class="with-answer" style="margin-top:26px"><dl class="facts" id="p-facts"></dl><div class="answer out" id="p-words" aria-live="polite"><h2>&nbsp;</h2></div></div>
+<div class="with-answer" style="margin-top:26px"><dl class="facts" id="p-facts"></dl><div class="answer out" id="p-words" data-act="Choose a partner" aria-live="polite"><h2>&nbsp;</h2></div></div>
 <h3 style="margin-top:40px">When the partner is in another country</h3><p style="margin-top:8px;max-width:78ch">I look for a time that is inside working hours for both sides, and I <a href="/calendar">check the holidays</a> first. I send the question before the talk, so that nobody has to answer in a second language without preparation. After the talk I write down in simple words what we decided, and I ask people who stayed silent for their view in a separate message.</p></div></section>
 
 <section class="soft"><div class="wrap two"><div><h2>Two weeks at a time</h2><p style="margin-top:12px">I plan 90 days in outline and two weeks in detail. Every round is the same:</p><ol style="margin:12px 0 0 22px;display:grid;gap:7px"><li>Choose the one or two steps that help most now.</li><li>Finish them. Nothing counts as finished before somebody has used it.</li><li>Show the result, also when it is small.</li><li>Ask one question: do we go on, change the plan, or stop?</li></ol><p style="margin-top:14px">I would stop when the check finds nothing new in two months, or when nobody uses the list in the morning. Then the time belongs to something else.</p></div>

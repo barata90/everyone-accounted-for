@@ -1,4 +1,4 @@
-from .shell import code, page
+from .shell import code, hint, page
 
 
 def write():
@@ -8,8 +8,9 @@ def write():
 <div class="zones"><label class="field">Show<select id="measure"></select></label><label class="field">For each<select id="rows"></select></label><button type="button" class="btn small" id="swap" title="Swap rows and columns">Swap</button><label class="field">Split by<select id="cols"></select></label><label class="field">When<select id="when"></select></label>
 <div class="field">Only for<span class="row" style="gap:8px"><select id="filter-field" aria-label="Field to filter"></select><select id="filter-value" aria-label="Value to keep" hidden></select><span id="filters" class="chips" style="margin:0"></span></span></div></div></div>
 <section class="tight"><div class="wrap"><h2 id="title">People by department</h2><p id="definition" class="note" style="max-width:96ch"></p>
-<div class="with-answer" style="margin-top:20px"><div><p id="load" class="note" style="margin-bottom:10px">Loading the records.</p><div id="result"></div><p id="cut" class="note" style="margin-top:12px"></p><div class="row" style="margin-top:14px"><button type="button" class="btn small" id="csv">Download for Excel</button></div></div>
-<div class="answer out" id="said" aria-live="polite"><h2>One moment</h2><p>The database starts in the background. The page stays usable while it loads.</p></div></div></div></section>
+<div style="margin-top:18px">{hint("Click a number in the table.", "The card looks for what is special about this group.", ("#result tbody tr:nth-child(2) td[data-a]", "#result tbody tr:nth-child(5) td[data-a]", "#result tbody tr:nth-child(9) td[data-a]"))}</div>
+<div class="with-answer"><div><p id="load" class="note" style="margin-bottom:10px">Loading the records.</p><div id="result"></div><p id="cut" class="note" style="margin-top:12px"></p><div class="row" style="margin-top:14px"><button type="button" class="btn small" id="csv">Download for Excel</button></div></div>
+<div class="answer out" id="said" data-act="Click a number" aria-live="polite"><h2>One moment</h2><p>The database starts in the background. The page stays usable while it loads.</p></div></div></div></section>
 <section class="soft"><div class="wrap"><h2>The same report in the tools of an HR team</h2><p style="margin:10px 0 18px;max-width:76ch">These texts follow the choices above. A colleague can build the report again in Workday, Power BI or a database, and get the same definition.</p>
 <div class="tabs" role="tablist" aria-label="Tool"><button type="button" role="tab" aria-selected="true" aria-controls="as-workday" data-kind="workday">Workday</button><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="as-dax" data-kind="dax">Power BI measure</button><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="as-sql" data-kind="sql">Database query</button></div>
 <div id="as-workday" role="tabpanel" class="panel"></div><div id="as-dax" role="tabpanel" class="panel" hidden><pre></pre></div><div id="as-sql" role="tabpanel" class="panel" hidden><pre></pre></div>

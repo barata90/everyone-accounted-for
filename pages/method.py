@@ -5,7 +5,7 @@ import json
 from people.paths import ROOT
 
 from .counts import counts, flow_tests
-from .shell import code, folder, load, n, page, pct, table
+from .shell import code, folder, hint, load, n, page, pct, table
 
 
 def write():
@@ -47,8 +47,10 @@ def write():
 
 <section class="soft" id="follow"><div class="wrap"><h2>Following two million people without a name</h2><p style="margin:10px 0 22px;max-width:78ch">The files have no names and no employee numbers. So I compare facts that rarely change from one month to the next. The first round asks for thirteen equal facts and finds {
         n(q["rounds"][0]["n"])
-    } of {n(q["followed"])} people again. Seven more rounds ask for fewer facts and find the others. Click a round.</p>
-<div class="with-answer"><div><div class="chart" id="rounds"></div><p class="note" style="margin-top:10px">People who were found after the first round, from August to September 2026.</p></div><div class="answer in" id="round-said" aria-live="polite"><h2>&nbsp;</h2></div></div>
+    } of {n(q["followed"])} people again. Seven more rounds ask for fewer facts and find the others.</p>{
+        hint("Click a bar.", "The card explains this round.", ("#rounds [data-i='0']", "#rounds [data-i='2']", "#rounds [data-i='5']"))
+    }
+<div class="with-answer"><div><div class="chart" id="rounds"></div><p class="note" style="margin-top:10px">People who were found after the first round, from August to September 2026.</p></div><div class="answer in" id="round-said" data-act="Click a bar" aria-live="polite"><h2>&nbsp;</h2></div></div>
 <p style="margin-top:22px;max-width:78ch">After two rounds, {pct(two)} are found. {
         pct(q["alone"] / q["people"])
     } of all people are the only ones in their unit with these facts. Where two people share all of them, the count stays right whichever of the two is followed.</p></div></section>

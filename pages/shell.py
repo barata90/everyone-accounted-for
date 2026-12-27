@@ -72,6 +72,16 @@ def answer(id_, kind, title, body, live=True):
     return f'<div class="answer {kind}" id="{id_}"{" aria-live=polite" if live else ""}><h2>{title}</h2>{body}</div>'
 
 
+HAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 12.6V4.4a1.7 1.7 0 0 1 3.4 0v5.4a1.6 1.6 0 0 1 3.1.4 1.6 1.6 0 0 1 3 .7 1.5 1.5 0 0 1 2.9.6v3.7a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.5-2.7L3.6 14.7a1.7 1.7 0 0 1 2.5-2.2z" fill="#fff" stroke="#2b1840" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+
+
+def hint(act, then="The explanation changes at once.", tries=()):
+    """A sign beside every chart and list that answers a click. `tries` are three good places: the first gets a ring, and Show me how clicks all of them."""
+    demo = '<button type="button" class="btn small demo">Show me how</button>' if len(tries) > 1 else ""
+    where = f' data-tries="{esc("|".join(tries))}"' if tries else ""
+    return f'<div class="hint"{where}>{HAND}<p><b>{act}</b> {then}</p>{demo}</div>'
+
+
 def page(file, title, description, body, current="", scripts=(), peach=False, style=""):
     link = lambda name, href: f'<li><a href="{href}"{" aria-current=page" if href == current else ""}>{name}</a></li>'  # noqa: E731
     url = URL + ("" if file == "index" else f"/{file}")

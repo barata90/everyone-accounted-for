@@ -2,7 +2,7 @@ import json
 
 from people.paths import DATA
 
-from .shell import load, n, page, table
+from .shell import hint, load, n, page, table
 
 
 def lessons():
@@ -76,13 +76,13 @@ def write():
         f'<li><button type="button" data-l="{i}" aria-pressed="{str(i == 0).lower()}"><i class="tag c-{x["color"]}"></i>{x["name"]}</button></li>' for i, x in enumerate(ls)
     )
     body = f"""<div class="wrap intro"><h1>Six reasons why two headcounts differ</h1><p class="lead">Every reporting team hears this question. Learn the six reasons with real months, practise on eight cases, and use the plan for the first 30 days of a new colleague.</p></div>
-<div class="wrap lesson"><ol id="lessons" class="steps">{months}</ol><div class="with-answer"><div><p id="lesson-real" class="lead" style="font-size:20px"></p><div id="lesson-chart" style="margin-top:20px"></div><p id="lesson-bar" class="said" aria-live="polite"></p></div><div class="answer move" id="said" aria-live="polite"><h2>&nbsp;</h2></div></div></div>
+<div class="wrap lesson"><ol id="lessons" class="steps">{months}</ol><div class="with-answer"><div>{hint("Click a bar, or another lesson.", "The explanation follows.", ("#lessons li:nth-child(2) button", "#lessons li:nth-child(4) button", "#lessons li:nth-child(6) button"))}<p id="lesson-real" class="lead" style="font-size:20px"></p><div id="lesson-chart" style="margin-top:20px"></div><p id="lesson-bar" class="said" aria-live="polite"></p></div><div class="answer move" id="said" data-act="Click a lesson" aria-live="polite"><h2>&nbsp;</h2></div></div></div>
 
 <section class="soft" style="margin-top:60px"><div class="wrap"><h2>What happened here?</h2><p style="margin:10px 0 22px;max-width:76ch">Eight real cases. Look at the numbers, choose the reason, and read why.</p><div id="quiz" class="quiz"></div></div></section>
 
 <section><div class="wrap"><h2>The first 30 days of a new colleague</h2><p style="margin:10px 0 22px;max-width:76ch">Four weeks, one goal for each. Tick what is done. The ticks stay on this device.</p><div id="days" class="days"></div></div></section>
 
-<section class="soft" id="cover"><div class="wrap"><h2>Who can do it when somebody is away?</h2><p style="margin:10px 0 20px;max-width:76ch">A cover plan for a small team with invented names. Choose who is on holiday and see which work would stop.</p><div class="row" id="away" role="group" aria-label="Who is away"></div><div class="with-answer" style="margin-top:20px"><div><div class="scroll"><table id="tasks" class="folds"></table></div></div><div class="answer in" id="cover-said" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
+<section class="soft" id="cover"><div class="wrap"><h2>Who can do it when somebody is away?</h2><p style="margin:10px 0 20px;max-width:76ch">A cover plan for a small team with invented names. Choose who is on holiday and see which work would stop.</p><div class="row" id="away" role="group" aria-label="Who is away"></div><div class="with-answer" style="margin-top:20px"><div><div class="scroll"><table id="tasks" class="folds"></table></div></div><div class="answer in" id="cover-said" data-act="Choose who is away" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
 
 <section><div class="wrap two"><div><h2>How I pass on what I know</h2></div><div><p>I write the guide while I do the work, not afterwards, because later the small steps are forgotten. Then a colleague does the task with the guide while I sit next to them and say nothing. Every place where they stop is a mistake in the guide, not in the colleague.</p>
 <p style="margin-top:12px">All material can be taken and changed:</p>{table(["Material", "For whom"], [['<a href="/files/user-guide.docx">User guide</a>', "Everybody who reads the reports"], ['<a href="/files/training-deck.pptx">Training slides with speaker notes</a>', "Whoever gives the training, 60 minutes"], ['<a href="/files/runbook.docx">Runbook of the month</a>', "The reporting team"], ['<a href="/files/word-list.docx">Word list</a>', "New colleagues and leaders"]])}</div></div></section>"""
