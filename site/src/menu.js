@@ -11,4 +11,4 @@ addEventListener('click', (e) => {
     const r = said.getBoundingClientRect();
     if (r.top > innerHeight - 140 || r.bottom < 80) said.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, 90);
-});
+}, true); // before the page draws the chart again and the clicked bar is gone

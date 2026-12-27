@@ -142,7 +142,7 @@ function controls() {
   $('#when').innerHTML = fixed ? opt('', 'Last 12 months', true) : moves ? Object.entries(PERIODS).map(([k, p]) => opt(k, p.label[0].toUpperCase() + p.label.slice(1), k === r.period)).join('') : Object.entries(DATES).reverse().map(([k, d]) => opt(k, d, k === r.date)).join('');
   $('#filter-field').innerHTML = opt('', 'Add a filter', true) + ok.map((f) => opt(f, FIELDS[f].label)).join('');
   $('#filter-value').hidden = true;
-  $('#filters').innerHTML = r.filters.map((f, i) => `<button type="button" class="chip" data-x="${i}" aria-label="Remove this filter">${FIELDS[f.field].label}: ${esc(list(f.values.map(showOf(f.field))))}<span aria-hidden="true"> ×</span></button>`).join('');
+  $('#filters').innerHTML = r.filters.map((f, i) => `<button type="button" class="chip" data-x="${i}" title="Remove this filter">${FIELDS[f.field].label}: ${esc(list(f.values.map(showOf(f.field))))}<span class="sr">, remove this filter</span><span aria-hidden="true"> ×</span></button>`).join('');
 }
 for (const [id, key] of [['measure', 'measure'], ['rows', 'rows'], ['cols', 'cols']]) $(`#${id}`).addEventListener('change', (e) => { r[key] = e.target.value; clearTalk(); run(); });
 $('#when').addEventListener('change', (e) => { if (isMoves(r)) r.period = e.target.value; else r.date = e.target.value; clearTalk(); run(); });

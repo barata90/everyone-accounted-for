@@ -21,6 +21,7 @@ body, .reader { font-family: Mona, system-ui, sans-serif; }
 .reader-bar h1::after { content: 'made with NusaBI, my own version of Power BI'; margin-left: 14px; font-size: 15.5px; font-weight: 480; font-stretch: 100%; letter-spacing: 0; color: #2b1840; }
 .reader-tabs button { border-radius: 10px 10px 0 0; font-size: 15.5px; padding: 10px 12px 11px; opacity: 1; }
 .reader * { font-variant-numeric: normal !important; } /* the even digits of this font have a stroke through the zero */
+.reader-privacy { color: #4a3a5c; }
 .reader-frame { border-top: 0; }
 .reader-title h3 { font-size: 19.5px; font-weight: 720; letter-spacing: -0.01em; }
 .reader-title p { font-size: 15.5px; max-width: 86ch; }

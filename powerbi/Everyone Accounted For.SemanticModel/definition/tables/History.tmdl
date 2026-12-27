@@ -32,12 +32,12 @@ table History
 		formatString: "0.0%"
 		lineageTag: b9f7505e-6f72-5801-909d-f523d2bebc83
 
-	/// Joining records of the month.
+	/// Joining records of the month. Months with fewer than ten are counted with the small agencies.
 	measure 'People who joined' = SUM(History[Joined people])
 		formatString: "#,0"
 		lineageTag: f56d6831-c189-5699-9d9d-f133b284d7d5
 
-	/// Leaving records of the month.
+	/// Leaving records of the month. Months with fewer than ten are counted with the small agencies.
 	measure 'People who left' = SUM(History[Left people])
 		formatString: "#,0"
 		lineageTag: 08dc4f05-61c2-58a5-a3b8-a61dfc82d3f9

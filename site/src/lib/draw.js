@@ -53,7 +53,7 @@ export function walk(box, steps, { picked = null, pick, fmt }) {
     const [a, b] = s.level ? [labelW, x(at[i][1])] : [x(Math.min(...at[i])), x(Math.max(...at[i]))];
     const ty = narrow ? y + 17 : y + rowH / 2 + 6;
     const next = i < steps.length - 1 ? `<path d="M${x(at[i][1]).toFixed(1)} ${by + bar}V${(narrow ? y + rowH + 26 : y + rowH + (rowH - bar) / 2).toFixed(1)}" stroke="${C.ink}" stroke-opacity=".35"/>` : '';
-    return `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${esc(`${s.label}: ${fmt(s)}`)}" opacity="${picked === null || picked === i || s.level ? 1 : 0.45}"><rect x="0" y="${y}" width="${w}" height="${rowH}" fill="${picked === i ? '#fff1e6' : 'transparent'}" class="ring" rx="6"/><text x="6" y="${ty}" font-size="${narrow ? 15.5 : 16.5}" font-weight="${s.level ? 700 : 480}">${esc(s.label)}</text>${s.v || s.level ? `<rect x="${a.toFixed(1)}" y="${by}" width="${Math.max(2.5, b - a).toFixed(1)}" height="${bar}" rx="4" fill="${s.color}"/>` : ''}${s.level && low > 0 ? `<path d="M${labelW + 12} ${by - 2}l6 12l-6 12" fill="none" stroke="#fff" stroke-width="3.5"/>` : ''}${next}<text x="${w - 6}" y="${ty}" text-anchor="end" font-size="16.5" font-weight="680">${fmt(s)}</text></g>`;
+    return `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${esc(`${s.label} ${fmt(s)}`)}" opacity="${picked === null || picked === i || s.level ? 1 : 0.45}"><rect x="0" y="${y}" width="${w}" height="${rowH}" fill="${picked === i ? '#fff1e6' : 'transparent'}" class="ring" rx="6"/><text x="6" y="${ty}" font-size="${narrow ? 15.5 : 16.5}" font-weight="${s.level ? 700 : 480}">${esc(s.label)} </text>${s.v || s.level ? `<rect x="${a.toFixed(1)}" y="${by}" width="${Math.max(2.5, b - a).toFixed(1)}" height="${bar}" rx="4" fill="${s.color}"/>` : ''}${s.level && low > 0 ? `<path d="M${labelW + 12} ${by - 2}l6 12l-6 12" fill="none" stroke="#fff" stroke-width="3.5"/>` : ''}${next}<text x="${w - 6}" y="${ty}" text-anchor="end" font-size="16.5" font-weight="680">${fmt(s)}</text></g>`;
   }).join('');
   mount(box, `<svg viewBox="0 0 ${w} ${rowH * steps.length}" height="${rowH * steps.length}">${g}</svg>`, { pick: (i) => pick(Number(i)) });
   return low;
@@ -86,7 +86,7 @@ export function bars(box, items, { picked = null, pick, fmt, color = C.out, labe
     const by = narrow ? y + 24 + (name.length - 1) * 19 : y + rowH / 2 - 9;
     const top = narrow ? y + 17 : y + rowH / 2 + 6 - (name.length - 1) * 9.5;
     const len = Math.max(d.v > 0 ? 2.5 : 0, (d.v / max) * (w - labelW - valueW));
-    const row = `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${esc(`${d.label}: ${fmt(d.v, d)}`)}"><rect class="ring" x="0" y="${y + 1}" width="${w}" height="${rowH - 2}" rx="6" fill="${picked === i ? '#fff1e6' : 'transparent'}"/><text font-size="16" font-weight="${picked === i ? 680 : 480}">${name.map((t, k) => `<tspan x="6" y="${top + k * 19}">${esc(t)}</tspan>`).join('')}</text><rect x="${labelW}" y="${by}" width="${len.toFixed(1)}" height="18" rx="4" fill="${d.color ?? color}" opacity="${picked === null || picked === i ? 1 : 0.5}"/><text x="${(labelW + len + 8).toFixed(1)}" y="${by + 14.5}" font-size="16" font-weight="640">${fmt(d.v, d)}</text></g>`;
+    const row = `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${esc(`${name.join(' ')} ${fmt(d.v, d)}`)}"><rect class="ring" x="0" y="${y + 1}" width="${w}" height="${rowH - 2}" rx="6" fill="${picked === i ? '#fff1e6' : 'transparent'}"/><text font-size="16" font-weight="${picked === i ? 680 : 480}">${name.map((t, k) => `<tspan x="6" y="${top + k * 19}">${esc(t)} </tspan>`).join('')}</text><rect x="${labelW}" y="${by}" width="${len.toFixed(1)}" height="18" rx="4" fill="${d.color ?? color}" opacity="${picked === null || picked === i ? 1 : 0.5}"/><text x="${(labelW + len + 8).toFixed(1)}" y="${by + 14.5}" font-size="16" font-weight="640">${fmt(d.v, d)}</text></g>`;
     y += rowH;
     return row;
   }).join('');
@@ -97,7 +97,7 @@ const nice = (v) => { const e = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2
 export function ticks(lo, hi, count = 4) { const step = nice((hi - lo || 1) / count); const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-6; v += step) out.push(v); return out; }
 
 /** One or more lines over time. A point can be clicked; `marks` puts a dot on points that need a look. */
-export function lines(box, xs, series, { height = 300, picked = null, pick, fmt, xLabel, from0 = false, marks = [], tip, lo: givenLo, hi: givenHi }) {
+export function lines(box, xs, series, { height = 300, picked = null, pick, fmt, xLabel, from0 = false, marks = [], tip, lo: givenLo, hi: givenHi, name = 'Line chart' }) {
   const w = width(box);
   const [L, R, T, B] = [w < 560 ? 52 : 66, 14, 14, 30];
   const all = series.flatMap((s) => s.v).filter((v) => v !== null && Number.isFinite(v));
@@ -113,5 +113,5 @@ export function lines(box, xs, series, { height = 300, picked = null, pick, fmt,
   const sel = picked === null ? '' : `<path d="M${X(picked).toFixed(1)} ${T}V${height - B}" stroke="${C.ink}" stroke-width="1.5"/>${series.map((s) => (s.v[picked] === null || !Number.isFinite(s.v[picked]) ? '' : `<circle cx="${X(picked).toFixed(1)}" cy="${Y(s.v[picked]).toFixed(1)}" r="6.5" fill="${s.color}" stroke="#fff" stroke-width="2.5"/>`)).join('')}`;
   const slot = (w - L - R) / Math.max(1, xs.length - 1);
   const hits = xs.map((x, i) => `<rect class="hit" data-i="${i}" x="${(X(i) - slot / 2).toFixed(1)}" y="${T}" width="${Math.max(1, slot).toFixed(1)}" height="${height - T - B}" fill="transparent"/>`).join('');
-  mount(box, `<svg viewBox="0 0 ${w} ${height}" height="${height}" role="img">${grid}${labels}${paths}${dots}${sel}${hits}</svg>`, { pick: (i) => pick?.(Number(i)), tip: tip && ((i) => tip(Number(i))) });
+  mount(box, `<svg viewBox="0 0 ${w} ${height}" height="${height}" role="img" aria-label="${esc(name)}">${grid}${labels}${paths}${dots}${sel}${hits}</svg>`, { pick: (i) => pick?.(Number(i)), tip: tip && ((i) => tip(Number(i))) });
 }

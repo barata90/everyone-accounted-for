@@ -24,6 +24,7 @@ GOOD = "u,scd,occ,edu,pp,gr,vet"
 SHORT = "u,scd,occ"
 AGENCY = "ag,scd,occ,edu"
 ANYWHERE = "scd,occ,edu,vet"
+ORDER = "mi, u, scd, occ, edu, pp, gr, age, vet, ten, app, ws, sup"  # equal records get their numbers in a fixed order, so every run gives the same result
 RECORD_ROUNDS = [
     (0, FULL), (0, GOOD), (0, SHORT), (-1, FULL), (-1, GOOD), (-1, SHORT), (0, AGENCY),
     (1, GOOD), (1, SHORT), (0, "u,scd,edu"), (-1, AGENCY), (0, ANYWHERE), (-1, ANYWHERE),
@@ -41,12 +42,12 @@ def load(con: duckdb.DuckDBPyConnection, months: list[str] | None) -> None:
     traced = sorted(p.stem[5:] for p in FOLDER.glob("done_*")) if months is None else months
     for table, name in (("gone", "gone"), ("fresh", "new")):
         paths = [f"{FOLDER}/{name}_{m}.parquet" for m in traced if (FOLDER / f"{name}_{m}.parquet").exists()]
-        con.execute(f"""create or replace table {table} as select (row_number() over ())::int id, {NUMBER} mi,
-            u, ag, scd, occ, edu, pp, gr, age, vet, ten, app, ws, sup, ns, los from read_parquet({paths})""")
+        con.execute(f"""create or replace table {table} as select (row_number() over (order by {ORDER}, ns, los))::int id, * from (select {NUMBER} mi,
+            u, ag, scd, occ, edu, pp, gr, age, vet, ten, app, ws, sup, ns, los from read_parquet({paths}))""")
     low, high = number(traced[0]) - 3, number(traced[-1]) + 3
     for kind, table, category in (("separations", "leaving", "separation_category_code"), ("accessions", "joining", "accession_category_code")):
         parts = [f"select {number(f.month)} mi, {FIELDS}, {category} cat from '{f.path}'" for f in files(kind) if f.newest and low <= number(f.month) <= high and f.path.exists()]
-        con.execute(f"create or replace table {table} as select (row_number() over ())::int id, * from ({' union all '.join(parts)})")
+        con.execute(f"create or replace table {table} as select (row_number() over (order by {ORDER}, cat))::int id, * from ({' union all '.join(parts)})")
     for table in ("gone_why", "fresh_why"):
         con.execute(f"create or replace table {table}(id int, other int, kind varchar, shift int, round int)")
 

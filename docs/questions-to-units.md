@@ -1,6 +1,6 @@
 # Messages that get an answer
 
-Short, with a number, a month, possible answers and a day. Never with names of employees.
+Short, with a number, a month, possible answers and a day. Never with names of employees. The names and numbers here are examples.
 
 ## People are missing in the file
 

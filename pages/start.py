@@ -2,7 +2,7 @@ from .shell import folder, load, n, page, pct
 
 
 def write():
-    s, m, changes, f = load("start"), load("months"), load("changes"), load("findings")
+    s, m, changes, f, o = load("start"), load("months"), load("changes"), load("findings"), load("official")
     i = m["months"].index(s["month"])
     joined, left, opening, closing = m["sent_joined"][i], m["sent_left"][i], m["open"][i], m["close"][i]
     gap = abs(m["gap"][i])
@@ -71,7 +71,7 @@ def write():
 <div><h2>If you have one minute</h2><p class="lead" style="margin-top:14px">Do not report a fall in headcount for September. Most of it is a file that arrived incomplete, not people who left.</p>
 <p style="margin-top:14px">The best estimate is {n(m["best"][i])} people, about the same as in August. The number may go out with a note. The turnover of the Army and the Air Force should wait.</p>
 <p class="row" style="margin-top:22px"><a class="btn main" href="/check">See the check for September</a><a class="btn" href="/report">Open the dashboard</a></p></div>
-<div><h3>How sure is this?</h3><p style="margin-top:8px">The check closes to the person for every unit in all {len(m["months"])} months since July 2011: start, plus everybody who came, minus everybody who went, gives the end. My totals match 58 of 58 figures that the publisher shows with the same definition.</p>
+<div><h3>How sure is this?</h3><p style="margin-top:8px">The check closes to the person for every unit in all {len(m["months"])} months since July 2011: start, plus everybody who came, minus everybody who went, gives the end. My totals match {o["equal"]} of {o["compared"]} figures that the publisher shows with the same definition.</p>
 <p style="margin-top:12px">What nobody can prove from the outside: why one single person is missing. That answer belongs to the unit, so the last step is always a question to them. The text for that question is written automatically.</p></div>
 </div></section>
 

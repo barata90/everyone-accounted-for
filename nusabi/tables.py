@@ -9,7 +9,7 @@ import json
 import duckdb
 import pandas as pd
 
-from people.names import ORDER, department, nice
+from people.names import ORDER, OTHERS, department, nice
 from people.pack import families
 from people.paths import DATA, RAW, ROOT, SMALLEST, WORK
 from people.source import label
@@ -110,8 +110,9 @@ class Tables:
 
     def heads(self) -> pd.DataFrame:
         at = {c: i for i, c in enumerate(self.u["cols"])}
-        rows = [(day(m), r[0], r[at["close"]] or 0, r[at["sent_joined"]] or 0, r[at["sent_left"]] or 0) for m, f in self.rows.items() for r in f["rows"]]
-        return pd.DataFrame(rows, columns=["Month", "Unit code", "People", "Joined people", "Left people"])
+        rows = [(day(m), r[0], r[at["close"]], r[at["sent_joined"]], r[at["sent_left"]]) for m, f in self.rows.items() for r in f["rows"]]
+        counts = dict.fromkeys(["People", "Joined people", "Left people"], "Int64")  # an empty field means fewer than ten people
+        return pd.DataFrame(rows, columns=["Month", "Unit code", *counts]).astype(counts)
 
     def moves(self) -> pd.DataFrame:
         rows = [(day(m), self.unit_name[a], self.unit_name[b], self.u["names"][a][1], self.u["names"][b][1], n) for m, f in self.rows.items() for a, b, n in f["flows"]]
@@ -121,12 +122,42 @@ class Tables:
         """Every department in every month since 2010: people, joined, left."""
         f = self.db.execute("""with h as (select mi, ag, sum(n) n from heads where mi >= 24121 group by 1, 2), j as (select mi, substr(u, 1, 2) ag, sum(n) n from sent_joined group by 1, 2),
               l as (select mi, substr(u, 1, 2) ag, sum(n) n from sent_left group by 1, 2)
-            select h.mi, h.ag, h.n, coalesce(j.n, 0) j, coalesce(l.n, 0) l from h left join j using (mi, ag) left join l using (mi, ag)""").df()  # fmt: skip
+            select mi, ag, coalesce(h.n, 0) n, coalesce(j.n, 0) j, coalesce(l.n, 0) l from h full join j using (mi, ag) full join l using (mi, ag) where mi >= 24121""").df()  # fmt: skip
         f["Month"] = [day(label(int(x))) for x in f.mi]
         f["Department"] = f.ag.map(department)
         f = f[f.Month >= pd.Timestamp(2011, 6, 1)]
-        out = f.groupby(["Month", "Department"], as_index=False)[["n", "j", "l"]].sum()
-        return out.rename(columns={"n": "People", "j": "Joined people", "l": "Left people"}).astype({"People": int, "Joined people": int, "Left people": int})
+        out = f.groupby(["Month", "Department"], as_index=False)[["n", "j", "l"]].sum().rename(columns={"n": "People", "j": "Joined people", "l": "Left people"})
+        out = out.astype({"People": int, "Joined people": int, "Left people": int}).sort_values(["Department", "Month"], ignore_index=True)
+        # twelve months together, so that seasons do not look like a trend. Counted before the small numbers of single months are hidden
+        g = out.groupby("Department")
+        for new, column in (("Joined year", "Joined people"), ("Left year", "Left people")):
+            out[new] = g[column].transform(lambda s: s.rolling(12, min_periods=12).sum())
+        out["Average year"] = g["People"].transform(lambda s: s.rolling(12, min_periods=12).mean())
+        for column in ("Joined people", "Left people"):
+            out[column] = self.months_with_few(out, column)
+        return out
+
+    @staticmethod
+    def months_with_few(f: pd.DataFrame, column: str) -> pd.Series:
+        """Hide a month of a department in which one to nine people joined or left. Their records are counted with the small agencies.
+
+        The sum of twelve months is shown as well. If only one of these twelve were hidden, it could be worked out, so the next smallest is hidden with it.
+        """
+        values, moved = f[column].astype("Int64").copy(), {}
+        for name, group in f.groupby("Department"):
+            if name == OTHERS:
+                continue
+            v = group[column].tolist()
+            gone = {i for i, x in enumerate(v) if 0 < x < SMALLEST}
+            while alone := next((w for w in (range(i, i + 12) for i in range(len(v) - 11)) if len(gone & set(w)) == 1), None):
+                gone.add(min((i for i in alone if i not in gone), key=lambda i: v[i]))
+            for i in gone:
+                at = group.index[i]
+                moved[f.Month[at]] = moved.get(f.Month[at], 0) + v[i]
+                values[at] = pd.NA
+        rest = f.index[f.Department == OTHERS]
+        values[rest] += pd.Series([moved.get(f.Month[i], 0) for i in rest], index=rest, dtype="Int64")
+        return values
 
     def leaving(self) -> pd.DataFrame:
         f = self.db.execute(f"select ym, ag, cat, sum(n) n from read_parquet('{WORK}/counts_separations.parquet') where cur and ym >= '201106' group by 1, 2, 3").df()

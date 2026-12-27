@@ -191,7 +191,7 @@ function history() {
   const color = { note: C.move, hold: C.miss };
   const marks = MONTHS.decision.map((d, i) => ({ i, v: share[i], color: color[d] })).filter((m) => m.color);
   const here = MONTHS.months.indexOf(s.m);
-  chart($('#history'), MONTHS.months, [{ v: share, color: C.out, thin: true }], { height: 280, picked: here, marks, fmt: (v) => pct(v, 0).replace('-', '−'), xLabel: short, pick: (i) => { s.m = MONTHS.months[i]; s.step = null; sync(); load(); }, tip: (i) => `<b>${month(MONTHS.months[i])}</b><br>${sign(MONTHS.gap[i])} people, ${pct(share[i], 2).replace('-', '−')}<br>${DECISION[MONTHS.decision[i]][1]}` });
+  chart($('#history'), MONTHS.months, [{ v: share, color: C.out, thin: true }], { height: 280, name: 'Difference between the file and its records, as a share of headcount, for every month since July 2011', picked: here, marks, fmt: (v) => pct(v, 0).replace('-', '−'), xLabel: short, pick: (i) => { s.m = MONTHS.months[i]; s.step = null; sync(); load(); }, tip: (i) => `<b>${month(MONTHS.months[i])}</b><br>${sign(MONTHS.gap[i])} people, ${pct(share[i], 2).replace('-', '−')}<br>${DECISION[MONTHS.decision[i]][1]}` });
   $('#history-said').textContent = `${month(s.m)}: the file has ${n(Math.abs(MONTHS.gap[here]))} ${MONTHS.gap[here] > 0 ? 'more' : 'fewer'} people than the records explain, ${pct(Math.abs(share[here]), 2)} of headcount. ${Math.abs(share[here]) <= 0.005 ? 'This is within the normal range of half a percent.' : `Only ${CHECKS.numbers.months - CHECKS.numbers.within} of ${CHECKS.numbers.months} months are outside the normal range of half a percent.`}`;
 }
 

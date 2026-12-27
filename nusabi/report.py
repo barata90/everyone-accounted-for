@@ -102,12 +102,7 @@ class Report:
         self.last, self.first = t.recent[-1], t.recent[0]
         self.now = pd.Timestamp(int(self.last[:4]), int(self.last[4:]), 1).strftime("%b %Y")
         self.frames = {k: getattr(t, k)() for k in self.names}
-        # twelve months together, so that seasons do not look like a trend
-        h = self.frames["history"].sort_values(["Department", "Month"])
-        g = h.groupby("Department")
-        for new, old in (("Joined year", "Joined people"), ("Left year", "Left people")):
-            h[new] = g[old].transform(lambda s: s.rolling(12, min_periods=12).sum())
-        h["Average year"] = g["People"].transform(lambda s: s.rolling(12, min_periods=12).mean())
+        h = self.frames["history"]
         self.frames["history"] = h[h.Month >= pd.Timestamp(2011, 7, 1)]
         for f in self.frames.values():
             for c in f.columns:
@@ -129,8 +124,8 @@ class Report:
             ("change_share", "Change in a year, in percent", "history", "DIVIDE([Change in a year], [People a year before])", PCT1, ""),
             ("best", "Best estimate", "months", f"CALCULATE(SUM(Months[Best people]), {last})", INT, "Reported people, plus the ones who were missing and came back within three months, minus the ones counted twice."),
             ("reported", "Reported people", "months", f"CALCULATE(SUM(Months[Reported people]), {last})", INT, "The number in the file."),
-            ("joined", "People who joined", "history", "SUM(History[Joined people])", INT, "Joining records of the month."),
-            ("left", "People who left", "history", "SUM(History[Left people])", INT, "Leaving records of the month."),
+            ("joined", "People who joined", "history", "SUM(History[Joined people])", INT, "Joining records of the month. Months with fewer than ten are counted with the small agencies."),
+            ("left", "People who left", "history", "SUM(History[Left people])", INT, "Leaving records of the month. Months with fewer than ten are counted with the small agencies."),
             ("turnover", "Turnover", "history", f"CALCULATE(DIVIDE(SUM(History[Left year]), SUM(History[Average year])), {last})", PCT1, "People who left in twelve months, divided by the average number of people in those months."),
             ("hiring", "Hiring", "history", f"CALCULATE(DIVIDE(SUM(History[Joined year]), SUM(History[Average year])), {last})", PCT1, "People who joined in twelve months, divided by the average number of people."),
             ("turnover_now", "Turnover in 12 months", "history", f"CALCULATE(DIVIDE(SUM(History[Left year]), SUM(History[Average year])), {now})", PCT1, ""),

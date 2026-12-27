@@ -48,7 +48,9 @@ def connect(memory: str = "10GB") -> duckdb.DuckDBPyConnection:
 
 
 def load(con: duckdb.DuckDBPyConnection, table: str, path) -> None:
-    con.execute(f"create or replace table {table} as select (row_number() over ())::int id, {FIELDS}{EXTRA} from '{path}'")
+    """The numbers of the records follow their content, so that a second run gives exactly the same result."""
+    order = "u, scd, occ, edu, pp, gr, age, vet, ten, app, ws, sup, stp, ns, los"
+    con.execute(f"create or replace table {table} as select (row_number() over (order by {order}))::int id, * from (select {FIELDS}{EXTRA} from '{path}')")
 
 
 def match(con: duckdb.DuckDBPyConnection, before: str = "before", after: str = "after") -> None:

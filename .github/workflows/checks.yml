@@ -1,0 +1,51 @@
+# Every change is checked: the rules on invented cases, every number against the data, the packages with the tools of their makers, and the site in a real browser.
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rules:
+    name: Rules, numbers and packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: pyproject.toml }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: 10.0.x }
+      - run: pip install -q -e ".[pages,files,dev]"
+      - run: ruff check . && ruff format --check .
+      - name: Rules on invented cases, numbers against the data, flows step by step
+        run: python -m pytest -q tests --ignore tests/browser
+      - name: The code of the pages and the Office Script
+        run: cd site && npm ci --silent && cd .. && node --test tests/js/*.test.mjs
+      - name: The pages are the ones that the programs write
+        run: python -m pages.build && git diff --stat --exit-code -- site/public
+      - name: Read the Power BI model with Microsoft's own library
+        run: dotnet run --project tests/tmdl -- "powerbi/Everyone Accounted For.SemanticModel/definition"
+      - name: Pack the Power Platform solution with Microsoft's own tool
+        run: dotnet tool install --global Microsoft.PowerApps.CLI.Tool && pac solution pack --folder power-platform/solution --zipfile solution.zip --packagetype Unmanaged
+      - name: Read the Salesforce package with Salesforce's own library
+        run: cd tests/salesforce && npm ci --silent && node check.mjs
+      - name: Read the Power Query with Microsoft's own parser
+        run: cd tests/powerquery && npm ci --silent && node check.mjs
+  browser:
+    name: The site on a desk, a tablet and a phone
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: pyproject.toml }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: cd site && npm ci --silent && npm run build
+      - run: pip install -q -e ".[dev]"
+      - run: python -m pytest -q tests/browser
