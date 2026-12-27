@@ -1,0 +1,69 @@
+{
+ "month": "202610",
+ "version": 1,
+ "head": 2020602,
+ "before": 2017021,
+ "joined": 19398,
+ "left": 18830,
+ "gap": 3013,
+ "found": [
+  {
+   "check": "emptied",
+   "level": "note",
+   "n": 1379,
+   "detail": [
+    [
+     "ARAP",
+     2082,
+     1096
+    ],
+    [
+     "DD53",
+     287,
+     283
+    ]
+   ]
+  },
+  {
+   "check": "records",
+   "level": "note",
+   "n": 2289,
+   "detail": [
+    [
+     "AR",
+     1438,
+     135
+    ],
+    [
+     "AF",
+     1127,
+     141
+    ]
+   ]
+  },
+  {
+   "check": "codes",
+   "level": "note",
+   "n": 1396,
+   "detail": [
+    [
+     "AR**",
+     1054
+    ],
+    [
+     "HU**",
+     342
+    ]
+   ]
+  },
+  {
+   "check": "fields",
+   "level": "note",
+   "n": 67360,
+   "detail": [
+    "no_tenure"
+   ]
+  }
+ ],
+ "decision": "note"
+}

@@ -24,6 +24,7 @@ SHORT = {
     "VAEB": "VA Information and Technology", "VADG": "VA Acquisition, Logistics and Construction", "VADA": "VA Management Office",
     "SM03": "Smithsonian Institution", "FQ00": "Court Services and Offender Supervision", "ARX7": "Army Tank and Armament Command",
     "ARNG": "Army National Guard", "AFNG": "Air National Guard", "IN01": "Office of the Secretary of the Interior",
+    "DD53": "Defense POW/MIA Accounting Agency",
 }  # fmt: skip
 UPPER = {"NASA", "U.S.", "US", "USAF", "DHS", "FBI", "VA", "II", "III", "NOAA", "HQ", "DHA", "IT", "HHS"}
 LOWER = {"of", "the", "and", "for", "in", "to", "on", "at", "by", "under", "or", "with", "from"}

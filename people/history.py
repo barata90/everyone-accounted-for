@@ -22,6 +22,28 @@ def save(con, say=print) -> None:
     say(f"history kept: {UNITS.stat().st_size / 1e6:.1f} MB and {RECORDS.stat().st_size / 1e6:.1f} MB")
 
 
+def extend(con, months: list[str], recounted: list[str]) -> None:
+    """After a monthly check: put the checked months into the memory, so that the next month can be compared with them."""
+    now, sent = ", ".join(str(number(m)) for m in months), ", ".join(str(number(m)) for m in recounted)
+    for path, query in (
+        (
+            UNITS,
+            f"""select * from '{UNITS}' where mi not in ({now}) union all by name
+            select f.mi, f.u, f.ag, f.n, f.copies, f.no_job, f.no_edu, f.no_tenure, b.open, (b.gone + b.missing + b.away)::int lost
+            from filed f join versions v using (mi, v) left join balance b using (mi, u) where v.newest and f.mi in ({now}) order by u, mi""",
+        ),
+        (
+            RECORDS,
+            f"""select * from '{RECORDS}' where mi not in ({sent})
+            union all select 'separations', mi, ag, u, sum(n)::int from left_sent where newest and mi in ({sent}) group by all
+            union all select 'accessions', mi, ag, u, sum(n)::int from joined_sent where newest and mi in ({sent}) group by all order by kind, u, mi""",
+        ),
+    ):
+        fresh = path.with_suffix(".part")
+        con.execute(f"copy ({query}) to '{fresh}' {FORMAT}")
+        fresh.rename(path)
+
+
 def unpack(before: str, months: int = 14) -> None:
     """Write the kept months as if they had just been counted. Files that exist are left alone."""
     con = duckdb.connect()

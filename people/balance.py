@@ -74,7 +74,6 @@ def run(con, facts=WORK / "facts", store=WORK / "balance.parquet", say=print) ->
     if off:
         raise RuntimeError(f"the balance does not close: {off} people in {lines} lines")
     con.execute(f"copy balance to '{store}'")
-    con.execute(f"copy moves to '{WORK}/moves.parquet'")
     say(f"balance closes for all {lines:,} lines of unit and month")
 
 
