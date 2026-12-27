@@ -13,7 +13,7 @@ import sys
 
 import duckdb
 
-from . import balance, cases, checks, facts, findings, history, names_of, official, outside, pack, reasons, results, source, trace, unique
+from . import balance, cases, checks, facts, findings, history, names_of, official, outside, pack, quality, reasons, results, source, trace, unique
 from .paths import WORK
 
 STORE = WORK / "build.duckdb"
@@ -49,7 +49,7 @@ def check() -> None:
 STEPS = {
     "fetch": fetch, "count": count, "trace": trace.run, "facts": facts.run, "names": names_of.run, "explain": explain, "check": check,
     "results": lambda: results.run(json.loads((WORK / "checks.json").read_text()), STORE), "findings": findings.run, "official": official.run, "cases": cases.run,
-    "pack": lambda: pack.run(MONTH, OTHERS), "unique": lambda: unique.run(MONTH),
+    "pack": lambda: pack.run(MONTH, OTHERS), "unique": lambda: unique.run(MONTH), "quality": quality.run,
 }  # fmt: skip
 
 

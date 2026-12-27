@@ -20,6 +20,7 @@ PAGES = [
     "better",
     "calendar_page",
     "systems",
+    "plan",
     "nusabi_page",
     "downloads",
     "method",

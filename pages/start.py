@@ -54,7 +54,8 @@ def write():
         ("Tests before release", "/tests", "The test script for a new report. It runs here, on this site, while you watch."),
         ("Faster and simpler", "/better", "Where time is lost, what I would change first, and what it brings."),
         ("Dates for every country", "/calendar", "Reporting days that work in Kuala Lumpur, Houston and Oslo at the same time."),
-        ("Workday, Power Platform, Salesforce", "/systems", "Report designs, flows, forms and packages, ready to load."),
+        ("Workday, Power Platform, Salesforce", "/systems", "Report designs, flows, a request form and packages, and how each of them was tested."),
+        ("My first 90 days", "/plan", "How the monthly check comes into your team: steps, hours, partners and risks."),
     ]
     rows = "".join(f'<li><a href="{h}"><b>{t}</b><span>{d}</span></a></li>' for t, h, d in inside)
     body = f"""<section class="peach hero"><div class="wrap">
@@ -102,7 +103,7 @@ def write():
 #crowd button[data-k=missing] span,#crowd button[data-k=gone] span{max-width:17ch}#crowd button:hover span,#crowd button[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .finds{list-style:none;margin-top:26px;border-top:2px solid var(--ink)}.finds li{border-bottom:1px solid var(--line-2)}.finds button{display:flex;width:100%;justify-content:space-between;gap:20px;align-items:center;padding:19px 0;border:0;background:none;text-align:left;cursor:pointer;font-size:clamp(19px,1.8vw,23px);line-height:1.25}.finds button b{font-weight:690}
 .finds button::after{content:'';flex:none;width:12px;height:12px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px)}.finds button[aria-expanded=true]::after{transform:rotate(225deg) translate(-3px,-3px)}.finds li>div{padding:0 0 28px}.mini-said{min-height:3.2em;font-weight:620;padding-left:6px}.finds .do{margin-top:10px;font-weight:640}
-@media(max-width:900px){.hero-two{grid-template-columns:1fr}}@media(max-width:719px){#crowd button span{max-width:none!important}}"""
+@media(max-width:1080px){.crowd{grid-template-columns:minmax(0,1fr)}}@media(max-width:900px){.hero-two{grid-template-columns:1fr}}@media(max-width:719px){#crowd button span{max-width:none!important}}"""
     page(
         "index",
         "Everyone Accounted For: a reason for every person in a headcount",

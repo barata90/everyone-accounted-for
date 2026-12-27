@@ -55,7 +55,7 @@ def write():
     style = """.choices{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:end}.choices .field:nth-child(3){flex:1 1 300px;max-width:420px}.tight-row{gap:8px;flex-wrap:nowrap}.tight-row select{min-width:0}
 .checks{list-style:none;border-top:2px solid var(--ink)}.checks li{border-bottom:1px solid var(--line-2)}.checks button{display:grid;grid-template-columns:74px 1fr;gap:16px;width:100%;padding:14px 8px;border:0;background:none;text-align:left;cursor:pointer;line-height:1.42}.checks button:hover{background:rgb(255 255 255/.7)}.checks button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:8px}.checks .pill{justify-self:start;align-self:start}.pill.hold{background:var(--miss);color:#fff}.checks .pill.ok{background:var(--in-soft)}
 .nowrap{white-space:nowrap}td small{color:var(--ink-3);font-size:15px}
-@media(max-width:640px){.choices .field{flex:1 1 100%}.tight-row select{flex:1}}"""
+@media(max-width:640px){.choices .field{flex:1 1 100%;min-width:0}.tight-row{min-width:0}.tight-row select{flex:1 1 0;width:0}}"""
     page(
         "check",
         "Headcount check: does this month add up?",

@@ -1,6 +1,6 @@
 // Reads the Power BI model back with Microsoft's own library, the one that Power BI Desktop uses, and validates it.
 //
-//   dotnet run --project tests/tmdl -- "powerbi/Every Line Checked.SemanticModel/definition"
+//   dotnet run --project tests/tmdl -- "powerbi/Everyone Accounted For.SemanticModel/definition"
 
 using Microsoft.AnalysisServices.Tabular;
 

@@ -61,7 +61,7 @@ def dashboard(browser, base: str) -> None:
     tab(2)
     one("q_board", "nusabi-board.webp")
     tab(4)
-    one("w_age", "nusabi-pyramid.webp", 900, 8)
+    one("w_age", "nusabi-pyramid.webp", 900, -6)
     page.close()
 
 

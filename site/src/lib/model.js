@@ -59,6 +59,9 @@ export function tidy(r) {
 const where = (filters, more = []) => { const all = [...more, ...filters.map((f) => `${FIELDS[f.field].sql} in (${f.values.map((v) => (FIELDS[f.field].time ? Number(v) : q(v))).join(', ')})`)]; return all.length ? ` where ${all.join(' and ')}` : ''; };
 export const tables = (r) => (MEASURES[r.measure].turnover ? ['people_202610', 'people_202510', 'moves'] : isMoves(r) ? ['moves'] : [`people_${r.date}`]);
 
+/** How many records a report reads. */
+export const records = (r) => tables(r).reduce((a, t) => a + NAMES.records[t], 0);
+
 /** One query gives the cells, the totals of rows and columns, and the total of everything. */
 export function sql(r) {
   const m = MEASURES[r.measure];
@@ -118,8 +121,9 @@ export function grid(r, lines) {
   }
   if (!r.cols) for (const [k, c] of cells) rowSum.set(k.split('|')[0], c);
   const sort = (f, sums) => { const keys = [...sums.keys()]; if (f.order) return keys.sort((x, y) => f.order.indexOf(x) - f.order.indexOf(y)); if (f.time) return keys.sort((x, y) => x - y); return keys.sort((x, y) => (sums.get(y).v ?? -1) - (sums.get(x).v ?? -1)); };
-  const rows = sort(fr, rowSum);
-  const cols = fc ? sort(fc, colSum) : [''];
+  const live = (sums) => (k) => sums.get(k).n > 0; // a share needs people behind it
+  const rows = sort(fr, rowSum).filter(live(rowSum));
+  const cols = fc ? sort(fc, colSum).filter(live(colSum)) : [''];
   const hidden = protect(cells, { rows, cols, adds: m.adds || Boolean(m.part) || Boolean(m.turnover) });
   for (const s of [rowSum, colSum]) for (const c of s.values()) if (c.n > 0 && c.n < SMALLEST) c.hidden = true;
   const show = (f) => (v) => (v === 'Not reported' ? v : f.show ? f.show(String(v)) : String(v));

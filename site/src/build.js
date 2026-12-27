@@ -2,7 +2,7 @@
 import { ask, answerWith, EXAMPLES } from './lib/ask.js';
 import { C, onResize } from './lib/draw.js';
 import { engine, query, table } from './lib/engine.js';
-import { DATES, definition, FIELDS, fieldsFor, fresh, grid, isMoves, MEASURES, PERIODS, recipe, sql, tables, tidy, title } from './lib/model.js';
+import { DATES, definition, FIELDS, fieldsFor, fresh, grid, isMoves, MEASURES, PERIODS, recipe, records, sql, tables, tidy, title } from './lib/model.js';
 import { $, $$, answer, copy, esc, list, n, one, pct } from './lib/say.js';
 
 let r = fresh();
@@ -30,7 +30,7 @@ async function run() {
     shown = null;
     paint();
     $('#load').hidden = false;
-    $('#load').textContent = `${n(isMoves(r) ? 1773000 : 2020602)} records read in ${one((performance.now() - start) / 1000)} seconds, on your computer.`;
+    $('#load').textContent = `${n(records(r))} records read in ${one((performance.now() - start) / 1000)} seconds, on your computer.`;
     overall();
     texts();
   } catch (e) {
@@ -60,7 +60,7 @@ function paint() {
     const c = cell(a, '');
     return `<tr><th scope="row">${esc(g.showRow(a))}</th><td class="bar" data-a="${esc(a)}" data-b=""><i style="width:${c && !c.hidden && c.v > 0 ? ((c.v / hi) * 100).toFixed(1) : 0}%;background:${m.moves === 'Joined' ? C.in : m.moves === 'Left' || m.turnover ? C.out : '#2f7fc1'}"></i></td>${put(c, a, '')}</tr>`;
   };
-  box.innerHTML = `<div class="scroll" tabindex="0"><table class="grid${r.cols ? ' cross' : ''}"><thead>${head}</thead><tbody>${rows.map(line).join('')}</tbody><tfoot><tr><th scope="row">All</th>${r.cols ? cols.map((b) => put(g.colSum.get(b), '', b)).join('') : '<td></td>'}${put(g.all, '', '')}</tr></tfoot></table></div>`;
+  box.innerHTML = `<div class="scroll" tabindex="0"><table class="grid${r.cols ? ` cross${cols.length > 7 ? ' dense' : ''}` : ''}"><thead>${head}</thead><tbody>${rows.map(line).join('')}</tbody><tfoot><tr><th scope="row">All</th>${r.cols ? cols.map((b) => put(g.colSum.get(b), '', b)).join('') : '<td></td>'}${put(g.all, '', '')}</tr></tfoot></table></div>`;
   const cut = [g.rows.length > most ? `The ${most} largest of ${n(g.rows.length)} ${FIELDS[r.rows].many} are shown. The download has all of them.` : '', g.cols.length > 14 ? `The first 14 of ${g.cols.length} columns are shown.` : '', g.hidden ? `${g.hidden === 1 ? 'One small group is' : `${n(g.hidden)} small groups are`} hidden. When a single group is under 10, the next smallest is hidden too, so nobody can work it out from the total.` : '', time ? '' : ''].filter(Boolean);
   $('#cut').textContent = cut.join(' ');
 }
@@ -73,11 +73,12 @@ function overall() {
   const name = (k) => { const [a, b] = k.split('|'); return r.cols ? `${g.showRow(a)}, ${g.showCol(b)}` : g.showRow(a); };
   const [first, last] = [c[0], c.at(-1)];
   const lines = m.adds ? [`${name(first[0])} is the largest with ${fmt(first[1].v)}, ${pct(first[1].v / g.all.v)} of the total of ${fmt(g.all.v)}.`, c.length > 5 ? (() => { let run = 0; let k = 0; for (const x of c) { run += x[1].v; k += 1; if (run >= g.all.v * 0.8) break; } return k < c.length * 0.7 ? `${n(k)} of ${n(c.length)} ${r.cols ? 'groups' : FIELDS[r.rows].many} hold 80% of it.` : 'It is spread out: no small number of groups holds most of it.'; })() : '']
-    : [`For everybody together it is ${fmt(g.all.v)}.`, `The highest is ${name(first[0])} with ${fmt(first[1].v)}, the lowest is ${name(last[0])} with ${fmt(last[1].v)}.`];
+    : [`For everybody together it is ${fmt(g.all.v)}.`, `The highest is ${name(first[0])} with ${fmt(first[1].v)}, the lowest is ${name(last[0])} with ${fmt(last[1].v)}.`, m.turnover && first[1].v > 1 ? ABOVE : ''];
   answer(said, { kind: m.moves === 'Joined' ? 'in' : 'out', title: m.adds ? `${fmt(g.all.v)} in total` : `${fmt(g.all.v)} for everybody`, lines, todo: 'Click a number to see what is special about this group.' });
 }
 
 const low = (t) => t[0].toLowerCase() + t.slice(1);
+const ABOVE = 'More than 100% means that more people left in the year than worked there on average. This happens with seasonal work and short contracts.';
 const LOOK = {
   age: (t) => (/^\d/.test(t) ? `are aged ${t}` : t === 'Under 20' ? 'are under 20' : `are ${t}`), service: (t) => `have ${low(t)}${/years? or more$|years?$/.test(t) ? ' of service' : ''}`, education: (t) => `have ${/degree|doctorate/i.test(t) ? 'a ' : ''}${low(t)}${t === 'High school or less' ? '' : ''}`,
   family: (t) => `work in ${t}`, role: (t) => ({ Manager: 'are managers', 'Team leader': 'are team leaders', Staff: 'have no staff to lead' })[t] ?? `are ${low(t)}`, contract: (t) => `have a ${low(t)} contract`, department: (t) => `work in ${t}`,
@@ -115,7 +116,7 @@ async function explain(a, b) {
     else if (same.length > 2) { const rank = same.filter(([, x]) => x.v > c.v).length + 1; lines.push(rank === 1 ? `The highest of ${same.length} ${field.many}.` : rank === same.length ? `The lowest of ${same.length} ${field.many}.` : `Number ${rank} of ${same.length} ${field.many}.`); }
   }
   if (r.measure === 'pay') lines.push(`${n(c.n)} records show pay here.`);
-  if (m.turnover) lines.push(`${n(c.part ?? 0)} people left, from an average of ${n(c.n)}.`);
+  if (m.turnover) lines.push(`${n(c.part ?? 0)} people left, from an average of ${n(c.n)}.`, c.v > 1 ? ABOVE : '');
   const key = shown;
   answer(said, { kind: m.moves === 'Joined' ? 'in' : 'out', title: `${name}: ${fmt(c.v)}`, lines: [...lines, 'Looking for what is special about this group.'] });
   const filters = [a ? { field: r.rows, values: [a] } : null, b ? { field: r.cols, values: [b] } : null].filter(Boolean);

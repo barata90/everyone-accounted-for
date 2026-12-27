@@ -22,6 +22,7 @@ MORE = [
     ("Faster and simpler", "/better"),
     ("Dates for every country", "/calendar"),
     ("Workday, Power Platform, Salesforce", "/systems"),
+    ("My first 90 days", "/plan"),
     ("NusaBI, my own Power BI", "/nusabi"),
     ("Downloads", "/downloads"),
     ("Method and limits", "/method"),

@@ -4,7 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "cleanUrls": true,
-  "rewrites": [{ "source": "/report", "destination": "/report/index.html" }],
+  "rewrites": [
+    { "source": "/report", "destination": "/report/index.html" },
+    { "source": "/feed", "destination": "/feed.json" }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },

@@ -14,7 +14,7 @@ from .results import save
 from .source import newest
 from .trace import connect
 
-AGE = "case age_bracket when 'LESS THAN 20' then 'Under 20' when '65 OR MORE' then '65 and over' when '' then 'Not reported' else coalesce(age_bracket, 'Not reported') end"
+AGE = "case age_bracket when 'LESS THAN 20' then 'Under 20' when '65 OR MORE' then '65 and over' when '' then 'Not reported' when 'UNSPECIFIED' then 'Not reported' else coalesce(age_bracket, 'Not reported') end"
 SERVICE = """case when los is null then 'Not reported' when los < 1 then 'Under 1 year' when los < 3 then '1 to 2 years' when los < 5 then '3 to 4 years'
   when los < 10 then '5 to 9 years' when los < 15 then '10 to 14 years' when los < 20 then '15 to 19 years' when los < 25 then '20 to 24 years'
   when los < 30 then '25 to 29 years' else '30 years or more' end"""
@@ -67,6 +67,8 @@ def run(month: str, extra: list[str], years: int = 3, say=print) -> None:
     cats = {}
     for kind, code, name in (("accessions", "accession_category_code", "accession_category"), ("separations", "separation_category_code", "separation_category")):
         cats.update(dict(con.execute(f"select {code}, any_value({name}) from '{newest(kind)[month].path}' group by 1").fetchall()))
-    save("build/names", {"job": {c: ("Not reported" if (v or "") in ("INVALID", "") else nice(v)) for c, v in jobs}, "fam": families(fams), "ag": DEPARTMENTS,
+    records = {p.stem: con.execute(f"select count(*) from '{p}'").fetchall()[0][0] for p in sorted(folder.glob("*.parquet"))}
+    save("build/names", {"records": records,
+                         "job": {c: ("Not reported" if (v or "") in ("INVALID", "") else nice(v)) for c, v in jobs}, "fam": families(fams), "ag": DEPARTMENTS,
                          "st": STATES, "cat": cats, "months": [month, *extra], "events": [start, month]})  # fmt: skip
     say({p.name: round(p.stat().st_size / 1e6, 2) for p in sorted(folder.iterdir())})

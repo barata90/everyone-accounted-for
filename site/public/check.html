@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/style.css"><style>.choices{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:end}.choices .field:nth-child(3){flex:1 1 300px;max-width:420px}.tight-row{gap:8px;flex-wrap:nowrap}.tight-row select{min-width:0}
 .checks{list-style:none;border-top:2px solid var(--ink)}.checks li{border-bottom:1px solid var(--line-2)}.checks button{display:grid;grid-template-columns:74px 1fr;gap:16px;width:100%;padding:14px 8px;border:0;background:none;text-align:left;cursor:pointer;line-height:1.42}.checks button:hover{background:rgb(255 255 255/.7)}.checks button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:8px}.checks .pill{justify-self:start;align-self:start}.pill.hold{background:var(--miss);color:#fff}.checks .pill.ok{background:var(--in-soft)}
 .nowrap{white-space:nowrap}td small{color:var(--ink-3);font-size:15px}
-@media(max-width:640px){.choices .field{flex:1 1 100%}.tight-row select{flex:1}}</style><script type="module" src="/js/check.js"></script><script type="module" src="/js/menu.js"></script>
+@media(max-width:640px){.choices .field{flex:1 1 100%;min-width:0}.tight-row{min-width:0}.tight-row select{flex:1 1 0;width:0}}</style><script type="module" src="/js/check.js"></script><script type="module" src="/js/menu.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -43,7 +43,7 @@
 <footer class="foot"><div class="wrap">
 <div><p><b>Amrin Barata</b></p><p>Statistician with more than ten years in official statistics, now a master's student in artificial intelligence.</p><p style="margin-top:12px"><a href="https://github.com/barata90/everyone-accounted-for">All code on GitHub</a></p></div>
 <nav aria-label="Main pages again"><ul><li><a href="/">Start</a></li><li><a href="/check">Headcount check</a></li><li><a href="/report">Dashboard</a></li><li><a href="/build">Build a report</a></li><li><a href="/desk">Question desk</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/training">Training</a></li><li><a href="/skills">Skills</a></li></ul></nav>
-<nav aria-label="More pages"><ul><li><a href="/tests">Tests before release</a></li><li><a href="/better">Faster and simpler</a></li><li><a href="/calendar">Dates for every country</a></li><li><a href="/systems">Workday, Power Platform, Salesforce</a></li><li><a href="/nusabi">NusaBI, my own Power BI</a></li><li><a href="/downloads">Downloads</a></li><li><a href="/method">Method and limits</a></li></ul></nav>
+<nav aria-label="More pages"><ul><li><a href="/tests">Tests before release</a></li><li><a href="/better">Faster and simpler</a></li><li><a href="/calendar">Dates for every country</a></li><li><a href="/systems">Workday, Power Platform, Salesforce</a></li><li><a href="/plan">My first 90 days</a></li><li><a href="/nusabi">NusaBI, my own Power BI</a></li><li><a href="/downloads">Downloads</a></li><li><a href="/method">Method and limits</a></li></ul></nav>
 <p class="fine">The people are real, and nobody is named. Data: <a href="https://data.opm.gov">Federal Workforce Data</a>, U.S. Office of Personnel Management, public domain; <a href="https://doi.org/10.24432/C57S4H">Incident management process log</a>, UCI Machine Learning Repository, CC BY 4.0; <a href="https://www.bls.gov/jlt/">Job Openings and Labor Turnover Survey</a>, U.S. Bureau of Labor Statistics. This is an independent study. None of these publishers has reviewed it.</p>
 </div></footer>
 </body>

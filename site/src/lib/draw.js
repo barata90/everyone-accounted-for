@@ -59,21 +59,38 @@ export function walk(box, steps, { picked = null, pick, fmt }) {
   return low;
 }
 
+const ruler = document.createElement('canvas').getContext('2d');
+/** Splits a name into at most two lines, measured in the bold letters of a chosen bar, so that nothing moves after a click. */
+function twoLines(text, room) {
+  ruler.font = '680 16px Mona, system-ui, sans-serif';
+  const fits = (t) => ruler.measureText(t).width <= room;
+  if (fits(text)) return [text];
+  const words = text.split(' ');
+  let first = words.shift();
+  while (words.length && fits(`${first} ${words[0]}`)) first += ` ${words.shift()}`;
+  let rest = words.join(' ');
+  if (!fits(rest)) { while (rest && !fits(`${rest}…`)) rest = rest.slice(0, -1); rest = `${rest.trimEnd()}…`; }
+  return [first, rest];
+}
 /** Ranked bars with the value at the end. */
 export function bars(box, items, { picked = null, pick, fmt, color = C.out, labelShare = 0.4, labelMax = 330, tip, most }) {
   const w = width(box);
   const narrow = w < 520;
   const labelW = narrow ? 0 : Math.min(labelMax, w * labelShare);
   const valueW = 92;
-  const rowH = narrow ? 50 : 36;
   const max = most ?? Math.max(...items.map((d) => d.v), 1e-9);
+  let y = 0;
   const g = items.map((d, i) => {
-    const y = i * rowH;
-    const by = narrow ? y + 24 : y + 9;
+    const name = twoLines(d.label, narrow ? w - 12 : labelW - 16);
+    const rowH = (narrow ? 50 : 36) + (name.length - 1) * 19;
+    const by = narrow ? y + 24 + (name.length - 1) * 19 : y + rowH / 2 - 9;
+    const top = narrow ? y + 17 : y + rowH / 2 + 6 - (name.length - 1) * 9.5;
     const len = Math.max(d.v > 0 ? 2.5 : 0, (d.v / max) * (w - labelW - valueW));
-    return `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${esc(`${d.label}: ${fmt(d.v, d)}`)}"><rect class="ring" x="0" y="${y + 1}" width="${w}" height="${rowH - 2}" rx="6" fill="${picked === i ? '#fff1e6' : 'transparent'}"/><text x="6" y="${narrow ? y + 17 : y + 24}" font-size="16" font-weight="${picked === i ? 680 : 480}">${esc(d.label)}</text><rect x="${labelW}" y="${by}" width="${len.toFixed(1)}" height="18" rx="4" fill="${d.color ?? color}" opacity="${picked === null || picked === i ? 1 : 0.5}"/><text x="${(labelW + len + 8).toFixed(1)}" y="${by + 14.5}" font-size="16" font-weight="640">${fmt(d.v, d)}</text></g>`;
+    const row = `<g class="hit" data-i="${i}" tabindex="0" role="button" aria-label="${esc(`${d.label}: ${fmt(d.v, d)}`)}"><rect class="ring" x="0" y="${y + 1}" width="${w}" height="${rowH - 2}" rx="6" fill="${picked === i ? '#fff1e6' : 'transparent'}"/><text font-size="16" font-weight="${picked === i ? 680 : 480}">${name.map((t, k) => `<tspan x="6" y="${top + k * 19}">${esc(t)}</tspan>`).join('')}</text><rect x="${labelW}" y="${by}" width="${len.toFixed(1)}" height="18" rx="4" fill="${d.color ?? color}" opacity="${picked === null || picked === i ? 1 : 0.5}"/><text x="${(labelW + len + 8).toFixed(1)}" y="${by + 14.5}" font-size="16" font-weight="640">${fmt(d.v, d)}</text></g>`;
+    y += rowH;
+    return row;
   }).join('');
-  mount(box, `<svg viewBox="0 0 ${w} ${rowH * items.length}" height="${rowH * items.length}">${g}</svg>`, { pick: (i) => pick?.(Number(i)), tip: tip && ((i) => tip(items[i])) });
+  mount(box, `<svg viewBox="0 0 ${w} ${y}" height="${y}">${g}</svg>`, { pick: (i) => pick?.(Number(i)), tip: tip && ((i) => tip(items[i])) });
 }
 
 const nice = (v) => { const e = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map((k) => k * e).find((k) => k >= v) ?? v; };
@@ -89,7 +106,7 @@ export function lines(box, xs, series, { height = 300, picked = null, pick, fmt,
   const X = (i) => L + (i / Math.max(1, xs.length - 1)) * (w - L - R);
   const Y = (v) => T + (1 - (v - lo) / (hi - lo || 1)) * (height - T - B);
   const grid = ticks(lo, hi, 4).map((v) => `<path d="M${L} ${Y(v).toFixed(1)}H${w - R}" stroke="${C.line}"/><text x="${L - 9}" y="${(Y(v) + 5).toFixed(1)}" text-anchor="end" font-size="14" fill="${C.soft}" style="fill:${C.soft}">${fmt(v)}</text>`).join('');
-  const every = Math.ceil(xs.length / Math.max(2, Math.floor((w - L) / 96)));
+  const every = Math.ceil(xs.length / Math.max(2, Math.floor((w - L) / 118)));
   const labels = xs.map((x, i) => ((xs.length - 1 - i) % every === 0 ? `<text x="${X(i).toFixed(1)}" y="${height - 8}" text-anchor="${i === xs.length - 1 ? 'end' : 'middle'}" font-size="14" style="fill:${C.soft}">${xLabel(x)}</text>` : '')).join('');
   const paths = series.map((s) => { let d = ''; let on = false; s.v.forEach((v, i) => { if (v === null || !Number.isFinite(v)) { on = false; return; } d += `${on ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`; on = true; }); return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.thin ? 1.6 : 2.4}" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="6 5"' : ''}/>`; }).join('');
   const dots = marks.map((m) => `<circle cx="${X(m.i).toFixed(1)}" cy="${Y(m.v).toFixed(1)}" r="5.5" fill="${m.color}" stroke="#fff" stroke-width="2"/>`).join('');
