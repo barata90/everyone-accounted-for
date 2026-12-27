@@ -329,7 +329,7 @@ class Report:
                 visual("f_leave", "parameter", (0, 9, 8, 5), "Change in people leaving", values=m("x_leave")),
                 visual("f_hire", "parameter", (0, 14, 8, 5), "Change in hiring", values=m("x_hire")),
                 visual("f_fill", "parameter", (0, 19, 8, 5), "Months until a job is filled", values=m("x_fill")),
-                visual("f_cost", "parameter", (0, 24, 8, 5), "Cost of replacing one person, as a share of a year of pay", values=m("x_cost")),
+                visual("f_cost", "parameter", (0, 24, 8, 5), "Cost of replacing a person, as a share of a year of pay", values=m("x_cost")),
                 visual("f_people", "card", (8, 5, 8, 4), None, values=m("plan_people")),
                 visual("f_change", "card", (16, 5, 8, 4), None, values=m("plan_change")),
                 visual("f_empty", "card", (8, 9, 8, 4), None, values=m("plan_empty")),
