@@ -72,7 +72,7 @@ def test_every_page_shows_where_to_click(visit, path):
     page = visit(path)
     page.wait_for_timeout(9000 if path == "/build" else 2600)
     assert page.locator(".hint").count() >= 1
-    assert "Automatic explanation" in page.locator(".answer").first.inner_text()
+    assert "explanation" in page.locator(".answer .auto").first.inner_text().lower()
     assert "and it changes" in page.locator(".answer .self").first.inner_text()
     ring = page.locator(".beacon")
     assert ring.count() == 1 and ring.locator("b").is_visible()
@@ -348,14 +348,35 @@ def test_every_question_has_a_chart_and_every_formula_two_tools(visit):
     for i in range(18):
         explained(page, "#asked-said", lambda i=i: page.locator("#asked-chart .hit").nth(17 - i).click())
         until(page, "document.querySelector('#asked-pic').complete && document.querySelector('#asked-pic').naturalWidth > 500")
-        assert page.get_attribute("#asked-open", "href").startswith("/report")
-    for i in range(13, -1, -1):
+        assert page.get_attribute("#asked-open", "href").startswith(("/report", "/nusabi#team"))
+    for i in range(14, -1, -1):
         explained(page, "#versus-said", lambda i=i: page.locator("#versus tbody tr").nth(i).click())
     for i in range(6):
         page.locator("#questions button").nth(i).click()
         until(page, "document.querySelector('#q-pic').complete && document.querySelector('#q-pic').naturalWidth > 500")
     page.select_option("#m-pick", label="Typical pay")
     assert page.locator("#m-bi mark").count() == 2
+
+
+def test_the_server_for_a_team_is_shown_step_by_step(visit):
+    page = visit("/nusabi")
+    steps = page.locator("#team-steps button")
+    assert steps.count() == 7
+    for i in (1, 2, 3, 4, 5, 6, 0):
+        explained(page, "#team-said", lambda i=i: steps.nth(i).click())
+        until(page, "document.querySelector('#team-pic').complete && document.querySelector('#team-pic').naturalWidth > 1000")
+        assert len(page.get_attribute("#team-pic", "alt")) > 25
+    assert "11 of these 15" in page.inner_text("#compared")
+
+
+def test_a_card_only_claims_to_be_calculated_when_it_is(visit):
+    """Some cards choose between texts that a person wrote. They must not say that the page wrote them from the numbers."""
+    for path in ("/nusabi", "/skills", "/plan", "/better"):
+        page = visit(path)
+        until(page, "[...document.querySelectorAll('.answer[data-fixed]')].every((a) => a.querySelector('.self'))")
+        for card in page.locator(".answer[data-fixed]").all():
+            assert "numbers" not in card.locator(".self").inner_text()
+            assert card.locator(".auto").inner_text().startswith("Explanation")
 
 
 def test_the_plan_explains_every_step_and_every_partner(visit):

@@ -37,14 +37,17 @@ const told = new WeakMap();
 const TURN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 8.2A6.6 6.6 0 0 0 4 7.1M3.8 11.8A6.6 6.6 0 0 0 16 12.9M4 3.2v3.9h3.9M16 16.8v-3.9h-3.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /**
  * Fills an answer badge: the main point, the reasons, what to do, and how the text was made.
- * The badge also says what it is: a text that the page writes by itself and writes again after every click.
+ * The badge also says what it is: a text that the page writes by itself from the numbers, and writes again after every click.
+ * With `data-fixed` the text was written before, and only the choice follows the click. Then the badge does not claim more.
  */
 export function answer(box, { kind = 'out', title, lines = [], todo = '', how = '' }) {
   const act = box.dataset.act ?? 'Click a number';
   const now = told.has(box) && touched > told.get(box); // is this the reply to something that the visitor did?
+  const fixed = 'fixed' in box.dataset;
+  const made = fixed ? (now ? 'This explains what you clicked.' : 'This card explains what you click.') : now ? 'Written a moment ago, from the numbers that you chose.' : 'The page writes this text by itself, from the numbers.';
   told.set(box, performance.now());
   box.className = `answer ${kind}`;
-  box.innerHTML = `<p class="auto">${TURN}<span>Automatic explanation</span><span class="state">${now ? 'Just changed' : 'Try a click'}</span></p><h2>${esc(title)}</h2>${lines.filter(Boolean).map((l) => (Array.isArray(l) ? `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(l)}</p>`)).join('')}${todo ? `<p class="do">${esc(todo)}</p>` : ''}${how ? `<p class="how">${esc(how)}</p>` : ''}<p class="self">${now ? 'Written a moment ago, from the numbers that you chose.' : 'The page writes this text by itself, from the numbers.'} ${esc(act)} ${now ? 'again and it changes again.' : 'and it changes.'}</p>`;
+  box.innerHTML = `<p class="auto">${TURN}<span>${fixed ? 'Explanation' : 'Automatic explanation'}</span><span class="state">${now ? 'Just changed' : 'Try a click'}</span></p><h2>${esc(title)}</h2>${lines.filter(Boolean).map((l) => (Array.isArray(l) ? `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(l)}</p>`)).join('')}${todo ? `<p class="do">${esc(todo)}</p>` : ''}${how ? `<p class="how">${esc(how)}</p>` : ''}<p class="self">${made} ${esc(act)} ${now ? 'again and it changes again.' : 'and it changes.'}</p>`;
   if (now && !calm()) { void box.offsetWidth; box.classList.add('told'); }
 }
 export async function copy(text, button) {

@@ -11,6 +11,7 @@ dependencies = ["duckdb>=1.4", "pandas>=2.2", "pyarrow>=18", "requests>=2.32", "
 [project.optional-dependencies]
 pages = ["pillow>=11", "markdown>=3.7", "holidays==0.111"]
 files = ["openpyxl>=3.1", "python-docx>=1.1", "python-pptx>=1.0"]
+team = ["psycopg[binary]>=3.2"]
 dev = ["pytest>=8", "ruff>=0.9", "playwright>=1.50"]
 
 [tool.setuptools]

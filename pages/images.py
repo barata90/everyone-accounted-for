@@ -149,6 +149,56 @@ def screens(browser, base: str) -> None:
     page.close()
 
 
+def team(browser, base: str) -> None:
+    """NusaBI for a team. This step needs the server of NusaBI with the tables of this site, see nusabi/team.py, and a mailbox for tests:
+    docker run -d -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/mailpit"""
+
+    def open_as(name: str | None):
+        page = browser.new_context(viewport={"width": 1200, "height": 750}, device_scale_factor=1.5, base_url="http://localhost:8080", timezone_id="Asia/Jakarta").new_page()
+        page.goto("/")
+        page.get_by_label("Name", exact=True).wait_for()
+        if name:
+            page.get_by_label("Name", exact=True).fill(name)
+            page.get_by_label("Password", exact=True).fill(f"try-{name}-{name}")
+            page.get_by_role("button", name="Sign in", exact=True).click()
+            page.get_by_test_id("team-reports").wait_for()
+        page.wait_for_timeout(700)
+        return page
+
+    save(open_as(None).screenshot(), "team-gate.webp", 1200)
+    page = open_as("data")
+    save(page.screenshot(), "team-home.webp", 1200)
+    page.get_by_role("button", name="Updates").click()
+    page.get_by_test_id("team-runs").wait_for()
+    page.wait_for_timeout(400)
+    save(page.screenshot(), "team-updates.webp", 1200)
+    page.goto("/?new")
+    page.get_by_test_id("empty-database").click()
+    page.get_by_test_id("db-tables").get_by_role("button", name="leaving").click()
+    page.get_by_test_id("db-preview").wait_for()
+    page.wait_for_timeout(2500)
+    save(page.screenshot(), "team-database.webp", 1200)
+    lead = open_as("justice")
+    lead.get_by_role("button", name="Email").click()
+    lead.get_by_test_id("mail-form").locator("select").first.select_option(label="Summary")
+    lead.get_by_test_id("mail-now").click()
+    lead.get_by_text("An example was sent").wait_for()
+    lead.goto("/")
+    lead.get_by_role("link", name="Everyone Accounted For").click()
+    lead.wait_for_timeout(5000)
+    lead.add_style_tag(content=".reader-invite { display: none !important }")
+    save(lead.screenshot(), "team-lead.webp", 1200)
+    lead.goto("http://localhost:8025/view/latest.html")
+    lead.set_viewport_size({"width": 760, "height": 475})
+    lead.wait_for_timeout(500)
+    save(lead.screenshot(), "team-mail.webp", 1140)
+    # The list of people comes last, when somebody has signed in.
+    page.goto("/?people")
+    page.get_by_test_id("team-people").wait_for()
+    page.wait_for_timeout(400)
+    save(page.screenshot(), "team-people.webp", 1200)
+
+
 def site(browser, base: str) -> None:
     page = browser.new_context(viewport={"width": 1280, "height": 1000}, device_scale_factor=1.5).new_page()
     page.goto(f"{base}/check#202609/ARAF")
@@ -182,8 +232,8 @@ def main(base: str) -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"), args=["--no-sandbox"])
         wanted = sys.argv[2:]
-        for step in (card, dashboard, screens, site):
-            if not wanted or step.__name__ in wanted:
+        for step in (card, dashboard, screens, site, team):
+            if step.__name__ in wanted or (not wanted and step is not team):
                 step(browser, base)
         browser.close()
 

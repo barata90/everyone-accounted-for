@@ -125,7 +125,7 @@ def write():
     }
 <ol class="picks" id="reports">{
         names
-    }</ol><div class="with-answer" style="margin-top:26px"><div><h3 id="r-name"></h3><p id="r-question" class="lead" style="margin-top:6px;font-size:20px"></p><dl class="facts" id="r-facts"></dl></div><div class="answer out" id="r-said" data-act="Click a design" aria-live="polite"><h2>&nbsp;</h2></div></div>
+    }</ol><div class="with-answer" style="margin-top:26px"><div><h3 id="r-name"></h3><p id="r-question" class="lead" style="margin-top:6px;font-size:20px"></p><dl class="facts" id="r-facts"></dl></div><div class="answer out" id="r-said" data-fixed data-act="Click a design" aria-live="polite"><h2>&nbsp;</h2></div></div>
 <div class="two" style="margin-top:44px"><div><h3>{
         word(k["fields"]).capitalize()
     } calculated fields, each with a test</h3><p style="margin:8px 0 14px">A field may be used only after its test came out as written.</p><label class="field">Field<select id="f-pick">{

@@ -8,7 +8,8 @@ from people.paths import DATA, ROOT, SITE
 
 from .counts import counts
 from .nusabi_asked import ADS, COMPARED, PAGES, READ, asked
-from .shell import esc, hint, n, page, pic
+from .nusabi_team import DOC, START, measured, steps
+from .shell import esc, hint, n, page, pic, table
 
 NUSABI, SOURCE = "/report?new", "https://github.com/barata90/NusaBI"
 QUESTIONS = [
@@ -57,22 +58,24 @@ def write():
                 "rule": bool(rule),
             }
         )
+    team = steps(f)
     compared = [{"title": c["need"], "best": c["best"], "why": c["why"], "from": [PAGES[x] for x in c["from"]]} for c in COMPARED]
-    (DATA / "nusabi.json").write_text(json.dumps({"ads": ADS, "asked": want, "compared": compared, "questions": QUESTIONS, "formulas": formulas}, ensure_ascii=False))
+    (DATA / "nusabi.json").write_text(json.dumps({"ads": ADS, "asked": want, "compared": compared, "questions": QUESTIONS, "formulas": formulas, "team": team}, ensure_ascii=False))
     lines = "".join(
         f'<tr tabindex="0" data-v="{i}" aria-selected="{str(i == 0).lower()}"><td><b>{c["need"]}</b></td>'
         + "".join(
-            f'<td data-h="{h}"{" class=best" if (c["best"] == "nusabi") == (h == "NusaBI") else ""}>{c[x]}</td>'
+            f'<td data-h="{h}"{" class=best" if c["best"] == "same" or (c["best"] == "nusabi") == (h == "NusaBI") else ""}>{c[x]}</td>'
             for h, x in (("NusaBI", "nusabi"), ("Power BI", "bi"), ("Tableau", "tab"))
         )
         + "</tr>"
         for i, c in enumerate(COMPARED)
     )
     sources = ", ".join(f'<a href="{url}">{esc(label)}</a>' for label, url in PAGES.values())
-    ahead = sum(c["best"] == "nusabi" for c in COMPARED)
+    ahead, same = (sum(c["best"] == x for c in COMPARED) for x in ("nusabi", "same"))
+    walk = "".join(f'<li><button type="button" data-t="{i}" aria-pressed="{str(i == 0).lower()}">{s["step"]}</button></li>' for i, s in enumerate(team))
     buttons = "".join(f'<li><button type="button" data-q="{i}" aria-pressed="{str(i == 0).lower()}">{q["q"]}</button></li>' for i, q in enumerate(QUESTIONS))
     options = "".join(f'<option value="{i}"{" selected" if f["name"] == "Turnover" else ""}>{f["name"]}</option>' for i, f in enumerate(formulas))
-    body = f"""<section class="peach" style="padding-top:clamp(36px,5vw,66px)"><div class="wrap"><h1 style="max-width:17ch">NusaBI, my own version of Power BI</h1><p class="lead">I built it alone, from the calculations to the charts, and I am still developing it. It runs in the browser, needs no licence, and your data stays on your computer.</p>
+    body = f"""<section class="peach" style="padding-top:clamp(36px,5vw,66px)"><div class="wrap"><h1 style="max-width:17ch">NusaBI, my own version of Power BI</h1><p class="lead">I built it alone, from the calculations to the charts, and I am still developing it. It runs in the browser, needs no licence, and your data stays on your computer. For a team there is a small server, with accounts, databases and new data every morning.</p>
 <p class="row" style="margin-top:28px"><a class="btn main" href="/report?tour">Let it walk you through a page</a><a class="btn" href="/report">Open the dashboard</a><a class="btn" href="/report?edit">Change it in the editor</a><a class="btn" href="{
         NUSABI
     }">Try NusaBI with your own file</a></p>
@@ -91,13 +94,13 @@ def write():
         want[0]["pic"]
     }" alt="{
         esc(want[0]["alt"])
-    }" width="1200" height="750" loading="lazy"></a><div class="answer in" id="asked-said" data-act="Click a bar" aria-live="polite" style="margin-top:22px"><h2>&nbsp;</h2></div></div></div></div></section>
+    }" width="1200" height="750" loading="lazy"></a><div class="answer in" id="asked-said" data-fixed data-act="Click a bar" aria-live="polite" style="margin-top:22px"><h2>&nbsp;</h2></div></div></div></div></section>
 
 <section class="soft" id="compared"><div class="wrap"><h2>Next to Power BI and Tableau</h2><p style="margin:10px 0 22px;max-width:78ch">For {ahead} of these {
         len(COMPARED)
-    } needs I would choose NusaBI, for the other {len(COMPARED) - ahead} a paid tool. My choice is in bold. Prices are for one person, in US dollars, from the official pages on {
-        READ
-    }.</p>
+    } needs I would choose NusaBI, and for {len(COMPARED) - ahead - same} a paid tool. In {
+        "one" if same == 1 else same
+    } all three are equally good. My choice is in bold. Prices are for one person, in US dollars, from the official pages on {READ}.</p>
 <div class="with-answer"><div>{
         hint(
             "Click a line.",
@@ -108,8 +111,26 @@ def write():
         lines
     }</tbody></table></div><p class="note" style="margin-top:14px">Sources: {
         sources
-    }.</p></div><div class="answer in" id="versus-said" data-act="Click a line" aria-live="polite"><h2>&nbsp;</h2></div></div>
-<p style="margin-top:28px;max-width:78ch"><b>Where I would use which.</b> NusaBI is the better choice for readers without a licence, for files that must stay on one computer, and for a team that wants the main point in words. A large company with many databases and thousands of accounts should use Power BI or Tableau. Both can work side by side, because NusaBI writes Power BI projects.</p></div></section>
+    }.</p></div><div class="answer in" id="versus-said" data-fixed data-act="Click a line" aria-live="polite"><h2>&nbsp;</h2></div></div>
+<p style="margin-top:28px;max-width:78ch"><b>Where I would use which.</b> NusaBI is the better choice for readers without a licence, for files that must stay on one computer, and for a team that wants the main point in words and can run a small program on its own computer. A company with thousands of readers, rare systems or numbers that change every second should use Power BI or Tableau. Both can work side by side, because NusaBI writes Power BI projects.</p></div></section>
+
+<section id="team"><div class="wrap"><h2>NusaBI for a whole team</h2><p style="margin:10px 0 22px;max-width:78ch">The newest part is a small server. A company runs it on its own computer, so reports, accounts and data never leave the company. The pictures show the dashboard of this site, with a PostgreSQL database behind it.</p>{
+        hint(
+            "Click a step.",
+            "The picture and the explanation change.",
+            ("#team-steps li:nth-child(3) button", "#team-steps li:nth-child(5) button", "#team-steps li:nth-child(7) button"),
+        )
+    }
+<ol class="picks" id="team-steps">{walk}</ol><div class="with-answer wide" style="margin-top:24px"><figure><img class="shot" id="team-pic" src="/img/{team[0]["pic"]}" alt="{
+        esc(team[0]["alt"])
+    }" width="1200" height="750" loading="lazy"></figure><div class="answer in" id="team-said" data-fixed data-act="Click a step" aria-live="polite"><h2>&nbsp;</h2></div></div>
+<div class="two" style="margin-top:44px"><div><h3>What I measured</h3><p style="margin:8px 0 14px">On a small computer with two processors.</p>{
+        table(["What I did", "Result"], measured(f))
+    }</div><div><h3>Start it on your computer</h3><p style="margin:8px 0 14px">You need Docker, which is free for personal use. The example brings a PostgreSQL database, three accounts and a mailbox. Nothing leaves your computer.</p><pre class="wrapped" style="min-height:0">{
+        START
+    }</pre><p style="margin-top:14px">Then open localhost:8080. <a href="{
+        DOC
+    }">The guide</a> has the names and passwords, and all settings for an office.</p><h3 style="margin-top:26px">What I have not tried</h3><p style="margin-top:8px">Snowflake and Databricks with a real account, BigQuery outside its emulator, and the daily work of a real company. The other databases were tested for real, and every change is tested again.</p></div></div></div></section>
 
 <section><div class="wrap"><h2>New charts for people data</h2><p style="margin:10px 0 22px;max-width:78ch">I added these for this project, because standard charts did not answer the questions that HR teams ask.</p>{
         hint(
@@ -120,7 +141,7 @@ def write():
     }
 <ol class="picks" id="questions">{buttons}</ol><div class="with-answer" style="margin-top:28px"><figure><img class="shot" id="q-pic" src="/img/{QUESTIONS[0]["pic"]}" alt="{
         QUESTIONS[0]["alt"]
-    }" width="1200" height="569"></figure><div class="answer miss" id="q-said" data-act="Click a question" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
+    }" width="1200" height="569"></figure><div class="answer miss" id="q-said" data-fixed data-act="Click a question" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
 
 <section class="soft" id="formulas"><div class="wrap"><h2>One formula, two tools</h2><p style="margin:10px 0 22px;max-width:78ch">The dashboard exists twice: in NusaBI and as a Power BI project. Both are written from the same {
         k["tables"]
@@ -142,16 +163,17 @@ def write():
     }">The code of NusaBI on GitHub</a>.</p></div>
 <div><h2>Still in development</h2><p style="margin-top:12px">I use NusaBI in every project, and every project adds something. This one added {
         about["added"]
-    } kinds of charts, the explanation after every click, the walk through a page, the rules for data, the SQL screen, and the files for PowerPoint, Excel, Power BI and dbt.</p><p style="margin-top:12px">Next on my list:</p><ul style="margin:8px 0 0 20px"><li>A direct connection to databases</li><li>Sign-in for readers, so that a report can be shared with some people only</li><li>Reports that open from one link, with the data inside</li></ul></div></div></section>"""
+    } kinds of charts, the explanation after every click, the walk through a page, the rules for data, the SQL screen, the files for PowerPoint, Excel, Power BI and dbt, and the server for a team.</p><p style="margin-top:12px">Next on my list:</p><ul style="margin:8px 0 0 20px"><li>Charts that ask the database at every click</li><li>Updates that read only the new rows of a large table</li><li>Comments that readers can leave beside a chart</li></ul></div></div></section>"""
     style = """.picks{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.picks button{padding:9px 14px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-weight:560;font-size:16px;text-align:left;cursor:pointer}.picks button:hover{border-color:var(--ink)}.picks [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 pre.wrapped{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1.5px solid var(--line-2);min-height:120px}pre.wrapped mark{background:var(--move-soft);color:inherit;border-radius:3px}
 .go{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.with-answer.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}#asked-open{display:block}#asked-pic{aspect-ratio:1200/750;object-fit:contain;object-position:top;background:#fff}
+#team-pic{aspect-ratio:1200/750;object-fit:contain;object-position:top;background:#fff}#team .with-answer.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 #versus td{width:25%}#versus .best{font-weight:620}#versus .best::before{content:'';display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--in)}
-@media(max-width:1080px){.with-answer.wide{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#versus td{width:100%}#versus .best::before{content:attr(data-h) ': ';width:auto;height:auto;margin:0;background:none;color:var(--ink-3);font-weight:400;display:inline}}"""
+@media(min-width:641px){#team td:last-child{width:40%}}@media(max-width:1080px){.with-answer.wide,#team .with-answer.wide{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#versus td{width:100%}#versus .best::before{content:attr(data-h) ': ';width:auto;height:auto;margin:0;background:none;color:var(--ink-3);font-weight:400;display:inline}}"""
     page(
         "nusabi",
         "NusaBI, my own version of Power BI",
-        "A business intelligence tool that I built alone and still develop. It runs in the browser, and the dashboard of this site is made with it.",
+        "A business intelligence tool that I built alone and still develop. It runs in the browser or on the server of a team, and the dashboard of this site is made with it.",
         body,
         "/nusabi",
         ["nusabi"],

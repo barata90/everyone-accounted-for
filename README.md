@@ -34,7 +34,7 @@ In September 2026, a real employer with two million people reported 7,811 fewer 
 | Part | What it is | How it is tested |
 | --- | --- | --- |
 | [Monthly check](people/gate.py) | Looks every working day for a new month, follows every record, runs six checks, writes a draft and calls a person | Two runs from nothing give the same result, in less than a minute |
-| [Dashboard](nusabi/) | NusaBI, my own version of Power BI, with twelve new kinds of charts, rules for the data, a dictionary, SQL and files for PowerPoint, Excel, Power BI and dbt. I built it alone, and it is still being developed. [Compared with Power BI and Tableau](https://everyone-accounted-for.vercel.app/nusabi#compared) | NusaBI has 1,038 tests of its own, and 67 more in a real browser |
+| [Dashboard](nusabi/) | NusaBI, my own version of Power BI, with twelve new kinds of charts, rules for the data, a dictionary, SQL and files for PowerPoint, Excel, Power BI and dbt. A small server adds accounts, databases and new data every morning. I built it alone, and it is still being developed. [Compared with Power BI and Tableau](https://everyone-accounted-for.vercel.app/nusabi#compared), [NusaBI for a team](https://everyone-accounted-for.vercel.app/nusabi#team) | NusaBI has 1,193 tests of its own, and 75 more in a real browser |
 | [Power BI project](powerbi/) | The same tables and formulas, and nine of the pages, written from the same definitions | Microsoft's own library reads the model |
 | [Workday designs](workday/) | 13 reports, 15 calculated fields, 2 discovery boards, 6 metrics | Every calculated field has an example with its result |
 | [Power Platform](power-platform/) | 3 flows, a request form, 6 lists | 30 tests follow the flows, and Microsoft's own tool packs them |

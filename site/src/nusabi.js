@@ -1,4 +1,4 @@
-// NusaBI: what job ads ask for, the comparison with two paid tools, the new charts, and the same formula in two tools.
+// NusaBI: what job ads ask for, the comparison with two paid tools, the server for a team, the new charts, and the same formula in two tools.
 import N from '../public/data/nusabi.json';
 import { bars, C, onResize } from './lib/draw.js';
 import { $, $$, answer, esc } from './lib/say.js';
@@ -34,7 +34,8 @@ onResize(draw);
 function versus(i) {
   const v = N.compared[i];
   $$('#versus tbody tr').forEach((r, k) => r.setAttribute('aria-selected', String(k === i)));
-  answer($('#versus-said'), { kind: v.best === 'nusabi' ? 'in' : 'move', title: v.best === 'nusabi' ? `${v.title}: NusaBI` : `${v.title}: the paid tools`, lines: v.why });
+  const choice = { nusabi: 'NusaBI', paid: 'the paid tools', same: 'no difference' }[v.best];
+  answer($('#versus-said'), { kind: v.best === 'nusabi' ? 'in' : v.best === 'same' ? 'out' : 'move', title: `${v.title}: ${choice}`, lines: v.why });
   if (!v.from.length) return;
   $('#versus-said').insertAdjacentHTML('beforeend', '<p class="how">Sources</p>');
   links($('#versus-said'), v.from);
@@ -43,6 +44,15 @@ const choose = (e) => { const r = e.target.closest('[data-v]'); if (r) versus(Nu
 $('#versus').addEventListener('click', choose);
 $('#versus').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(e); } });
 versus(0);
+
+// ---- the server for a team, step by step
+function step(i) {
+  const s = N.team[i];
+  $$('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.t) === i)));
+  swap($('#team-pic'), s.pic, s.alt);
+  answer($('#team-said'), { kind: s.kind, title: s.name, lines: s.lines, todo: s.todo });
+}
+$('#team-steps').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) step(Number(b.dataset.t)); });
 
 // ---- charts for people data
 function question(i) {
@@ -60,5 +70,6 @@ function formula(i) {
   $('#m-bi').innerHTML = f.rule ? esc(f.bi).replace(/^(IF\(\[[^\]]+\] &gt;= \d+, )([\s\S]*)(\))$/, '<mark>$1</mark>$2<mark>$3</mark>') : esc(f.bi);
 }
 $('#m-pick').addEventListener('change', (e) => formula(Number(e.target.value)));
+step(0);
 question(0);
 formula(Number($('#m-pick').value));
