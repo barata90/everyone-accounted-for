@@ -7,8 +7,25 @@ from people.paths import DATA, SITE
 
 NAME, URL = "Everyone Accounted For", "https://everyone-accounted-for.vercel.app"
 REPO = "https://github.com/barata90/everyone-accounted-for"
-MENU = [("Start", "/"), ("Headcount check", "/check"), ("Dashboard", "/report"), ("Build a report", "/build"), ("Question desk", "/desk"), ("Privacy", "/privacy"), ("Training", "/training"), ("Skills", "/skills")]
-MORE = [("Tests before release", "/tests"), ("Faster and simpler", "/better"), ("Dates for every country", "/calendar"), ("Workday, Power Platform, Salesforce", "/systems"), ("NusaBI, my own Power BI", "/nusabi"), ("Downloads", "/downloads"), ("Method and limits", "/method")]
+MENU = [
+    ("Start", "/"),
+    ("Headcount check", "/check"),
+    ("Dashboard", "/report"),
+    ("Build a report", "/build"),
+    ("Question desk", "/desk"),
+    ("Privacy", "/privacy"),
+    ("Training", "/training"),
+    ("Skills", "/skills"),
+]
+MORE = [
+    ("Tests before release", "/tests"),
+    ("Faster and simpler", "/better"),
+    ("Dates for every country", "/calendar"),
+    ("Workday, Power Platform, Salesforce", "/systems"),
+    ("NusaBI, my own Power BI", "/nusabi"),
+    ("Downloads", "/downloads"),
+    ("Method and limits", "/method"),
+]
 BADGE = '<svg viewBox="0 0 24 30" aria-hidden="true"><rect x="1" y="1" width="22" height="28" rx="4.5" fill="#fff" stroke="#2b1840" stroke-width="2"/><path d="M1 6a5 5 0 0 1 5-5h12a5 5 0 0 1 5 5v4H1z" fill="#dd1b51" stroke="#2b1840" stroke-width="2"/><path d="M7 20l3.6 3.6L17.4 16" fill="none" stroke="#2b1840" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 

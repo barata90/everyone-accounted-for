@@ -101,23 +101,25 @@ def run(say=print) -> None:
         young = con.execute(f"""select number, opened, round(age, 1), state, moves, team, category, round(p, 3), round(g, 3), round(score, 3), late, round(took, 1), who is null
             from ranked where t = '{t}' and age < 24 order by g desc, number limit 10""").fetchall()
         clean = lambda r: [r[0], r[1].strftime("%Y-%m-%d %H:%M"), *r[2:]]  # noqa: E731
-        days.append({"day": t.strftime("%Y-%m-%d"), "open": one(f"select count(*) from ranked where t = '{t}'")[0], "top": [clean(r) for r in rows], "young": [clean(r) for r in young]})
+        days.append(
+            {"day": t.strftime("%Y-%m-%d"), "open": one(f"select count(*) from ranked where t = '{t}'")[0], "top": [clean(r) for r in rows], "young": [clean(r) for r in young]}
+        )
     done = "resolved is not null"
     share = lambda q: [list(r) for r in con.execute(q).fetchall()]  # noqa: E731
     facts = {
         "cases": one("select count(*) from cases")[0], "late": one("select sum(late::int)::int from cases")[0],
-        "moves": share(f"select least(moves, 5) m, count(*)::int, round(median(took), 1), avg(late::int) from cases group by 1 order by 1"),
-        "waited": share(f"select waited, count(*)::int, round(median(took), 1), avg(late::int) from cases group by 1 order by 1"),
-        "teams": share(f"select teams > 1, count(*)::int, round(median(took), 1), avg(late::int) from cases group by 1 order by 1"),
+        "moves": share("select least(moves, 5) m, count(*)::int, round(median(took), 1), avg(late::int) from cases group by 1 order by 1"),
+        "waited": share("select waited, count(*)::int, round(median(took), 1), avg(late::int) from cases group by 1 order by 1"),
+        "teams": share("select teams > 1, count(*)::int, round(median(took), 1), avg(late::int) from cases group by 1 order by 1"),
         # the same question for cases that are alike: same category, same priority, same number of hand-overs
-        "alike": one(f"""with k as (select *, least(moves, 3) mv from cases), g as (select category, priority, mv, avg(late::int) filter (not waited) late0, avg(late::int) filter (waited) late1,
+        "alike": one("""with k as (select *, least(moves, 3) mv from cases), g as (select category, priority, mv, avg(late::int) filter (not waited) late0, avg(late::int) filter (waited) late1,
               count(*) filter (waited) n1, count(*) filter (not waited) n0 from k group by all having count(*) filter (waited) >= 5 and count(*) filter (not waited) >= 5)
             select sum(n1)::int, sum(late1 * n1) / sum(n1), sum(late0 * n1) / sum(n1) from g"""),
-        "article": share(f"select article, count(*)::int, avg(late::int) from cases group by 1 order by 1"),
+        "article": share("select article, count(*)::int, avg(late::int) from cases group by 1 order by 1"),
         "people": share(f"""with a as (select category, solver, count(*) n from cases where {done} and solver is not null and category is not null group by all),
               b as (select category, sum(n)::int cases, max(n)::int most, count(*)::int solvers, arg_max(solver, n) who from a group by 1)
             select category, cases, most, solvers, who from b where cases >= 100 order by most / cases desc limit 14"""),
-        "team": share(f"""select team, count(*)::int n, round(median(took), 1), avg(late::int), avg(waited::int), avg((moves > 1)::int) from cases where team is not null group by 1 having n >= 250 order by n desc limit 18"""),
+        "team": share("""select team, count(*)::int n, round(median(took), 1), avg(late::int), avg(waited::int), avg((moves > 1)::int) from cases where team is not null group by 1 having n >= 250 order by n desc limit 18"""),
         "hour": share("select hour(opened) h, count(*)::int from cases group by 1 order by 1"),
     }  # fmt: skip
     rates = share("select band, state, mv, round(p, 3), n::int from rate where n >= 40")

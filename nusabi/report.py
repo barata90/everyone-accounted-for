@@ -208,7 +208,17 @@ class Report:
         can = (r["Eligible people"] / r["Permanent people"]).tolist()
         year = [str(y) for y in range(2012, 2027)]
         recent = self.frames["months"]["Month name"].tolist()[-14:]
-        month = lambda id_, at, first="Sep 2026": visual(id_, "slicer", at, "Month", {"slicerMode": "dropdown", "singleSelect": True, "required": True, "sort": "axisDesc"}, selection=[first], field=col("months", "Month name"), filters=[since(f"{id_}f", "months", "Month", f"{self.first[:4]}-{self.first[4:]}-01")])  # noqa: E731
+        def month(id_, at, first="Sep 2026"):
+            return visual(
+                    id_,
+                    "slicer",
+                    at,
+                    "Month",
+                    {"slicerMode": "dropdown", "singleSelect": True, "required": True, "sort": "axisDesc"},
+                    selection=[first],
+                    field=col("months", "Month name"),
+                    filters=[since(f"{id_}f", "months", "Month", f"{self.first[:4]}-{self.first[4:]}-01")],
+                )
         dept = lambda id_, at: visual(id_, "slicer", at, "Department", {"slicerMode": "dropdown"}, field=col("departments", "Department"))  # noqa: E731
         return [
             {"id": "summary", "name": "Summary", "visuals": [
@@ -350,7 +360,9 @@ def write(r: Report) -> None:
     }  # fmt: skip
     (OUT / "data").mkdir(parents=True, exist_ok=True)
     (OUT / "data" / "people.nusabi.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")))
-    (OUT / "publish.json").write_text(json.dumps({"report": "data/people.nusabi.json", "title": "Everyone Accounted For", "lang": "en", "home": {"label": "Back to the site", "href": "/"}}, indent=2) + "\n")
+    (OUT / "publish.json").write_text(
+        json.dumps({"report": "data/people.nusabi.json", "title": "Everyone Accounted For", "lang": "en", "home": {"label": "Back to the site", "href": "/"}}, indent=2) + "\n"
+    )
     size = (OUT / "data" / "people.nusabi.json").stat().st_size
     print(len(r.pages), "pages,", len(r.measures), "measures,", len(r.frames), "tables,", f"{size / 1e6:.2f} MB,", {k: len(f) for k, f in r.frames.items()})
 

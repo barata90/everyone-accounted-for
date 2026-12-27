@@ -163,7 +163,9 @@ class Tables:
 
     def pay(self) -> pd.DataFrame:
         """Typical pay in the main pay table, every October, next to prices."""
-        f = self.db.execute(f"select ym, gr, n, pay_n, q, mean from read_parquet('{WORK}/facts/grade_*.parquet') where (substr(ym, 5, 2) = '10' and ym >= '201110') and gr between '03' and '15'").df()
+        f = self.db.execute(
+            f"select ym, gr, n, pay_n, q, mean from read_parquet('{WORK}/facts/grade_*.parquet') where (substr(ym, 5, 2) = '10' and ym >= '201110') and gr between '03' and '15'"
+        ).df()
         prices = pd.read_csv(RAW / "bls" / "cpi.csv", parse_dates=["observation_date"]).set_index("observation_date").CPIAUCNS
         base = prices[pd.Timestamp(2026, 10, 1)]
         # October 2025 was never collected, because the statistics office was closed. The months around it stand in.
@@ -175,16 +177,29 @@ class Tables:
         return out[out["Paid people"] >= 30]
 
     def pay_department(self) -> pd.DataFrame:
-        f = self.db.execute(f"select ym, ag, sum(n)::int n, sum(pay_n)::int pay_n, sum(pay_sum) pay_sum from read_parquet({[str(p) for p in sorted((WORK / 'facts').glob('unit_*10_*.parquet'))]}) where ym >= '201110' group by 1, 2").df()
+        f = self.db.execute(
+            f"select ym, ag, sum(n)::int n, sum(pay_n)::int pay_n, sum(pay_sum) pay_sum from read_parquet({[str(p) for p in sorted((WORK / 'facts').glob('unit_*10_*.parquet'))]}) where ym >= '201110' group by 1, 2"
+        ).df()
         f["Month"], f["Department"] = f.ym.map(day), f.ag.map(department)
         out = f.groupby(["Month", "Department"], as_index=False)[["n", "pay_n", "pay_sum"]].sum()
         return out.rename(columns={"n": "People", "pay_n": "Paid people", "pay_sum": "Pay amount"}).astype({"People": int, "Paid people": int})
 
     def jobs(self) -> pd.DataFrame:
-        f = self.db.execute(f"select f.ym, f.occ, f.n, f.pay_n, f.mid, f.over60, j.name, j.fam, j.family from read_parquet('{WORK}/facts/job_*.parquet') f join '{WORK}/jobs.parquet' j using (occ) where f.ym in ('201610', '202110', '202510', '202610')").df()
+        f = self.db.execute(
+            f"select f.ym, f.occ, f.n, f.pay_n, f.mid, f.over60, j.name, j.fam, j.family from read_parquet('{WORK}/facts/job_*.parquet') f join '{WORK}/jobs.parquet' j using (occ) where f.ym in ('201610', '202110', '202510', '202610')"
+        ).df()
         fam = families(set(zip(f.fam, f.family, strict=True)))
         f = f[(f.n >= SMALLEST) & (f.name != "INVALID")]
-        out = pd.DataFrame({"Month": f.ym.map(day), "Job": f.name.map(nice), "Job family": f.fam.map(fam), "People": f.n.astype(int), "Typical amount": f.mid.where(f.pay_n >= 30), "People aged 60 or more": f.over60.where(f.over60 >= SMALLEST)})
+        out = pd.DataFrame(
+            {
+                "Month": f.ym.map(day),
+                "Job": f.name.map(nice),
+                "Job family": f.fam.map(fam),
+                "People": f.n.astype(int),
+                "Typical amount": f.mid.where(f.pay_n >= 30),
+                "People aged 60 or more": f.over60.where(f.over60 >= SMALLEST),
+            }
+        )
         return out.sort_values(["Month", "People"], ascending=[True, False])
 
     def retire(self) -> pd.DataFrame:
@@ -196,7 +211,15 @@ class Tables:
             who = r[0].strip()
             total = int(str(r[1]).replace(",", ""))
             for when, share in zip(("Now", "Within 1 year", "Within 2 years", "Within 5 years", "Within 10 years"), r[2:7], strict=True):
-                out.append((OFFICIAL.get(who, nice(who)), when, ("Now", "Within 1 year", "Within 2 years", "Within 5 years", "Within 10 years").index(when), total, round(total * float(str(share).strip("%")) / 100)))
+                out.append(
+                    (
+                        OFFICIAL.get(who, nice(who)),
+                        when,
+                        ("Now", "Within 1 year", "Within 2 years", "Within 5 years", "Within 10 years").index(when),
+                        total,
+                        round(total * float(str(share).strip("%")) / 100),
+                    )
+                )
         return pd.DataFrame(out, columns=["Department", "When", "When order", "Permanent people", "Eligible people"])
 
     def ratings(self) -> pd.DataFrame:
@@ -207,14 +230,18 @@ class Tables:
         f = pd.read_csv(RAW / "bls" / "jolts.csv", parse_dates=["date"])
         f = f[f.date >= "2011-06-01"]
         out = f.pivot_table(index=["date", "industry"], columns="rate", values="value").reset_index()
-        return out.rename(columns={"date": "Month", "industry": "Industry", "HIR": "Hired rate", "QUR": "Quit rate", "TSR": "Left rate"}).assign(**{"Hired rate": lambda d: d["Hired rate"] / 100, "Quit rate": lambda d: d["Quit rate"] / 100, "Left rate": lambda d: d["Left rate"] / 100})[["Month", "Industry", "Hired rate", "Quit rate", "Left rate"]]
+        return out.rename(columns={"date": "Month", "industry": "Industry", "HIR": "Hired rate", "QUR": "Quit rate", "TSR": "Left rate"}).assign(
+            **{"Hired rate": lambda d: d["Hired rate"] / 100, "Quit rate": lambda d: d["Quit rate"] / 100, "Left rate": lambda d: d["Left rate"] / 100}
+        )[["Month", "Industry", "Hired rate", "Quit rate", "Left rate"]]
 
     def cases(self) -> pd.DataFrame:
         from people import cases
 
         con = duckdb.connect()
         cases.load(con)
-        f = con.execute("""select cast(opened as date) "Day", coalesce(team, 'No team') "Team", coalesce(category, 'No category') "Category", substr(priority, 5) "Priority", least(moves, 5) mv, waited, late, took from cases""").df()
+        f = con.execute(
+            """select cast(opened as date) "Day", coalesce(team, 'No team') "Team", coalesce(category, 'No category') "Category", substr(priority, 5) "Priority", least(moves, 5) mv, waited, late, took from cases"""
+        ).df()
         f["Day"] = pd.to_datetime(f["Day"])
         f["Handed over"] = f.mv.map({0: "Never", 1: "Once", 2: "Twice", 3: "3 times", 4: "4 times", 5: "5 or more"})
         f["Handed over order"] = f.mv
@@ -224,7 +251,9 @@ class Tables:
         return f[["Day", "Team", "Category", "Priority", "Handed over", "Handed over order", "Waited for the requester", "In time", "Hours to solve"]].sort_values(["Day", "Team"])
 
     def errors(self) -> pd.DataFrame:
-        f = self.db.execute(f"""select "month" "Month", agency, field, sum(errors)::int e, sum(records)::int r from '{GOVERNMENT}/data-quality-error-rates.parquet' group by 1, 2, 3""").df()
+        f = self.db.execute(
+            f"""select "month" "Month", agency, field, sum(errors)::int e, sum(records)::int r from '{GOVERNMENT}/data-quality-error-rates.parquet' group by 1, 2, 3"""
+        ).df()
         f["Month"] = pd.to_datetime(f["Month"])
         f["Department"], f["Field"] = f.agency.map(department), f.field.map(lambda x: x.replace("_", " ").capitalize())
         out = f.groupby(["Month", "Department", "Field"], as_index=False)[["e", "r"]].sum()
@@ -237,7 +266,16 @@ class Tables:
             hit = {f["check"]: f for f in found[m]}
             for i, (key, name) in enumerate(CHECK_NAMES.items()):
                 f = hit.get(key)
-                out.append((day(m), name, i, "Fine" if f is None else {"note": "Needs a note", "hold": "Stops the number"}[f["level"]], 0 if f is None else {"note": 1, "hold": 2}[f["level"]], 0 if f is None else abs(f["n"])))
+                out.append(
+                    (
+                        day(m),
+                        name,
+                        i,
+                        "Fine" if f is None else {"note": "Needs a note", "hold": "Stops the number"}[f["level"]],
+                        0 if f is None else {"note": 1, "hold": 2}[f["level"]],
+                        0 if f is None else abs(f["n"]),
+                    )
+                )
         return pd.DataFrame(out, columns=["Month", "Check", "Check order", "Result", "Result order", "People concerned"])
 
 

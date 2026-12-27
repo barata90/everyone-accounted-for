@@ -45,11 +45,7 @@ def load(con: duckdb.DuckDBPyConnection, months: list[str] | None) -> None:
             u, ag, scd, occ, edu, pp, gr, age, vet, ten, app, ws, sup, ns, los from read_parquet({paths})""")
     low, high = number(traced[0]) - 3, number(traced[-1]) + 3
     for kind, table, category in (("separations", "leaving", "separation_category_code"), ("accessions", "joining", "accession_category_code")):
-        parts = [
-            f"select {number(f.month)} mi, {FIELDS}, {category} cat from '{f.path}'"
-            for f in files(kind)
-            if f.newest and low <= number(f.month) <= high and f.path.exists()
-        ]
+        parts = [f"select {number(f.month)} mi, {FIELDS}, {category} cat from '{f.path}'" for f in files(kind) if f.newest and low <= number(f.month) <= high and f.path.exists()]
         con.execute(f"create or replace table {table} as select (row_number() over ())::int id, * from ({' union all '.join(parts)})")
     for table in ("gone_why", "fresh_why"):
         con.execute(f"create or replace table {table}(id int, other int, kind varchar, shift int, round int)")

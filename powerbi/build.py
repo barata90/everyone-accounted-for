@@ -18,8 +18,8 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from people.paths import SITE
 from nusabi.report import Report, arrow
+from people.paths import SITE
 
 HERE = Path(__file__).parent
 NAME = "Everyone Accounted For"
@@ -100,13 +100,17 @@ def table_tmdl(r: Report, meta: dict) -> str:
     for id_, m in readings(r).items():
         if m["tableId"] == meta["id"]:
             body = m["expression"].replace("\n", "\n\t\t\t")
-            out.append(f"\t/// Writes the main point in words, from the numbers that are on the page.\n\tmeasure {quoted(m['name'])} =\n\t\t\t{body}\n\t\tlineageTag: {guid('reading/' + id_)}\n")
+            out.append(
+                f"\t/// Writes the main point in words, from the numbers that are on the page.\n\tmeasure {quoted(m['name'])} =\n\t\t\t{body}\n\t\tlineageTag: {guid('reading/' + id_)}\n"
+            )
     for m in r.measures:
         if m["tableId"] == meta["id"]:
             pattern = format_string(m["format"]).replace('"', '""')
             rule = m.get("smallest")
             formula = f"IF([{next(x['name'] for x in r.measures if x['id'] == rule['of'])}] >= {rule['min']}, {m['expression']})" if rule else m["expression"]
-            out.append(f'{described(m.get("description", ""), chr(9))}\tmeasure {quoted(m["name"])} = {formula}\n\t\tformatString: "{pattern}"\n\t\tlineageTag: {guid("measure/" + m["id"])}\n')
+            out.append(
+                f'{described(m.get("description", ""), chr(9))}\tmeasure {quoted(m["name"])} = {formula}\n\t\tformatString: "{pattern}"\n\t\tlineageTag: {guid("measure/" + m["id"])}\n'
+            )
     for c in meta["columns"]:
         lines = [f"\tcolumn {quoted(c['name'])}", f"\t\tdataType: {TYPES[c['dataType']]}"]
         if c["name"] in hidden:
@@ -273,7 +277,9 @@ class Pages:
                 entity, column = self.names[f["field"][0]["tableId"]], f["field"][0]["column"]
                 here = {"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": column}}
                 chosen = {"In": {"Expressions": [here], "Values": [[lit(x)["expr"]] for x in v["selection"]["values"]]}}
-                objects["general"] = [{"properties": {"filter": {"filter": {"Version": 2, "From": [{"Name": "t", "Entity": entity, "Type": 0}], "Where": [{"Condition": chosen}]}}}}]
+                objects["general"] = [
+                    {"properties": {"filter": {"filter": {"Version": 2, "From": [{"Name": "t", "Entity": entity, "Type": 0}], "Where": [{"Condition": chosen}]}}}}
+                ]
             return {"visualType": "slicer", "query": {"queryState": {"Values": self.role(f["field"])}}, "objects": objects}
         if kind == "table":
             query = {"queryState": {"Values": self.role(f["columns"] + f.get("values", []))}}
@@ -286,7 +292,10 @@ class Pages:
             }
         if kind == "flow":
             field, _ = self.field(f["values"][0])
-            query = {"queryState": {"Values": self.role(f["start"] + f["end"] + f["values"])}, "sortDefinition": {"sort": [{"field": field, "direction": "Descending"}], "isDefaultSort": False}}
+            query = {
+                "queryState": {"Values": self.role(f["start"] + f["end"] + f["values"])},
+                "sortDefinition": {"sort": [{"field": field, "direction": "Descending"}], "isDefaultSort": False},
+            }
             return {"visualType": "tableEx", "query": query, "objects": {"total": [props(totals=False)], "values": [props(wordWrap=True)]}}
         if kind in ("heatmap", "board"):
             field, ref = self.field(f["values"][0])
@@ -307,7 +316,10 @@ class Pages:
         stacked = o.get("stacking") == "stacked"
         if kind == "pyramid":
             f = f | {"values": f["values"] + f["y"]}
-        name, category = as_bars.get(kind) or ({"bar": "barChart" if stacked else "clusteredBarChart", "column": "columnChart" if stacked else "clusteredColumnChart", "line": "lineChart"}[kind], "axis")
+        name, category = as_bars.get(kind) or (
+            {"bar": "barChart" if stacked else "clusteredBarChart", "column": "columnChart" if stacked else "clusteredColumnChart", "line": "lineChart"}[kind],
+            "axis",
+        )
         state = {"Y": self.role(f["values"])}
         if f.get(category):
             state = {"Category": self.role(f[category])} | state
@@ -319,7 +331,10 @@ class Pages:
         objects = axes | labels | {"legend": [props(show=bool(f.get("legend")) or len(f["values"]) > 1, position="Top")]}
         if f.get("legend"):  # a status keeps its colour on every page
             legend_field, _ = self.field(f["legend"][0])
-            objects["dataPoint"] = [props({"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": legend_field, "Right": lit(k)["expr"]}}}]}, fill=color(PALETTE[n])) for k, n in STATES.get(f["legend"][0]["column"], {}).items()]
+            objects["dataPoint"] = [
+                props({"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": legend_field, "Right": lit(k)["expr"]}}}]}, fill=color(PALETTE[n]))
+                for k, n in STATES.get(f["legend"][0]["column"], {}).items()
+            ]
         elif len(f["values"]) > 1:
             objects["dataPoint"] = [props({"metadata": self.field(x)[1]}, fill=color(PALETTE[n])) for x, n in zip(f["values"], o.get("slots") or range(8), strict=False)]
         else:

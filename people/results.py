@@ -12,7 +12,6 @@ from .paths import DATA, SMALLEST, WORK
 from .privacy import hide, or_few
 from .source import label, number
 
-
 CODES = {**{name: code for code, name in DEPARTMENTS.items()}, OTHERS: "ZZ"}
 
 
@@ -29,10 +28,12 @@ def unit_names(con) -> dict[str, tuple[str, str]]:
 
 def months(con, checks: dict) -> None:
     cols = ["open", "close", "sent_joined", "sent_left", *PARTS]
-    rows = con.execute(f"select mi, {', '.join(f'sum(\"{c}\")::int' for c in cols)} from balance group by 1 order by 1").fetchall()
+    rows = con.execute(f"select mi, {', '.join(f'sum("{c}")::int' for c in cols)} from balance group by 1 order by 1").fetchall()
     # people who were out of the file for one to three months and came back were probably employees all along
-    absent = dict(con.execute(f"""select m.mi, count(*)::int from (select distinct mi from balance) m join gone g on g.mi <= m.mi
-        join gone_why w on w.id = g.id and w.kind = 'back' and w.shift <= 3 and m.mi < g.mi + w.shift group by 1""").fetchall())
+    absent = dict(
+        con.execute("""select m.mi, count(*)::int from (select distinct mi from balance) m join gone g on g.mi <= m.mi
+        join gone_why w on w.id = g.id and w.kind = 'back' and w.shift <= 3 and m.mi < g.mi + w.shift group by 1""").fetchall()
+    )
     twice = dict(con.execute("select mi, sum(twice)::int from balance group by 1").fetchall())
     found = {r["month"]: r for r in checks["now"]}
     out = {"months": [label(r[0]) for r in rows], **{c: [r[i + 1] for r in rows] for i, c in enumerate(cols)}}
@@ -52,7 +53,7 @@ def units(con, names) -> None:
     cols = list(PARTS)
     used = {}
     for (mi,) in con.execute("select distinct mi from balance order by 1").fetchall():
-        rows = con.execute(f"select u, ag, open, \"close\", sent_joined, sent_left, {', '.join(f'\"{c}\"' for c in cols)} from balance where mi = {mi}").fetchall()
+        rows = con.execute(f'select u, ag, open, "close", sent_joined, sent_left, {", ".join(f'"{c}"' for c in cols)} from balance where mi = {mi}').fetchall()
         lines, rest = [], {}
         for u, ag, *v in rows:
             group = rest.setdefault(department(ag), {"head": [0, 0, 0, 0], "parts": dict.fromkeys(cols, 0), "small": 0})
@@ -94,7 +95,9 @@ def changes(con) -> None:
     """The number of people who joined and left, on the first day and today."""
     out = {}
     for kind in ("accessions", "separations"):
-        rows = con.execute(f"""select ym, sum(n) filter (v = 1)::int, sum(n) filter (cur)::int, max(v) from '{WORK}/counts_{kind}.parquet' where ym >= '202509' group by 1 having max(v) > 1 order by 1""").fetchall()
+        rows = con.execute(
+            f"""select ym, sum(n) filter (v = 1)::int, sum(n) filter (cur)::int, max(v) from '{WORK}/counts_{kind}.parquet' where ym >= '202509' group by 1 having max(v) > 1 order by 1"""
+        ).fetchall()
         out[kind] = [list(r) for r in rows]
     save("changes", out)
 

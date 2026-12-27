@@ -121,14 +121,18 @@ def judge(con, mi: int, version: int | None = None, table: str = "balance") -> d
     if twice:
         n = sum(r[2] for r in twice)
         add("twice", "hold" if n > NOTE_GAP * before else "note", n, [list(r) for r in twice])
-    usual, now = con.execute(f"""select (select median(n) from (select mi, sum(n) n from filed join versions using (mi, v) where newest and u like '%**' and mi between {mi - 12} and {mi - 1} group by 1)),
+    usual, now = (
+        con.execute(f"""select (select median(n) from (select mi, sum(n) n from filed join versions using (mi, v) where newest and u like '%**' and mi between {mi - 12} and {mi - 1} group by 1)),
         (select coalesce(sum(n), 0) from filed where mi = {mi} and v = {v} and u like '%**')""").fetchone()
+    )
     if now > 500 and now > 2 * (usual or 0):
         units = con.execute(f"select u, n from filed where mi = {mi} and v = {v} and u like '%**' order by 2 desc limit 4").fetchall()
         add("codes", "note", now, [list(r) for r in units])
     for field in ("no_job", "no_edu", "no_tenure"):
-        usual, now = con.execute(f"""select (select median(x) from (select mi, sum({field}) / sum(n) x from filed join versions using (mi, v) where newest and mi between {mi - 12} and {mi - 1} group by 1)),
+        usual, now = (
+            con.execute(f"""select (select median(x) from (select mi, sum({field}) / sum(n) x from filed join versions using (mi, v) where newest and mi between {mi - 12} and {mi - 1} group by 1)),
             (select sum({field}) from filed where mi = {mi} and v = {v})""").fetchone()
+        )
         if now and now > 0.01 * head and now / head > 3 * (usual or 0):
             add("fields", "note", now, [field])
     return finish(out)

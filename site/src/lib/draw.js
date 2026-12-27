@@ -60,10 +60,10 @@ export function walk(box, steps, { picked = null, pick, fmt }) {
 }
 
 /** Ranked bars with the value at the end. */
-export function bars(box, items, { picked = null, pick, fmt, color = C.out, labelShare = 0.4, tip, most }) {
+export function bars(box, items, { picked = null, pick, fmt, color = C.out, labelShare = 0.4, labelMax = 330, tip, most }) {
   const w = width(box);
   const narrow = w < 520;
-  const labelW = narrow ? 0 : Math.min(330, w * labelShare);
+  const labelW = narrow ? 0 : Math.min(labelMax, w * labelShare);
   const valueW = 92;
   const rowH = narrow ? 50 : 36;
   const max = most ?? Math.max(...items.map((d) => d.v), 1e-9);

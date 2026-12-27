@@ -9,7 +9,18 @@ from people.balance import SIGNS
 from people.paths import DATA, ROOT
 
 COLOUR = {"Headcount": "stay", "Joined": "in", "Left": "out", "Moved": "move", "Not explained": "miss", "Small numbers": "small"}
-SETTING = {"moved_in": "moved", "moved_out": "moved", "missing": "late", "back": "late", "gone": "unsent", "here": "unsent", "last_day": "lastday", "twice": "late", "untwice": "corrected", "away": "definition"}
+SETTING = {
+    "moved_in": "moved",
+    "moved_out": "moved",
+    "missing": "late",
+    "back": "late",
+    "gone": "unsent",
+    "here": "unsent",
+    "last_day": "lastday",
+    "twice": "late",
+    "untwice": "corrected",
+    "away": "definition",
+}
 
 
 def write() -> dict:

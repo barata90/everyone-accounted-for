@@ -10,6 +10,7 @@ so that a promotion or a move to another unit still finds its person. A record i
 
 from __future__ import annotations
 
+import itertools
 import time
 
 import duckdb
@@ -68,7 +69,7 @@ def match(con: duckdb.DuckDBPyConnection, before: str = "before", after: str = "
 
 def month_pairs() -> list[tuple[str, str]]:
     months = sorted(newest("employment"))
-    return [(a, b) for a, b in zip(months, months[1:], strict=False) if number(b) - number(a) == 1]
+    return [(a, b) for a, b in itertools.pairwise(months) if number(b) - number(a) == 1]
 
 
 def run(months: list[str] | None = None, say=print) -> None:
