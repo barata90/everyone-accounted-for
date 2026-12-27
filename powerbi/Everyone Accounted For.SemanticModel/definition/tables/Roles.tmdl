@@ -1,0 +1,54 @@
+table Roles
+	lineageTag: 40d07952-bf2e-5b86-8567-c50cb7e7fd37
+
+	measure Managers = CALCULATE(SUM(Roles[People]), Roles[Role] = "Managers", Months[Month name] = "Oct 2026")
+		formatString: "#,0"
+		lineageTag: 5179ff50-23fc-500f-9949-ea9d41e9a395
+
+	/// Everybody who is not a manager, divided by the managers.
+	measure 'People per manager' = DIVIDE(CALCULATE(SUM(Roles[People]), Roles[Role] <> "Managers", Months[Month name] = "Oct 2026"), [Managers])
+		formatString: "#,0.0"
+		lineageTag: 3e5659db-5d62-56e6-84ba-52a3cf5636af
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 7d327b06-07d9-5de4-8ba8-f3f6083c25aa
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Department
+		dataType: string
+		lineageTag: 4cc2acc5-b45d-5b06-b3fc-de727911714b
+		summarizeBy: none
+		sourceColumn: Department
+
+	column Role
+		dataType: string
+		lineageTag: 5ceedfa1-a916-50e8-b60a-7ae9bd98c0f6
+		summarizeBy: none
+		sourceColumn: Role
+		sortByColumn: 'Role order'
+
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f86047f-2123-58df-9a93-fa03744e22fa
+		summarizeBy: none
+		sourceColumn: People
+
+	column 'Role order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1afdde1-12ac-5634-97e1-f3af1e36eb5c
+		summarizeBy: none
+		sourceColumn: Role order
+
+	partition Roles = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "roles.parquet"]))
+				in
+				    Source

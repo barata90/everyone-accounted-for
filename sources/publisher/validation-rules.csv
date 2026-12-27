@@ -1,0 +1,1029 @@
+data_file_type,rule_id,description
+Training,017.01.4,agency_subelement_cd must be a valid code value.
+Training,900.00.4,Actual_birth_dt must be a valid date.
+Training,900.01.4,Continued Service Agreement Date must be a valid date.
+Training,900.02.4,Expiration date must be greater than or equal to end date.
+Training,900.03.4,"If the continued service agreement required indicator is 'Y', the continued service agreement expiration date must be valid."
+Training,900.04.4,"Continued Service Agreement Required Indicator must have a valid value of Y=Yes, N=No, or NA=Non Applicable."
+Training,900.05.4,"Training Accreditation Indicator must have a valid value of Y=Yes, N=No, or NA=Non Applicable."
+Training,900.06.4,Training Credit must be a numeric value.
+Training,900.07.4,Training Credit Designation Type Code must be a valid code value.
+Training,900.08.4,"If training credit is greater than zero, training designation type code and training credit type code must be provided."
+Training,900.09.4,Training Delivery Type Code must have a valid code value.
+Training,900.10.4,Training Duty Hours must be a numeric value.
+Training,900.11.4,Training Materials Cost must be a numeric value.
+Training,900.12.4,Training Non Duty Hours must be a numeric value.
+Training,900.13.4,Training Per Diem Cost must be a numeric value.
+Training,900.14.4,Training Purpose Type Code must be a valid code value.
+Training,900.15.4,Training Source Type Code must be a valid code value.
+Training,900.16.4,Training Start Date must be a valid date.
+Training,900.17.4,Training Travel Cost must be a numeric value.
+Training,900.18.4,Training Tuition and Fees Cost must be a numeric value.
+Training,900.19.4,Training Credit Type Code must be a valid code value.
+Training,900.21.4,Training Nongovernment Contribution Cost must be a numeric value.
+Training,900.22.4,Training End Date must be a valid date.
+Training,900.23.4,End date must be greater than or equal to start date.
+Training,900.24.4,Training Type Code must be a valid code value.
+Training,900.25.4,Training Sub Type must be valid for the given Training Type.
+Training,900.26.4,"Record Action must have a valid value of A=add, D=delete, or C=Correct."
+Training,900.27.4,"If record action is ""Add"", the employee must not have an existing record with the same agency_subelement_cd, training title, training type, training subtype, and training end date."
+Training,900.28.4,"If record action is ""Correct"", the employee must have an existing record with the supplied agency_subelement_cd, training title, training type, training subtype, and training end date."
+Training,900.29.4,"If record action is ""Delete"", the employee must have an existing record with the supplied agency_subelement_cd, training title, training type, training subtype, and training end date."
+Training,900.30.4,The Training Title must be populated.
+Training,900.32.4,Training Sub Type Code must be a valid code value.
+Training,900.33.4,The training end date must be less than or equal to the as of date for the training file
+Training,900.34.4,"If training accreditation indicator is Y, training credit must be greater than zero. If training credit is greater than zero, training accreditation indicator must be Y."
+Training,900.35.4,"If travel indicator is Y, the sum of the training per diem cost and training travel cost must be greater than zero."
+Training,900.38.4,The training end date must not be more than 30 years prior to the as of date of the training file.
+Training,900.39.4,"The training accreditation indicator should be a valid value YES, NO or NA."
+Training,900.40.4,Training credit should be a number and training credit designation type should be a valid value.
+Training,900.41.4,The Social Security Number must be valid.
+Training,900.42.4,The Social Security Number is 000000000 indicating an overhead cost record.
+Training,999.99.4,Check for duplicate records in Training ICD.
+Payroll,017.01.5,"Invalid agency_subelement_cd. The code should be the agency and, where applicable, the administrative subdivision (i.e., subelement) in which a person is employed."
+Payroll,074.01.5,Actual_birth_dt must be a valid date with century 19-20
+Payroll,1100.01.5,Invalid Adjusted Basic Pay Amount by Pay Period. Value should be a valid number.
+Payroll,1101.01.5,Invalid Adjusted Basic Pay Amount YTD. Value should be a valid number.
+Payroll,1102.01.5,Invalid Administrative Leave Hours Used YTD. Value should be a valid number.
+Payroll,1103.01.5,Invalid Administrative Leave Hours Used. Value should be a valid number.
+Payroll,1104.01.5,Invalid Administratively Uncontrollable Overtime Pay Amount. Value should be a valid number.
+Payroll,1105.01.5,Invalid Annual Leave Abeyance Balance. Value should be a valid number.
+Payroll,1106.01.5,Invalid Annual Leave Accrual Rate. Value should be a valid number.
+Payroll,1107.01.5,Invalid Annual Leave Balance Hours. Value should be a valid number.
+Payroll,1108.01.5,Invalid Annual Leave Carryover Hours. Value should be a valid number.
+Payroll,1109.01.5,Invalid Annual Leave Donation Amount. Value should be a valid number.
+Payroll,1110.01.5,Invalid Annual Leave Hours Earned. Value should be a valid number.
+Payroll,1111.01.5,Invalid Annual Leave Hours Used YTD. Value should be a valid number.
+Payroll,1112.01.5,Invalid Annual Leave Hours Used. Value should be a valid number.
+Payroll,1113.01.5,Invalid Annual Leave Set Aside Amount. Value should be a valid number.
+Payroll,1114.01.5,Invalid Availability Pay Amount. Value should be a valid number.
+Payroll,1115.01.5,Invalid Award Amount. Value should be a valid number.
+Payroll,1116.01.5,Invalid Award Hours Earned. Value should be a valid number.
+Payroll,1117.01.5,Invalid Award Hours Used. Value should be a valid number.
+Payroll,1118.01.5,Invalid Award Hours YTD Balance. Value should be a valid number.
+Payroll,1119.01.5,Invalid Absence Without Leave Hours in Leave Year. Value should be a valid number.
+Payroll,1120.01.5,Invalid Absence Without Leave Hours in Pay Period. Value should be a valid number.
+Payroll,1121.01.5,Invalid Absence Without Pay Credit Reduction Hours in Pay Period. Value should be a valid number.
+Payroll,1122.01.5,Invalid Absence Without Pay Credit Reduction Hours YTD. Value should be a valid number.
+Payroll,1123.01.5,Invalid Absence Without Pay Hours in Pay Period.. Value should be a valid number.
+Payroll,1124.01.5,Invalid Absence Without Pay in Leave Year . Value should be a valid number.
+Payroll,1125.01.5,Invalid Absence Without Pay Since Last Equivalent Increase. Value should be a valid number.
+Payroll,1126.01.5,Invalid Balance Credit Hours. Value should be a valid number.
+Payroll,1127.01.5,Invalid Basic FERS Agency Contribution Amount. Value should be a valid number.
+Payroll,1128.01.5,Invalid Basic FERS Contribution Current Pay Period Amount. Value should be a valid number.
+Payroll,1129.01.5,Invalid Basic Pay Amount by Pay Period. Value should be a valid number.
+Payroll,1130.01.5,Invalid Basic Pay Amount YTD. Value should be a valid number.
+Payroll,1131.01.5,Invalid Bone Marrow Leave Hours Used YTD. Value should be a valid number.
+Payroll,1132.01.5,Invalid Bone Marrow Leave Hours Used. Value should be a valid number.
+Payroll,1133.01.5,Invalid Cost of Living Allowance Amount - Non Foreign Area. Value should be a valid number.
+Payroll,1134.01.5,Invalid Compensatory Time for Religious Purposes YTD Current Balance Hours. Value should be a valid number.
+Payroll,1135.01.5,Invalid Compensatory Time YTD Current Balance Hours. Value should be a valid number.
+Payroll,1136.01.5,Invalid Compensatory Time Accrued YTD. Value should be a valid number.
+Payroll,1137.01.5,Invalid Compensatory Time Earned. Value should be a valid number.
+Payroll,1138.01.5,Invalid Compensatory Time for Religious Purposes Accrued YTD. Value should be a valid number.
+Payroll,1139.01.5,Invalid Compensatory Time for Religious Purposes Earned. Value should be a valid number.
+Payroll,1140.01.5,Invalid Compensatory Time for Religious Purposes Used YTD. Value should be a valid number.
+Payroll,1141.01.5,Invalid Compensatory Time for Religious Purposes Used. Value should be a valid number.
+Payroll,1142.01.5,Invalid Compensatory Time for Travel Purposes Accrued YTD. Value should be a valid number.
+Payroll,1143.01.5,Invalid Compensatory Time for Travel Purposes Earned. Value should be a valid number.
+Payroll,1144.01.5,Invalid Compensatory Time for Travel Purposes Used YTD. Value should be a valid number.
+Payroll,1145.01.5,Invalid Compensatory Time for Travel Purposes Used. Value should be a valid number.
+Payroll,1146.01.5,Invalid Compensatory Time for Travel Purposes YTD Current Balance Hours. Value should be a valid number.
+Payroll,1147.01.5,Invalid Compensatory Time Used YTD. Value should be a valid number.
+Payroll,1148.01.5,Invalid Compensatory Time Used. Value should be a valid number.
+Payroll,1149.01.5,Invalid Court Leave Hours Used. Value should be a valid number.
+Payroll,1150.01.5,Invalid Credit Hours Earned. Value should be a valid number.
+Payroll,1151.01.5,Invalid Credit Hours Used YTD. Value should be a valid number.
+Payroll,1152.01.5,Invalid Credit Hours Used. Value should be a valid number.
+Payroll,1153.01.5,Invalid Credit Hours YTD Current Balance Hours. Value should be a valid number.
+Payroll,1154.01.5,Invalid CSRS Agency Contribution Amount. Value should be a valid number.
+Payroll,1155.01.5,Invalid CSRS Contribution Current Pay Period Amount. Value should be a valid number.
+Payroll,1156.01.5,Invalid Danger Pay Amount. Value should be a valid number.
+Payroll,1157.01.5,Invalid Donated Annual Leave Balance. Value should be a valid number.
+Payroll,1158.01.5,Invalid Donated Annual Leave Unused Balance. Value should be a valid number.
+Payroll,1159.01.5,Invalid Donated Annual Leave Used. Value should be a valid number.
+Payroll,1160.01.5,Invalid Earnings Eligible for Retirement Pay Period. Value should be a valid number.
+Payroll,1161.01.5,Invalid Earnings Eligible for Retirement Year to Date YTD. Value should be a valid number.
+Payroll,1162.01.5,Invalid Environmental Differential Amount. Value should be a valid number.
+Payroll,1163.01.5,Invalid Environmental Differential Hours. Value should be a valid number.
+Payroll,1164.01.5,Invalid Federal Tax Additional Withholding Amount. Value should be a valid number.
+Payroll,1165.01.5,Invalid Federal Tax Exemptions Claimed. Value should be a valid number.
+Payroll,1166.01.5,Invalid Federal Employees' Group Life Insurance FEGLI Agency Basic Contribution Amount. Value should be a valid number.
+Payroll,1167.01.5,Invalid Federal Employees' Group Life Insurance FEGLI Employee Basic Amount. Value should be a valid number.
+Payroll,1168.01.5,Invalid Federal Employees' Group Life Insurance FEGLI Employee Optional Amount. Value should be a valid number.
+Payroll,1169.01.5,Invalid Federal Employee Health Benefits FEHB Agency Contribution Amount. Value should be a valid number.
+Payroll,1170.01.5,Invalid Federal Employees Health Benefits FEHB Agency Temporary Continuation of Coverage TCC Contribution Amount. Value should be a valid number.
+Payroll,1171.01.5,Invalid Federal Employees Health Benefits FEHB Deduction Amount. Value should be a valid number.
+Payroll,1172.01.5,Invalid FICA and OASDI Agency Contribution Amount. Value should be a valid number.
+Payroll,1173.01.5,Invalid FICA and OASDI Deduction Amount. Value should be a valid number.
+Payroll,1174.01.5,Invalid FICA and OASDI YTD Agency Contribution Amount. Value should be a valid number.
+Payroll,1175.01.5,Invalid FICA and OASDI YTD Deduction Amount. Value should be a valid number.
+Payroll,1176.01.5,Invalid Family and Medical Leave Act FMLA Hours Used. Value should be a valid number.
+Payroll,1177.01.5,Invalid Family and Medical Leave Act FMLA Hours Used in Pay Period. Value should be a valid number.
+Payroll,1178.01.5,Invalid Frozen Sick Leave Balance Hours. Value should be a valid number.
+Payroll,1179.01.5,Invalid Hazardous Duty Amount. Value should be a valid number.
+Payroll,1180.01.5,Invalid Hazardous Duty Hours. Value should be a valid number.
+Payroll,1181.01.5,Invalid Holiday Hours Worked. Value should be a valid number.
+Payroll,1182.01.5,Invalid Holiday Premium Pay Amount. Value should be a valid number.
+Payroll,1183.01.5,Invalid Home Leave Hours Accrued. Value should be a valid number.
+Payroll,1184.01.5,Invalid Home Leave Hours Used YTD. Value should be a valid number.
+Payroll,1185.01.5,Invalid Home Leave Hours Used. Value should be a valid number.
+Payroll,1186.01.5,Invalid Home Leave YTD Current Balance Hours. Value should be a valid number.
+Payroll,1187.01.5,Invalid Intermittent Service Days. Value should be a valid number.
+Payroll,1188.01.5,Invalid Intergovernmental Personnel Act IPA Basic Pay Rate Amount. Value should be a valid number.
+Payroll,1189.01.5,Invalid Intergovernmental Personnel Act IPA Other Annual Salary Amount. Value should be a valid number.
+Payroll,1190.01.5,Invalid Leave Ceiling Hours. Value should be a valid number.
+Payroll,1191.01.5,Invalid Leave Year to Date YTD Advance Balance Hours. Value should be a valid number.
+Payroll,1192.01.5,Invalid Locality Pay Amount by Pay Period. Value should be a valid number.
+Payroll,1193.01.5,Invalid Locality Pay Amount YTD. Value should be a valid number.
+Payroll,1194.01.5,Invalid Lump Sum Leave Hourly Rate Amount. Value should be a valid number.
+Payroll,1195.01.5,Invalid Lump Sum Leave Paid Hours. Value should be a valid number.
+Payroll,1196.01.5,Invalid Lump Sum Leave Payment rfnd Amount. Value should be a valid number.
+Payroll,1197.01.5,Invalid Lump Sum Leave Recredited Hours. Value should be a valid number.
+Payroll,1198.01.5,Invalid Lump Sum Restored Annual Leave Hours Paid. Value should be a valid number.
+Payroll,1199.01.5,Invalid Lump Sum Unexpired Annual Leave Hourly Rate Amount. Value should be a valid number.
+Payroll,1200.01.5,Invalid Lump Sum Unexpired Annual Leave Hours. Value should be a valid number.
+Payroll,1201.01.5,Invalid Leave Fiscal YTD Military Leave Balance Hours. Value should be a valid number.
+Payroll,1202.01.5,Invalid Leave Without Pay in Leave Year. Value should be a valid number.
+Payroll,1203.01.5,Invalid Leave Without Pay in Pay Period. Value should be a valid number.
+Payroll,1204.01.5,Invalid Military Lost Days. Value should be a valid number.
+Payroll,1205.01.5,Invalid Miscellaneous Payment Amount. Value should be a valid number.
+Payroll,1206.01.5,Invalid Military Leave 5 USC 6323a Hours Used. Value should be a valid number.
+Payroll,1207.01.5,Invalid Military Leave 5 USC 6323a Hours Used YTD. Value should be a valid number.
+Payroll,1208.01.5,Invalid Military Leave 5 USC 6323a YTD Current Balance Hours. Value should be a valid number.
+Payroll,1209.01.5,Invalid Military Leave 5 USC 6323b Hours Used. Value should be a valid number.
+Payroll,1210.01.5,Invalid Military Leave 5 USC 6323b Hours Used YTD. Value should be a valid number.
+Payroll,1211.01.5,Invalid Military Leave 5 USC 6323b YTD Current Balance Hours. Value should be a valid number.
+Payroll,1212.01.5,Invalid Military Leave 5 USC 6323c Hours Used. Value should be a valid number.
+Payroll,1213.01.5,Invalid Military Leave 5 USC 6323c Hours Used YTD. Value should be a valid number.
+Payroll,1214.01.5,Invalid Military Leave 5 USC 6323c YTD Current Balance Hours. Value should be a valid number.
+Payroll,1215.01.5,Invalid Military Leave 5 USC 6323d Hours Used. Value should be a valid number.
+Payroll,1216.01.5,Invalid Military Leave 5 USC 6323d Hours Used YTD. Value should be a valid number.
+Payroll,1217.01.5,Invalid Military Leave 5 USC 6323d YTD Current Balance Hours. Value should be a valid number.
+Payroll,1218.01.5,Invalid NAF Contribution Current Pay Period Amount. Value should be a valid number.
+Payroll,1219.01.5,Invalid Night Differential Amount. Value should be a valid number.
+Payroll,1220.01.5,Invalid Night Differential Hours. Value should be a valid number.
+Payroll,1221.01.5,Invalid Night Pay Amount. Value should be a valid number.
+Payroll,1222.01.5,Invalid Night Pay Hours Worked. Value should be a valid number.
+Payroll,1223.01.5,Invalid Organ Donor Leave Hours Used. Value should be a valid number.
+Payroll,1224.01.5,Invalid Overtime Hours Worked. Value should be a valid number.
+Payroll,1225.01.5,Invalid Overtime Pay Amount. Value should be a valid number.
+Payroll,1226.01.5,Invalid Part-time Hours per Biweekly Pay Period. Value should be a valid number.
+Payroll,1227.01.5,Invalid Physicians Comparability Allowance Amount. Value should be a valid number.
+Payroll,1228.01.5,Invalid Post Allowance Amount. Value should be a valid number.
+Payroll,1229.01.5,Invalid Post Differential Amount - Foreign Area. Value should be a valid number.
+Payroll,1230.01.5,Invalid Post Differential Amount - Non Foreign Area. Value should be a valid number.
+Payroll,1231.01.5,Invalid Part-Time Annual Leave Hours Earned. Value should be a valid number.
+Payroll,1232.01.5,Invalid Part-Time Sick Leave Hours Earned. Value should be a valid number.
+Payroll,1233.01.5,Invalid Recruitment Incentive Amount. Value should be a valid number.
+Payroll,1234.01.5,Invalid Regular Hours Worked. Value should be a valid number.
+Payroll,1235.01.5,Invalid Relocation Incentive Amount. Value should be a valid number.
+Payroll,1236.01.5,Invalid Remote Worksite Allowance Amount. Value should be a valid number.
+Payroll,1237.01.5,Invalid Retention Incentive Amount. Value should be a valid number.
+Payroll,1238.01.5,Invalid Retirement System rfnded Service Days. Value should be a valid number.
+Payroll,1239.01.5,Invalid Retirement Voluntary Contribution Amount. Value should be a valid number.
+Payroll,1240.01.5,Invalid Restored Annual Leave Current Balance Hours - Non Expiring. Value should be a valid number.
+Payroll,1241.01.5,Invalid Restored Annual Leave Current Balance Hours - Year 1. Value should be a valid number.
+Payroll,1242.01.5,Invalid Restored Annual Leave Current Balance Hours - Year 2. Value should be a valid number.
+Payroll,1243.01.5,Invalid Restored Annual Leave Current Balance Hours - Year 3. Value should be a valid number.
+Payroll,1244.01.5,Invalid Restored Annual Leave Hours Used - Non Expiring. Value should be a valid number.
+Payroll,1245.01.5,Invalid Restored Annual Leave Hours Used - Year 1. Value should be a valid number.
+Payroll,1246.01.5,Invalid Restored Annual Leave Hours Used - Year 2. Value should be a valid number.
+Payroll,1247.01.5,Invalid Restored Annual Leave Hours Used - Year 3. Value should be a valid number.
+Payroll,1248.01.5,Invalid Restored Annual Leave Hours Used YTD - Non Expiring. Value should be a valid number.
+Payroll,1249.01.5,Invalid Restored Annual Leave Hours Used YTD - Year 1. Value should be a valid number.
+Payroll,1250.01.5,Invalid Restored Annual Leave Hours Used YTD - Year 2. Value should be a valid number.
+Payroll,1251.01.5,Invalid Restored Annual Leave Hours Used YTD - Year 3. Value should be a valid number.
+Payroll,1252.01.5,Invalid Salary Offset Withholding Amount. Value should be a valid number.
+Payroll,1253.01.5,Invalid Salary Total Amount Pay Period. Value should be a valid number.
+Payroll,1254.01.5,Invalid Salary Total YTD Amount. Value should be a valid number.
+Payroll,1255.01.5,Invalid Separate Maintenance Allowance Amount. Value should be a valid number.
+Payroll,1256.01.5,Invalid Severance Pay Weeks. Value should be a valid number.
+Payroll,1257.01.5,Invalid Shore Leave Hours Earned. Value should be a valid number.
+Payroll,1258.01.5,Invalid Shore Leave Hours Used. Value should be a valid number.
+Payroll,1259.01.5,Invalid Shore Leave Hours Used YTD. Value should be a valid number.
+Payroll,1260.01.5,Invalid Shore Leave YTD Current Balance Hours. Value should be a valid number.
+Payroll,1261.01.5,Invalid Sick Leave Abeyance Balance. Value should be a valid number.
+Payroll,1262.01.5,Invalid Sick Leave Balance Hours. Value should be a valid number.
+Payroll,1263.01.5,Invalid Sick Leave Carryover Hours. Value should be a valid number.
+Payroll,1264.01.5,Invalid Sick Leave Hours Earned. Value should be a valid number.
+Payroll,1265.01.5,Invalid Sick Leave Hours Used. Value should be a valid number.
+Payroll,1266.01.5,Invalid Sick Leave Hours Used YTD. Value should be a valid number.
+Payroll,1267.01.5,Invalid Sick Leave Set Aside Amount. Value should be a valid number.
+Payroll,1268.01.5,Invalid Special Rate Supplement Amount by Pay Period. Value should be a valid number.
+Payroll,1269.01.5,Invalid Special Rate Supplement Amount YTD. Value should be a valid number.
+Payroll,1270.01.5,Invalid Service Deposit/Credit Balance Due Amount. Value should be a valid number.
+Payroll,1271.01.5,Invalid Service Deposit/Credit Earnings. Value should be a valid number.
+Payroll,1272.01.5,Invalid Service Deposit/Credit Interest Due Amount. Value should be a valid number.
+Payroll,1273.01.5,Invalid Service Deposit/Credit Interest Rate. Value should be a valid number.
+Payroll,1274.01.5,Invalid Service Deposit/Credit Lost Days. Value should be a valid number.
+Payroll,1275.01.5,Invalid Service Deposit/Credit Principal Amount. Value should be a valid number.
+Payroll,1276.01.5,Invalid Service Deposit/Credit Payment Amount. Value should be a valid number.
+Payroll,1277.01.5,Invalid Service Deposit/Credit Payment Number. Value should be a valid number.
+Payroll,1278.01.5,Invalid Service Deposit/Credit Total Due Amount. Value should be a valid number.
+Payroll,1279.01.5,Invalid Service Deposit/Credit Total Service Days. Value should be a valid number.
+Payroll,1280.01.5,Invalid Service Deposit/Credit Total Service Months. Value should be a valid number.
+Payroll,1281.01.5,Invalid Service Deposit/Credit Total Service Years. Value should be a valid number.
+Payroll,1282.01.5,Invalid Service Deposit/Credit Withholding Percent. Value should be a valid number.
+Payroll,1283.01.5,Invalid Standby Duty Pay Amount. Value should be a valid number.
+Payroll,1284.01.5,Invalid State Employee Contribution Current Pay Period Amount. Value should be a valid number.
+Payroll,1285.01.5,Invalid Sunday Hours Worked. Value should be a valid number.
+Payroll,1286.01.5,Invalid Sunday Premium Pay Amount. Value should be a valid number.
+Payroll,1287.01.5,Invalid Supervisory Differential Amount. Value should be a valid number.
+Payroll,1288.01.5,Invalid Title 38 Hours Worked. Value should be a valid number.
+Payroll,1289.01.5,Invalid Title 38 Pay Amount. Value should be a valid number.
+Payroll,1290.01.5,Invalid Total Earnings in Pay Period. Value should be a valid number.
+Payroll,1291.01.5,Invalid Total Earnings YTD Amount. Value should be a valid number.
+Payroll,1292.01.5,Invalid Thrift Savings Plan TSP Agency Contribution Year to Date YTD Amount. Value should be a valid number.
+Payroll,1293.01.5,Invalid Thrift Savings Plan TSP Agency Pay Period Contribution Amount. Value should be a valid number.
+Payroll,1294.01.5,Invalid Thrift Savings Plan TSP Employee Contribution Year to Date YTD Amount. Value should be a valid number.
+Payroll,1295.01.5,Invalid Thrift Savings Plan TSP Employee Pay Period Contribution Amount. Value should be a valid number.
+Payroll,1296.01.5,Invalid Uniform Allowance Amount. Value should be a valid number.
+Payroll,1297.01.5,Invalid UOT Dispute Resolution Hours. Value should be a valid number.
+Payroll,1298.01.5,Invalid UOT Dispute Resolution Hours YTD. Value should be a valid number.
+Payroll,1299.01.5,Invalid UOT General Labor Relations Hours. Value should be a valid number.
+Payroll,1300.01.5,Invalid UOT General Labor Relations Hours YTD. Value should be a valid number.
+Payroll,1301.01.5,Invalid UOT Mid-Term Negotiation Hours. Value should be a valid number.
+Payroll,1302.01.5,Invalid UOT Mid-Term Negotiation Hours YTD. Value should be a valid number.
+Payroll,1303.01.5,Invalid UOT Term Negotiation Hours. Value should be a valid number.
+Payroll,1304.01.5,Invalid UOT Term Negotiation Hours YTD. Value should be a valid number.
+Payroll,1305.01.5,Date of birth must be at least 13 years less than the as of date
+Payroll,1307.01.5,Invalid Last Day in Pay Status Date. Value should have a valid date - YYYYMMDD
+Payroll,1308.01.5,Invalid Last Equivalent Increase Date. Value should have a valid date - YYYYMMDD
+Payroll,1309.01.5,Invalid Home Leave 12 Month Beginning Date. Value should have a valid date - YYYYMMDD
+Payroll,1310.01.5,Invalid Home Leave 24 Month Beginning Date. Value should have a valid date - YYYYMMDD
+Payroll,1311.01.5,Invalid Home Leave 24 Month Ending Date. Value should have a valid date - YYYYMMDD
+Payroll,1312.01.5,Invalid Annual Leave Donation Date. Value should have a valid date - YYYYMMDD
+Payroll,1313.01.5,Invalid Donated Annual Leave Recipient Approval Date. Value should have a valid date - YYYYMMDD
+Payroll,1314.01.5,Invalid Lump Sum Leave Hourly Rate Start Date. Value should have a valid date - YYYYMMDD
+Payroll,1315.01.5,Invalid Lump Sum Leave Leave Period End Date. Value should have a valid date - YYYYMMDD
+Payroll,1316.01.5,Invalid Lump Sum Leave Period Start Date. Value should have a valid date - YYYYMMDD
+Payroll,1317.01.5,Invalid Lump Sum Total Leave Period End Date. Value should have a valid date - YYYYMMDD
+Payroll,1318.01.5,Invalid Medical Emergency End Date. Value should have a valid date - YYYYMMDD
+Payroll,1319.01.5,Invalid Medical Emergency Start Date. Value should have a valid date - YYYYMMDD
+Payroll,1320.01.5,Invalid Family and Medical Leave Act FMLA Beginning Date. Value should have a valid date - YYYYMMDD
+Payroll,1321.01.5,Invalid Family and Medical Leave Act FMLA End Date. Value should have a valid date - YYYYMMDD
+Payroll,1322.01.5,Invalid Intergovernmental Personnel Act IPA Other Employment End Date. Value should have a valid date - YYYYMMDD
+Payroll,1323.01.5,Invalid Intergovernmental Personnel Act IPA Other Employment Start Date. Value should have a valid date - YYYYMMDD
+Payroll,1324.01.5,Invalid Disability Retirement Pay Stop Date. Value should have a valid date - YYYYMMDD
+Payroll,1325.01.5,Invalid Retirement System Refunded Service End Date. Value should have a valid date - YYYYMMDD
+Payroll,1326.01.5,Invalid Retirement System Refunded Service Start Date. Value should have a valid date - YYYYMMDD
+Payroll,1327.01.5,Invalid Service Deposit/Credit Effective Date. Value should have a valid date - YYYYMMDD
+Payroll,1328.01.5,Invalid Service Deposit/Credit Election Date. Value should have a valid date - YYYYMMDD
+Payroll,1329.01.5,Invalid Service Deposit/Credit End Date. Value should have a valid date - YYYYMMDD
+Payroll,1330.01.5,Invalid Service Deposit/Credit Start Date. Value should have a valid date - YYYYMMDD
+Payroll,1331.01.5,Invalid Service Deposit/Credit Interest Accrual Date. Value should have a valid date - YYYYMMDD
+Payroll,1332.01.5,Invalid Service Deposit/Credit Interest Computation Date. Value should have a valid date - YYYYMMDD
+Payroll,1333.01.5,Invalid Service Deposit/Credit Interest Period Start Date. Value should have a valid date - YYYYMMDD
+Payroll,1334.01.5,Invalid Service Deposit/Credit Payment Date. Value should have a valid date - YYYYMMDD
+Payroll,1335.01.5,"Invalid Federal Debt Delinquency Indicator. Valid values are: Y=Yes, N=No, NA=Non Applicable."
+Payroll,1336.01.5,"Invalid Correspondence State code. Valid codes are state codes for the States, the District of Columbia, Outlying Areas of the United States, the Freely Associated States, Trust Territory and Military States as defined by the United States Postal Service."
+Payroll,1337.01.5,"Invalid Federal Employees Health Benefits FEHB Pre Tax Indicator. Valid values are: Y=Yes, N=No, NA=Non Applicable."
+Payroll,1338.01.5,Invalid Correspondence Country code. Valid codes are International Country Codes as defined by the United States Postal Service.
+Payroll,1339.01.5,"Invalid Alternate Work Schedule Code. Valid codes are: 000=Non Applicable, 001=Flexible, 002=Compressed."
+Payroll,1340.01.5,"Invalid Federal Tax Filing Status Type Code. Valid values are: 01=Married, 02=Single, 03=Married but withhold at the higher single rate."
+Payroll,1341.01.5,Invalid Tax State Code (State for which taxes are deducted).
+Payroll,1342.01.5,"Invalid Service Deposit/Credit Election Indicator. Valid values are: Y=Yes, N=No, NA=Non Applicable."
+Payroll,1343.01.5,"Invalid Service Deposit/Credit Employee Annuity Eligibility Indicator. Valid values are: Y=Yes, N=No, NA=Non Applicable."
+Payroll,1344.01.5,"Invalid Service Deposit/Credit Employee Annuity Increase Indicator. Valid values are: Y=Yes, N=No, NA=Non Applicable."
+Payroll,1345.01.5,"Invalid Retroactive Adjustment Indicator. Valid values are: Y=Yes, N=No, NA=Non Applicable."
+Payroll,1346.01.5,Invalid Correspondence Region. Note that Correspondence Region only applies to countries other than the United States and should not be used with valid US State codes.
+Payroll,1347.01.5,Invalid Correspondence Country Code. Note that Correspondence Country Code should not be specified for valid US addresses with valid State codes.
+Payroll,1348.01.5,Calculated Invalid Pay Period
+Payroll,1349.01.5,Invalid Pay Period Pay Cycle. Value should be a valid number YYYYPP.
+Payroll,500.01.5,Invalid Pay Period End Date (end date of the pay period).
+Payroll,652.01.5,Invalid Social Security Number. Social Security Numbers should be 9 digit numbers that may be separated by dashes.
+Payroll,930.01.5,Remote work hours in a pay period is a numeric field and all values that are not numeric will be rejected.
+Payroll,930.02.5,Remote work instances in a pay period is a numeric field and all values that are not numeric will be rejected.
+Payroll,997.01.5,"Invalid Record Action. Valid values are: A=add, D=delete, C=Correct."
+Payroll,997.02.5,"If record action is ""Add"", the employee must not have an existing record with the same Pay Period End Date."
+Payroll,997.03.5,"If record action is ""Correct"", the employee must have an existing record with the supplied Pay Period End Date."
+Payroll,997.04.5,"If record action is ""Delete"", the employee must have an existing record with the supplied Pay Period End Date."
+Payroll,999.02.5,The employee data must match an existing employee.
+Payroll,999.99.5,"Record is flagged as a duplicate record. Duplicity is determined using Record Action, SSN, DOB, Agency Subelement and Pay Period End Date."
+Status,005.00.3,Instructional_Program_cd must be a valid code as reported in the GPDS or null.
+Status,005.02.3,"If Education_Level_cd is greater than 12, then Instructional_Program_cd must not be null."
+Status,005.13.3,"If Education_Level_cd is not equal to 06, 10, or a number equal to or greater than 13, then Instructional_Program_cd and year degree or certificate attained must be null."
+Status,010.00.3,agency_subelement_cd (first 2 positions) must be a valid code as reported in the GPDS.
+Status,010.01.3,agency_subelement_cd (last 2 positions) must be a valid code as reported in the GPDS.
+Status,030.00.1,Annuitant_cd must be a valid code as reported in the GPDS.
+Status,060.00.1,Bargaining_Unit_cd must be a numeric value.
+Status,060.02.1,"If pay plan is ES, then Bargaining_Unit_cd must be 8888."
+Status,060.03.1,"If Bargaining_Unit_cd is other than 6666, 7777, or 8888, then the Bargaining_Unit_cd must be authorized for use in the agency."
+Status,080.00.3,Creditable Military Service must be a numeric value or null.
+Status,100.00.1,CRNT_APPT_AUTHORITY_1_CD must be a valid code as reported in the GPDS.
+Status,100.01.3,CRNT_APPT_AUTHORITY_2_CD must be a valid code as reported in the GPDS or null.
+Status,100.02.3,"If either current appointment authority is ZVB, then agency_subelement_cd must be TD03."
+Status,100.04.3,"If either current appointment authority is YEA, and pay plan is GS, then occupation must be xx99 (where ""xx"" represent the first two positions of a valid occupation code)."
+Status,100.05.3,"If either current appointment authority is ZVD, Then agency_subelement_cd must be HSAC"
+Status,100.06.3,"If either current appointment authority is ZVC, then agency_subelement_cd must be HSBC."
+Status,100.07.3,"If either current appointment authority is Y1K, Y2K, Y3K, Y4K, or Y5K, then tenure must be 0 or 3."
+Status,100.08.3,"If either current appointment authority is Z4J thru Z4N, Z4P, Z4S, Z4T, or Z4V thru Z4Y, then agency must be NN."
+Status,100.09.3,"If either current appointment authority is UDM, then agency must be TR."
+Status,100.10.3,"If current appointment authority is BPM, H2L, J8M, JYM, UFM, V8K, VEM, VPE, Wxx, Xxx, Yxx, ZVB, or ZVC, Then position occupied must be 2 or asterisk. Default: Insert asterisks in current appointment authority."
+Status,100.12.3,"If either current appointment authority is ZRL, Then agency_subelement_cd must be DJ02. Default: Insert asterisks in current appointment authority."
+Status,100.13.3,"If pay plan is ES, Then the first current appointment authority must be NRM, NSM, NTM, NVM,NWM, NXM, P2M, P3M, P5M, P7M, QAK, VAG, VBJ, VCJ, V2M, V4L, V4M, V4P,V6M, Z4V, Z4W,ZLM or asterisks. Default: Insert asterisks in current appointment authority."
+Status,100.14.3,"If pay plan is ES, then the second current appointment authority must be AUM, AWM, BWM, HAM,R9N,R9R, ZLM, or null."
+Status,100.16.3,"If either current appointment authority is WUM, then disability must be 01 through 03 and 06 through 99."
+Status,100.17.3,"If either current appointment authority is UAM, UKM, Z2U, Z2W then agency must be AF, AR, DD, or NV."
+Status,100.19.3,"If either current appointment authority is: ABS, ACM, AYM, A2M, A7M, BBM, BEA, BGL, BKM, BLM, BMA, BMC, BNE, BNK, BNW, BRM, BSE, BSS, BSW, BTM, BWA, BWE, HDM, HGM, HJM, HLM, HNM, HRM, H3M, KLM, KQM, KTM, KVM, KXM, K1M, K4M, K7M, K9M, LAB, LAD, LAE, LAG, LAH, LAK, LAP, LBM, LEM, LHM, LJM, LKM, LKP, LLM, LPM, LSM, LWM, LYM, LZM, L1K, L1M, MAB, MAC, MAF, MCM, MEM, MGM, MJM, MLL, MLM, MMM, MXM, M6M, M8M, NAM, NCM, NEM, NFM, NJM, NMM, NUM, Q3M, VHM, VJM, V8L, V8N, ZBA, ZGM, ZGY, ZJK, ZJM, ZMM, ZQM, ZTM, ZTU, Z5C then position occupied must be 1."
+Status,100.22.3,"If either current appointment authority begins with M or N (other than NUM), then tenure must be 0 or 3."
+Status,100.25.3,"If either current appointment authority begins with K (other than KLM), then tenure must be 1 or 2."
+Status,100.28.3,"If either current appointment authority is YEB, YEC, YEP, YER, or YES,Then tenure must be 2 or asterisk."
+Status,100.31.3,"If either current appointment authority is WXM, then tenure must be 0 or 3."
+Status,100.35.3,"If either current appointment authority is V8V, then agency_subelement_cd must be VA and position occupied must be 2."
+Status,100.36.3,"If pay plan is GS, and grade is 01 through 10, then neither current appointment authority may be ZKM or ZNM."
+Status,100.37.3,"If either current appointment authority is NEM, LBM, or LZM, then veterans preference may not be 1 or 5."
+Status,100.51.3,"If either current appointment authority is ZVG Then agency must be AF, AR, DD, or NV"
+Status,100.55.1,"If either current appointment authority is NRM, NSM, NTM, NVM, NWM, NXM, R9N,R9RV2M, VCJ, VBJ, VAG, V6M, V4L, V4M, V4P, Z4V, or Z4W. Then pay plan must be ES."
+Status,100.55.1,"If either current appointment authority is NRM, NSM, NTM, NVM, NWM, NXM, V2M, VCJ, VBJ, VAG, V6M, V4L, V4M, V4P, Z4V, or Z4W. Then pay plan must be ES."
+Status,100.58.3,"If CRNT_APPT_AUTHORITY_1_CD is ZZZ,Then service computation date must be less than January 1982 or be asterisks, and position occupied must be 1 or asterisk."
+Status,100.64.3,"If either current appointment authority is WEM, then occupation must be 0904 or null."
+Status,100.70.3,"If either current appointment authority is WDM, then occupation must be 0905, 1222, or null."
+Status,100.73.3,"If either current appointment authority is ACM, AYM, or KQM, and agency_subelement_cd is not RR00, then occupation must be other than 0904 or 0905."
+Status,100.74.3,"If either current appointment authority is Z2U or Z2W, then position occupied must be 1, 2 or astrisk."
+Status,100.76.3,"If either current appointment authority is H2L or VEM, then pay plan must be ED, EF, EH, or null."
+Status,100.98.3,"If CRNT_APPT_AUTHORITY_1_CD is ZZZ, then CRNT_APPT_AUTHORITY_2_CD must be ZZZ, or null."
+Status,100.99.3,"If CRNT_APPT_AUTHORITY_2_CD is ZZZ, then CRNT_APPT_AUTHORITY_1_CD must be ZZZ."
+Status,110.00.1,Actual_birth_dt must be a numeric value (with century 19-20 and month 01-12).
+Status,110.05.1,Actual_birth_dt must be at least 13 years less than the as of date.
+Status,120.00.1,"Duty Station must be a valid code as reported in the GPDS. If the first two positions of the submitted duty station are alphabetic, zeros are inserted in the last three positions regardless of the submitted values."
+Status,120.10.1,"If first two positions of duty station are US, Then agency_subelement_cd must be DJ02. Default: Insert asterisks in duty station."
+Status,130.00.3,Education_Level_cd must be a valid code as reported in the GPDS or null.
+Status,130.02.3,"If tenure is 1 or 2, then Education_Level_cd must not be null."
+Status,130.04.3,"If pay plan is ES, then Education_Level_cd must not be null."
+Status,155.00.1,"Missing email or invalid email format: If the email address field is null, the edit is tripped. If the email address violates basic formatting requirements, the edit is tripped. Formatting requirements to be validated include the presence of a period and at symbol, no spaces, and no invalid characters."
+Status,155.02.1,Email address duplication: Unique pairings should exist between social security number and email address.
+Status,165.00.3,"ETHNICITY_RACE_CD must be a valid code as reported in the GPDS or null. If the ETHNICITY_RACE_CD field is populated, then each of the ETHNICITY_RACE_CD positions must be 0 or 1, and at least one of the ETHNICITY_RACE_CD positions must be 1."
+Status,165.05.1,"If each of the ETHNICITY_RACE_CD positions is null, then race or national origin must be other than null."
+Status,165.07.1,"If race or national origin is null, then each of the ETHNICITY_RACE_CD positions must be other than null."
+Status,170.00.1,Federal Employees Group Life Insurance must be a valid code as reported in the GPDS.
+Status,170.04.1,"If basic pay is 000000, and pay plan is not VC, then FEGLI must be A0."
+Status,175.00.1,FERS_Coverage_cd must be a valid code as reported in the GPDS or null.
+Status,180.00.1,FLSA_Category_cd must be a valid code as reported in the GPDS.
+Status,180.09.1,"If the first two positions of Duty Station are alphabetic and other than: AQ, CQ, GQ, JQ, LQ, MQ, RQ, VQ, or WQ. Then FLSA_Category_cd must be E. Default: Insert E in FLSA_Category_cd."
+Status,180.13.1,"If pay plan is AA, AL, CA, ES, EX, SL, or ST, then FLSA_Category_cd must be E."
+Status,190.00.3,Frozen Service must be a numeric value or null.
+Status,200.00.1,Functional_Classification_cd must be a valid code as reported in the GPDS.
+Status,200.04.1,"If occupation is one of the following: 0020, 0101, 0110, 0140, 0150, 0170, 0180, 0184, 0185,0190, 0193, 0401, 0403, 0405-0415, 0430-0435,0437-0454, 0457, 0460, 0470-0487, 0601, 0602, 0610, 0630-0635, 0637-0639, 0644, 0660, 0662, 0665, 0668, 0680, 0690, 0696, 0701, 0801, 0803, 0804, 0806-0808, 0810, 0819, 0830-0855, 0858-0871, 0880-0894, 0896, 1220, 1221, 1223-1226, 1301-1310, 1313-1315, 1320-1340, 1350, 1360, 1370, 1372, 1373, 1380-1386,1501, 1510-1520, 1529, 1530, 1550, then Functional_Classification_cd must be greater than 10."
+Status,200.07.1,"If occupation is not one of the following: 0020, 0101, 0110, 0140, 0150, 0170, 0180, 0184, 0185, 0190, 0193, 0401, 0403, 0405-0415, 0430-0454, 0457, 0460, 0470-0487, 0601, 0602, 0610, 0630-0635, 0637-0639, 0644, 0660, 0662, 0665, 0668, 0680, 0690, 0696, 0701, 0801, 0803, 0804, 0806-0808, 0810, 0819, 0830-0855, 0858-0871, 0880-0894, 0896, 1220, 1221, 1223-1226, 1301-1310, 1313-1315, 1320-1340, 1350, 1360, 1370, 1372, 1373, 1380 1386,1501, 1510-1520, 1529, 1530, 1550, then Functional_Classification_cd must be 00."
+Status,220.00.1,Disability must be a valid code as reported in the GPDS.
+Status,230.00.1,Health Plan must be a valid code as reported in the GPDS.
+Status,390.00.1,"Occupation must be a valid code as reported in the GPDS. If occupation is 0334, then 2210 is moved to occupation."
+Status,390.10.1,"If pay plan is Gx or ST, then occupation must be less than 2500."
+Status,390.16.1,"If pay plan is Wx, then occupation must be greater than 2499."
+Status,390.31.1,"If occupation is 0605, then first two positions of agency_subelement_cd must be VA."
+Status,390.45.1,"This edit was deleted on 11/4/05 with Update 45 of CPDF Edits. If occupation is 4431, Then the first two positions of agency_subelement_cd must be LP. Default: Insert asterisks in occupation and Functional_Classification_cd."
+Status,400.00.1,Organizational Component must not be null.
+Status,410.00.1,Pay Basis must be a valid code as reported in the GPDS asterisks
+Status,410.02.3,"If pay rate determinant is other than A, B, E, F, U, or V and pay plan is AL, CA, ES, EX, GG, GH, GM, GS or SL, then pay basis must be PA. If pay rate determinant is other than A, B, E, F, U, or V and pay plan is KA, then pay basis must be PA, PH. If pay rate determinant is other than A, B, E, F, U, or V and pay plan is Xx, then pay basis must be PH. If pay rate determinant is other than A, B, E, F, U, or V and pay plan is ZZ, then pay basis must be WC"
+Status,410.07.3,"If pay basis is BW, PA, PD, PM,PH, or WC, and pay plan is other than AD, and occupation is other than 0602 or 0680, then basic pay must be within the range for the pay basis shown in Table 56."
+Status,420.02.3,"If pay plan is WL, then grade must be 01 through 15."
+Status,420.04.3,"If pay plan is WS , then grade must be 01 through 18."
+Status,420.13.3,"If pay plan is GM, then grade must be 13 through 15."
+Status,420.16.3,"If pay plan is GS, then grade must be 01 through 15."
+Status,420.19.3,"This edit was deleted on 11/4/05 with update 45. If pay plan is FV, Then grade must be AA, BB, CC, DD, EE, FF, GG, HH, II, JJ, KK,LL, MM, or asterisks. Default: Insert asterisks in grade, step or rate, pay basis, and basic pay."
+Status,420.21.1,"If pay plan is JA, Then grade must be 01 through 04 or asterisks. Default: Insert asterisks in grade, step or rate, pay basis, and basic pay."
+Status,420.22.3,"This edit was deleted on 11/4/05 with update 45. If pay plan is VM, Then grade must be 11 through 15, 96, 97, or asterisks. Default: Insert asterisks in grade, step or rate, pay basis, and basic pay."
+Status,420.28.3,"If pay plan is VP, then grade must be 11 through 15."
+Status,420.31.3,"If pay plan is WG , then grade must be 01 through 15."
+Status,420.34.3,"If pay plan is EX, then grade must be 01 through 05."
+Status,420.44.3,"If pay plan is FO, then grade must be 01 through 08."
+Status,420.45.3,"If pay plan is FP, then grade must be 01 through 09."
+Status,420.47.3,"If pay plan is FE, then grade must be CA, CM, MC, OC, or 01 through 03."
+Status,420.55.3,"If pay plan is AL or CA, then grade must be 01 through 03."
+Status,420.65.3,"If pay plan is GG, then grade must be 01 through 15, SL, or null."
+Status,420.70.3,"If pay plan is GH, then grade must be 13 through 15, or null."
+Status,420.77.3,"This edit was deleted on 11/4/05 with update 45. If pay plan is VE, Then grade must be 01, 02, or asterisks. Default: Insert Asterisks in grade, step or rate, pay basis, and basic pay."
+Status,420.79.3,"If pay plan is AA, then grade must be 01 through 06."
+Status,420.80.3,"If pay plan is GL, then grade must be 03 through 10."
+Status,430.00.1,Pay Status must be a valid code as reported in the GPDS.
+Status,440.00.3,"Pay Plan must be a valid code as reported in the GPDS or null. Note: If pay plan is GL, and grade is equal to or greater than 11, then pay plan must be GS."
+Status,440.02.3,The pay plan and agency_subelement_cd combination must exist in the table for edit 440.02.3 in the Edit Guide.
+Status,440.45.3,"If either current appointment authority is UAM or UKM, then pay plan may not be GS."
+Status,450.00.3,Pay Rate Determinant must be a valid code as reported in the GPDS or null.
+Status,450.02.3,"If pay rate determinant is 4, then pay plan may not begin with W or X."
+Status,450.04.3,"If pay plan is FA or EX, Then pay rate determinant must be 0, C, S, or asterisk. Default: Insert asterisks in pay rate determinant, pay basis, and basic pay."
+Status,450.05.3,"If pay plan is GH or GM, then pay rate determinant may not be A, B, E, F, U, or V."
+Status,450.43.3,"If pay rate determinant is Z, then pay plan must not be FO or FP, and agency must be AM, GY, or ST, and the first two positions of duty station must be CA or MX."
+Status,460.00.1,Personnel Office Identifier must be a valid code as reported in the GPDS.
+Status,470.00.1,Rating of Record (Level) must be a valid code as reported in the GPDS.
+Status,470.03.3,"If rating of record (pattern) is A, then rating of record (level) must be 1, 3, X, or Z."
+Status,470.04.3,"If rating of record (pattern) is B, then rating of record (level) must be 1, 3, 5, X, or Z."
+Status,470.05.3,"If rating of record (pattern) is C, then rating of record (level) must be 1, 3, 4, X, or Z."
+Status,470.06.3,"If rating of record (pattern) is D, then rating of record (level) must be 1, 2, 3, X, or Z."
+Status,470.07.3,"If rating of record (pattern) is E, then rating of record (level) must be 1, 3, 4, 5, X, or Z."
+Status,470.08.3,"If rating of record (pattern) is F, then rating of record (level) must be 1, 2, 3, 5, X, or Z."
+Status,470.09.3,"If rating of record (pattern) is G, then rating of record (level) must be 1, 2, 3, 4, X, or Z."
+Status,470.10.3,"If rating of record (pattern) is H, then rating of record (level) must be 1, 2, 3, 4, 5, X, or Z."
+Status,471.00.3,Rating of Record (Pattern) must be a valid code as reported in the GPDS or null.
+Status,471.02.3,"If rating of record (level) is 1 through 5, then neither rating of record (pattern) nor rating of record (period) may be null."
+Status,471.03.3,"If pay plan is ES, then rating of record (pattern) must not be A, B, C, or E."
+Status,471.06.1,"If rating of record (level) is space,Then rating of record (pattern) must be Z."
+Status,472.00.3,Rating of Record (Period) must be a numeric value (with century 19-20 and month 01-12) or null.
+Status,472.02.1,"If rating of record (period) is not null, then it must be equal to or less than the as of date."
+Status,472.03.1,"If rating of record (level) is X, then rating of record (period) must be null."
+Status,472.04.1,"If rating of record (period) is not null, then it must not be more than 5 years earlier than the as of date."
+Status,500.00.1,Position Occupied must be a valid code as reported in the GPDS.
+Status,500.02.3,"If pay plan is ED, EE, EF, EG, EH, EI, Fx (other than FC), MA, SV, SW, VE, VM, VN, or VP, then position occupied must be 2."
+Status,500.04.3,"If pay plan is ES, then position occupied must be 3 or 4."
+Status,500.07.1,"If position occupied is 3 or 4, then pay plan must be ES."
+Status,600.00.3,Race or National Origin must be a valid code as reported in the GPDS or null.
+Status,600.02.3,"If race or national origin is Y, then the first 2 positions of duty station must be RQ."
+Status,600.04.3,"If race or national origin is F, G, H, J, K, L, M, N, P, or Q, then the first 2 positions of duty station must be 15."
+Status,600.07.3,"If the first 2 positions of duty station are RQ, then race or national origin must be D, Y, or null."
+Status,600.10.3,"If the first 2 positions of duty station are 15, then race or national origin must be A, C through Q, or null."
+Status,610.02.1,"If retained pay plan is WL, then retained grade must be 01 through 15."
+Status,610.04.1,"If retained pay plan is WS, then retained grade must be 01 through 19."
+Status,610.10.1,"If retained pay plan is GS, then retained grade must be 01 through 15."
+Status,610.13.1,"If retained pay plan is WG, then retained grade must be 01 through 15."
+Status,610.19.1,"If pay rate determinant is A, B, E, F, U, or V, then retained grade may not be null."
+Status,610.30.1,"If retained pay plan is GG, then retained grade must be 01 through 15."
+Status,620.00.1,Retained Pay Plan must be a valid code as reported in the GPDS or null.
+Status,620.02.1,"If pay rate determinant is A, B, E, F, U, or V, then retained pay plan may not be GH or GM."
+Status,620.04.1,"If retained grade is other than null, then retained pay plan and retained step may not be null."
+Status,630.02.1,"If pay rate determinant is A, B, E, or F, and neither current appointment authority is UAM or UKM, and retained pay plan is GS or GG, and retained grade is 01 through 15, then retained step must be 01 through 10."
+Status,640.00.3,Retirement Plan must be a valid code as reported in the GPDS or null.
+Status,640.11.1,"If retirement plan is K, L, M, or N,O or P then FERS_Coverage_cd must be A or E."
+Status,640.12.1,"If retirement plan is DR, KR, LR, MR, NR, OR, or PR Then FERS_Coverage_cd must be A or has been invalidated."
+Status,640.14.1,"If FERS_Coverage_cd is E, then retirement plan must be K, L, M, N, O or P."
+Status,640.15.1,"If retirement plan is DF, KF, LF, MF, NF, OF, or PF Then FERS_Coverage_cd must be A or asterisk."
+Status,650.00.1,Basic Pay must be a numeric value.
+Status,650.04.1,"If pay plan is GS or VP, and pay rate determinant is 0 or 7, then basic pay must match the entry for grade and step or rate on Table 1."
+Status,650.07.1,"If pay plan is GG or GS, and pay rate determinant is A or B, and retained pay plan is GG or GS, and retained grade is equal to or higher than grade, and retained step is 01 through 10, then basic pay must match the entry for retained grade and retained step on Table 1."
+Status,650.11.1,"This edit was deleted on 11/4/05 with Update 46 or 47 of CPDF Edits. If pay plan is JA, Then basic pay must be within the range on Table 43 or be asterisks. Default: Insert asterisks in pay basis and basic pay."
+Status,650.13.1,"If pay plan is GS, and pay rate determinant is 2, 3, 4, J, K, or R, then basic pay must equal or exceed the minimum basic pay for the appropriate grade on Table 2."
+Status,650.16.1,"If pay rate determinant is U or V, and retained pay plan is GG or GS, then basic pay must equal or exceed the minimum basic pay for the retained grade on Table 2."
+Status,650.19.3,"If pay plan is GM, and pay rate determinant is 0 or 7, then basic pay must fall within the range for grade on Table 3."
+Status,650.21.1,"If pay plan is GL,And pay rate determinant is 0 or 7,Then basic pay must match the entry for the grade and step on Table 57. Default: Insert asterisks in pay basis and basic pay."
+Status,650.25.1,"If pay plan is GH or GM, and pay rate determinant is 2, 3, 4, J, K, or R, then basic pay must equal or exceed the minimum basic pay for the grade on Table 2."
+Status,650.31.1,"If pay plan is EX, and pay rate determinant is 0, then basic pay must equal the entry for the grade on Table 5."
+Status,650.32.3,"This edit was deleted on 11/4/05 with Update 46 or 47 of CPDF Edits. If pay plan is VE, And pay rate determinant is 0, Then basic pay must be within the range for the grade on Table 52 or be asterisks. Default: Insert asterisks in pay basis and basic pay."
+Status,650.35.3,"If pay plan is ES, SL, ST And pay rate determinant is T,Then basic pay must be within the 2010 effective range on Table 55 or be asterisks."
+Status,650.36.3,"If pay plan is EX ,And pay rate determinant is T,Then basic pay must equal the entry for the 2010 effective grade on Table 5 or be asterisks."
+Status,650.37.3,"If pay plan is ES or FE, and pay rate determinant is 0, then basic pay must be within the range on Table 55."
+Status,650.38.1,"If pay plan is GG, and grade is 01 through 15, and step is 01 through 10, and pay rate determinant is 0 or 7, then basic pay must equal the entry for the grade and step on Table 1."
+Status,650.39.1,"If pay plan is GG, and grade is 01 through 15, and step is 01 through 10, and pay rate determinant is 5 or 6, then basic pay must equal or exceed the entry for the grade and step on Table 1."
+Status,650.42.1,"If pay plan is GG, and grade is 01 through 15, and pay rate determinant is 2, 3, 4, J, K, or R, then basic pay must equal or exceed the entry for the grade on Table 2."
+Status,650.45.1,"If pay plan is GH, and pay rate determinant is 0 or 7, then basic pay must be within the range for the grade on Table 3."
+Status,650.47.1,"If pay plan is FC, and pay rate determinant is 0, then basic pay must be within the range for the grade on Table 8."
+Status,650.48.1,"If pay plan is GG, and grade is SL, and pay rate determinant is 0, then basic pay must be within the range on Table 21."
+Status,650.53.1,"If pay plan is AF, FO, or FP, and pay rate determinant is 0, then basic pay must fall within the range for the grade on Table 10."
+Status,650.60.1,"This edit was deleted on 2/23/06 with update 46. with update 46. This edit was deleted on 2/23/06 with update 46. This edit was deleted on 2/23/06 with update 46. This edit was deleted on 2/23/06 with update 46. This edit was deleted on 2/23/06 with update 46. This edit was deleted on 2/23/06 with update 46. If pay plan is VM, And pay rate determinant is 0, Then basic pay must fall within the range for the grade on Table 12 or be asterisks. Default: Insert asterisks in pay basis and basic pay."
+Status,650.66.3,"If pay plan is VN, and pay rate determinant is 0, and occupation is 0601 or 0603, then basic pay must be within the range for the grade on Table 14."
+Status,650.81.1,"If pay plan is other than GG or GS, and retained pay plan is GG or GS, and retained step is 01 through 10, and pay rate determinant is A or B, then basic pay must equal the entry for the retained grade and retained step on Table 1."
+Status,650.82.1,"If pay plan is other than GG or GS, and retained pay plan is GG or GS, and retained step is 01 through 10, and pay rate determinant is E or F, then basic pay must equal or exceed the entry for the retained grade and retained step on Table 1."
+Status,650.83.1,"If pay plan is GS, and pay rate determinant is 5 or 6, then basic pay must equal or exceed the entry for grade and step or rate on Table 1."
+Status,650.89.1,"If pay plan is GG or GS, and pay rate determinant is E or F, and retained pay plan is GG or GS, and retained step is 01 through 10, and retained grade is equal to or higher than grade, then basic pay must equal or exceed the entry for retained grade and retained step on Table 1."
+Status,650.95.3,"If pay plan is AA, and pay rate determinant is 0, then basic pay must match the entry for the grade on Table 53."
+Status,650.96.1,"If pay plan is AL, and pay rate determinant is not C, then basic pay must match the entry for the grade and step or rate on Table 22."
+Status,650.97.1,"If pay plan is CA, and pay rate determinant is not C, then basic pay must match the entry on Table 23 for the grade."
+Status,650.98.1,"If pay plan is ST or SL,And pay rate determinant is not C or D, Then basic pay must fall within the range on Table 21 or be asterisks."
+Status,652.00.3,Locality Adjustment must be a numeric value or null.
+Status,652.10.1,"If pay plan is FO, FP, GG, GH, GM, or GS, and pay rate determinant is 0 or 7, And neither current appointment authority is UAM or UKM, and locality pay area is other than ZZ, then the amount of the locality adjustment, as a percentage of basic pay, must match the percentage for the locality pay area on Table 25."
+Status,652.15.1,"If pay plan is GG, GH, GM, or GS, and pay rate determinant is 5, 6, E, or F, and special pay table identifier is other than 0491, then the special rate supplement must be greater than zero."
+Status,652.20.3,"If agency is other than HS, and locality pay area is ZZ, and pay rate determinant is other than 5, 6, E, or F, and pay plan is GM or GS, then locality adjustment must be null."
+Status,652.30.3,"If pay plan is ES, EX, FE, or ZZ, and pay rate determinant is other than A, B, E, F, or S, then locality adjustment must be null."
+Status,652.45.1,"If retained pay plan is GG or GS, and pay rate determinant is A, B, E, or F, and locality pay area is other than ZZ, then the locality adjustment amount may not be null."
+Status,652.60.1,"If pay plan is AA, AL, or CA,And locality pay area is other than ZZ or asterisks,And pay rate determinant is 0,Then the locality adjustment amount must not be spaces or an amount, as a percentage of basic pay, greater than the percentage for the locality pay area on Table 25."
+Status,652.80.1,"If locality pay area is ZY, And pay rate determinant is 0, 3, 7, J, or K, Then the amount of the locality adjustment, as a percentage of basic pay, must fall within the range of the highest and lowest percentages on Table 25 for locality pay area 98, or be spaces or asterisks. Default: Insert asterisks in locality adjustment."
+Status,655.00.3,Retention Allowance must be a numeric value or null.
+Status,655.10.3,"If pay plan is ES, EX, GM, GS, SL, or ST, and retention allowance is other than null or zeros, and agency is other than NN, then retention allowance must not exceed 25% of basic pay."
+Status,657.00.3,Supervisory Differential must be a numeric value or null.
+Status,660.00.1,Service Computation Date (Leave) must be a GPDS format(YYYYMMDD).
+Status,660.02.3,Service computation date (leave) must be at least 13 years greater than Actual_birth_dt.
+Status,660.03.1,Service computation date (leave) must be equal to or less than the as of date.
+Status,665.00.1,Service Computation Date (Retirement) must be a GPDS format(YYYYMMDD).
+Status,665.01.1,SCD Retirement must be equal to or less than as of date orbe asterisks.
+Status,665.02.3,SCD Retirement must be at least 13 years greater than Actual_birth_dt or be asterisks or spaces.
+Status,665.03.3,IF neither SCD retirement and SCD Leave is blank then SCD retirement must be greater than or equal to SCD Leave.
+Status,670.00.3,Gender must be a valid code as reported in the GPDS or null.
+Status,680.00.3,"Social Security Number must be a 9 digit numeric value. If the first position of SSN is 9, then positions 2 through 5 of SSN must match the personnel office identifier. If the first position of SSN is other than 9, 1-3 must not be 000 or 666;4-5 must not be 00; 6-9 must not be 0000."
+Status,695.00.1,Special Pay Table Identifier must be a valid code as reported in the GPDS or null for pay plan GM or GS.
+Status,695.05.1,"If pay rate determinant is not 5, 6, E, or F, then special pay table identifier must be null."
+Status,695.10.1,"If pay plan is GM or GS,and pay rate determinant is 5, 6, E, or F, then special pay table identifier must not be null."
+Status,700.04.3,"If pay plan is GG, GL, GS, or VP, and neither current appointment authority is UAM or UKM, and grade is 01 through 15, and pay rate determinant is 0, 5, 6, or 7, then step or rate must be 01 through 10"
+Status,700.07.3,"This edit was deleted on 11/4/05 with Update 46 or 47 of CPDF Edits. If pay plan is VE or VM, And grade is not 97, Then step or rate must be 01 through 10 or asterisks. Default: Insert asterisks in step or rate."
+Status,700.10.3,"This edit was deleted on 11/4/05 with Update 46 or 47 of CPDF Edits. If pay plan is VM, And grade is 97, Then step or rate must be 01 through 09 or asterisks. Default: Insert asterisks in step or rate."
+Status,700.31.3,"If pay plan is FO, then step or rate must be 01 through 14."
+Status,700.34.3,"If pay plan is FP, and grade is 01 through 09, then step or rate must be 01 through 14."
+Status,700.60.3,"If pay plan is AL, and grade is 03, then step or rate must be A through F."
+Status,700.65.3,"If pay plan is GG, and grade is 01 through 15, and pay rate determinant is 0, 5, 6, or 7, and either current appointment authority is UAM or UKM, then step or rate must be 01 through 12."
+Status,710.00.3,Supervisory Status must be a valid code as reported in the GPDS or null.
+Status,710.07.3,"If pay plan is BS, JR, JT, KS, NS, WA, WN, WQ, WS, XC, XN, or XS, then supervisory status must be 2."
+Status,710.10.3,"If pay plan is FA, then supervisory status must be 2."
+Status,710.13.3,"If pay plan is ES, EX, or FE, then supervisory status must be 2 or 8."
+Status,710.16.3,"If pay plan is GM, then supervisory status must be 2, 4, 5, or 7."
+Status,710.19.3,"If pay plan is BL, JL, JQ, KL, NL, WL, WO, WR, XB, or XL, then supervisory status must be 6."
+Status,710.22.3,"If pay plan is BB, ED, EE, EF, EG, EH, EI, JG, JP, KG, NA, WD, WG, WK, WT, WU, WY, XA, XD, or XP, then supervisory status must be 4 or 8."
+Status,710.25.3,"If pay plan is BP, WB, WE, or WM, then supervisory status must be 2, 6, or 8."
+Status,720.00.3,Tenure must be a valid code as reported in the GPDS or null.
+Status,720.02.3,"If pay plan is ES, then tenure must be 0."
+Status,720.04.3,"If pay plan is VM, VN, or VP, then tenure must be 1."
+Status,720.08.3,"If either current appointment authority is Y7M, Y8M, Y9K, or Y9M, then tenure must be 0, 3, or null."
+Status,720.35.3,"If either current appointment authority is ZKM (Presidential appointment), and pay plan is AD or EX, then tenure must be 0."
+Status,720.40.3,"If either current appointment authority is ZNM (Presidential appointment with advice and consent of Senate), and pay plan is AD or EX, then tenure must be 0."
+Status,740.00.1,"U.S. Citizenship must be a valid code. Valid values are Y=Yes, N=No, NA=Not Applicable."
+Status,740.02.1,"If U.S. citizenship is not Y, then the first two positions of duty station must be numeric or xQ."
+Status,750.00.3,Veterans Preference must be a valid code as reported in the GPDS or null.
+Status,760.00.1,"Veterans Status (Active Military Service) must be a valid code as reported in the GPDS. Spaces are valid for this data element: (a) if agency_subelement_cd is AFNG, AFZG, or ARNG or (b) if agency_subelement_cd is CM63 and CRNT_APPT_AUTHORITY_1_CD is XZM."
+Status,760.05.3,"If veterans status (active military service) is X, then veterans preference must not be 2, 3, 4, or 6."
+Status,770.00.3,Work Schedule must be a valid code as reported in the GPDS or null.
+Status,780.00.3,Year Degree or Certificate Attained must be a numeric value (with century 19-20) or null.
+Status,780.03.1,Year degree or certificate attained must be less than or equal to the as of date year or be null.
+Status,780.04.3,"If Instructional_Program_cd is other than null, and Education_Level_cd is other than 14, 16, 18, 20, or 22, then year degree or certificate attained must not be null."
+Status,780.05.1,"If year degree or certificate attained is other than null, and Actual_birth_dt is other than null, then year degree or certificate attained must be at least 17 years greater than year of birth."
+Status,800.00.1,telework indicator must be a valid code as reported in the GPDS.
+Status,805.00.3,If cyber security code does not exist in cyber security dimension table invalidate the code
+Status,805.01.3,"If Cyber Security Code is 901, then Supervisory Status must be 2. Otherwise if Cyber Security Code is 90, then Supervisory Status must be either 2, 4, 5, or 7"
+Status,805.03.3,If Occupational Series is 2210 Then cybersecurity category/specialty area must not be blank
+Status,820.00.1,Adjusted Basic Pay should be numeric or blank.
+Status,820.09.3,Adjusted basic pay must be equal to basic pay plus standard and special supplements
+Status,820.10.3,Adjusted basic pay must be equal to or less than total pay
+Status,830.00.1,Total Pay should be numeric or blank.
+Status,900.00.3,Position Sensitivity and Risk must be a valid code as reported in the GPDS.
+Status,910.00.3,Security Clearance Level must be a valid code as reported in the GPDS.
+Status,920.00.3,Program and Project Management Job Identifier must be a valid code as reported in the GPDS.
+Status,930.00.1,Remote/Telework Agreement Type must be a valid code as reported in the GPDS.
+Status,930.10.1,Remote/Telework Agreement Type must be a valid code as reported in the GPDS and cannot be blank or null.
+Status,930.20.1,If Eligibility to Participate in Telework Indicator is No then Remote/Telework Agreement Type needs to NN.
+Status,999.99.1,Check for duplicate records in Status ICD.
+Dynamics,005.00.3,Instructional_Program_cd must be a valid code as reported in the GPDS or null.
+Dynamics,005.02.3,"If Education_Level_cd is greater than 12, then Instructional_Program_cd must not be null."
+Dynamics,005.13.3,"If Education_Level_cd is not equal to 06, 10, or a number equal to or greater than 13, then Instructional_Program_cd and year degree or certificate attained must be null."
+Dynamics,005.15.2,"If nature of action is 1xx, and tenure is 1 or 2, and Education_Level_cd is 06 or 10, then Instructional_Program_cd and year degree or certificate attained must not be null."
+Dynamics,005.20.2,"If nature of action is 1xx, and pay plan is ES, and Education_Level_cd is 06 or 10, then Instructional_Program_cd and year degree or certificate attained must not be null."
+Dynamics,010.00.3,agency_subelement_cd (first 2 positions) must be a valid code as reported in the GPDS.
+Dynamics,010.01.3,agency_subelement_cd (last 2 positions) must be a valid code as reported in the GPDS.
+Dynamics,040.00.2,Valid data Numeric and positive or blank
+Dynamics,040.02.2,"If nature of action is 817, 825-826, 840-845, 848, 849, 878, 879, 885-887, or 889, Then Award_Dollars must be greater than zero"
+Dynamics,040.03.2,"If nature of actions is 815-817,825-827,840-845,848,849,878,879,885-887,889 then award hours and Award_Percent must be blank"
+Dynamics,040.04.2,"If nature of action is 815, 816, or 827 Then Award_Dollars must be greater than or equal to zero"
+Dynamics,040.40.2,"If nature of action is 825 and Award_Dollars has not been invalidated and agency subelement is other than FD00, TR35, TRAJ then Award_Dollars must not exceed 25000"
+Dynamics,045.00.2,Valid data numeric and positve or blank
+Dynamics,045.05.2,If Nature of Action is 846 or 847 then award hours must be greater than 0 or has been invalidated
+Dynamics,045.06.2,If nature of action is 846 or 847 then Award_Dollars and Award_Percent must be blank
+Dynamics,050.00.2,Award Amount must be a numeric value or null.
+Dynamics,050.02.2,"If nature of action is 815-817, 825-826, 840-849, 878, 885-887, 889 or 879, then award amount must be greater than zero and must not be null. EHRI edits expired as of 1st Sept 2012"
+Dynamics,050.06.2,"If nature of action is 819, then award amount must be null or an amount not more than 25 percent of (basic pay plus locality adjustment) rounded to the nearest dollar. l. EHRI edits expired as of 1st Sept 2012"
+Dynamics,050.10.2,"If nature of action is 818, then award amount must be null or an amount not less than 000010 (i.e., 10%) and not more than 000025 (i.e., 25%) or asterisks. . EHRI edits expired as of 1st Sept 2012"
+Dynamics,050.15.2,"If nature of action is 818, then pay plan may not be one of the following: Bx, ES, Wx, or Xx. l. EHRI edits expired as of 1st Sept 2012"
+Dynamics,050.20.2,"If nature of action is 815, And Agency is not NN, And basic pay is not asterisks, Then award amount may not exceed 25% of basic pay. Default: Insert asterisks in award amount."
+Dynamics,050.30.2,"If nature of action is 816, And (legal authority is not ZTY or Agency is not NN), Then award amount may not be more than 25% of basic pay. Default: Insert asterisks in award amount."
+Dynamics,050.35.2,"If nature of action is 816, And legal authority is ZTY, And award amount is more than 25% of basic pay, Then award amount must be an amount equal to or less than 15,000. Default: Insert asterisks in award amount."
+Dynamics,050.40.2,"If nature of action is 825, and agency_subelement_cd is other than FD00,TR35 or TRAJ then award amount must be no more than 25000. EHRI edits expired as of 1st Sept 2012"
+Dynamics,055.00.2,Valid data numeric and positive or NULL
+Dynamics,055.06.2,If nature of action is 819 then Award_Percent must be between 0 and 25 or has been invalidated
+Dynamics,055.07.2,If nature of action is 818 or 819 then Award_Dollars and award hours must be blank
+Dynamics,055.10.2,If nature of action is 818 then Award_Percent must be between 10 and 25 or has been invalidated
+Dynamics,055.15.2,"If nature of action is 818 and Award_Percent has not been invalidated then pay plan may not be one of the following Bx, ES, Wx, Xx"
+Dynamics,080.00.3,Creditable Military Service must be a numeric value or null.
+Dynamics,090.00.2,Previous Retirement Coverage must be a valid code as reported in the GPDS or null.
+Dynamics,100.00.2,CRNT_APPT_AUTHORITY_1_CD must be a valid code as reported in the GPDS or null.
+Dynamics,100.01.3,CRNT_APPT_AUTHORITY_2_CD must be a valid code as reported in the GPDS or null.
+Dynamics,100.02.3,"If either current appointment authority is ZVB, then agency_subelement_cd must be TD03."
+Dynamics,100.04.3,"If either current appointment authority is YEA, and pay plan is GS, then occupation must be xx99 (where ""xx"" represent the first two positions of a valid occupation code)."
+Dynamics,100.05.3,"If either current appointment authority is ZVD, Then agency_subelement_cd must be HSAC"
+Dynamics,100.06.3,"If either current appointment authority is ZVC, then agency_subelement_cd must be HSBC."
+Dynamics,100.07.3,"If either current appointment authority is Y1K, Y2K, Y3K, Y4K, or Y5K, then tenure must be 0 or 3."
+Dynamics,100.08.3,"If either current appointment authority is Z4J thru Z4N, Z4P, Z4S, Z4T, or Z4V thru Z4Y, then agency must be NN."
+Dynamics,100.09.3,"If either current appointment authority is UDM, then agency must be TR."
+Dynamics,100.10.3,"If current appointment authority is BPM, H2L, J8M, JYM, UFM, V8K, VEM, VPE, Wxx, Xxx, Yxx, ZVB, or ZVC, Then position occupied must be 2 or asterisk. Default: Insert asterisks in current appointment authority."
+Dynamics,100.11.2,"If current appointment authority is BPM, H2L, J8M, JYM, UFM, V8K, VEM, VPE, Wxx, Xxx, Yxx, ZVB, or ZVC, And nature of action is not 100 through 199 or 500 through 599, Then position occupied must be 2 or asterisk. Default: Insert asterisks in current appointment authority."
+Dynamics,100.12.2,"If pay plan is ES, Then the first current appointment authority must be NRM, NSM, NTM, NVM, NWM, NXM, P2M, P3M, P5M, P7M, VAG, VBJ, VCJ, V2M, V4L, V4M, V4P, V6M, Z4V, Z4W, spaces, or asterisks. Default: Insert asterisks in current appointment authority."
+Dynamics,100.12.3,"If either current appointment authority is ZRL, Then agency_subelement_cd must be DJ02. Default: Insert asterisks in current appointment authority."
+Dynamics,100.13.3,"If pay plan is ES, Then the first current appointment authority must be NRM, NSM, NTM, NVM,NWM, NXM, P2M, P3M, P5M, P7M, QAK, VAG, VBJ, VCJ, V2M, V4L, V4M, V4P,V6M, Z4V, Z4W,ZLM or asterisks. Default: Insert asterisks in current appointment authority."
+Dynamics,100.14.3,"If pay plan is ES, then the second current appointment authority must be AUM, AWM, BWM, HAM,R9N,R9R, ZLM, or null."
+Dynamics,100.16.3,"If either current appointment authority is WUM, then disability must be 01 through 03 and 06 through 99."
+Dynamics,100.17.3,"If either current appointment authority is UAM, UKM, Z2U, Z2W then agency must be AF, AR, DD, or NV."
+Dynamics,100.19.3,"If either current appointment authority is: ABS, ACM, AYM, A2M, A7M, BBM, BEA, BGL, BKM, BLM, BMA, BMC, BNE, BNK, BNW, BRM, BSE, BSS, BSW, BTM, BWA, BWE, HDM, HGM, HJM, HLM, HNM, HRM, H3M, KLM, KQM, KTM, KVM, KXM, K1M, K4M, K7M, K9M, LAB, LAD, LAE, LAG, LAH, LAK, LAP, LBM, LEM, LHM, LJM, LKM, LKP, LLM, LPM, LSM, LWM, LYM, LZM, L1K, L1M, MAB, MAC, MAF, MCM, MEM, MGM, MJM, MLL, MLM, MMM, MXM, M6M, M8M, NAM, NCM, NEM, NFM, NJM, NMM, NUM, Q3M, VHM, VJM, V8L, V8N, ZBA, ZGM, ZGY, ZJK, ZJM, ZMM, ZQM, ZTM, ZTU, Z5C then position occupied must be 1."
+Dynamics,100.20.2,"If either current appointment authority is: ABS, ACM, AYM, A2M, A7M, BBM, BEA, BGL, BKM, BLM, BMA, BMC, BNE, BNK, BNW, BRM, BSE, BSS, BSW, BTM, BWA, BWE, HDM, HGM, HJM, HLM, HNM, HRM, H3M, JEM, JGM, JJM, JMM, JQM, JVM, J4M, KLM, KQM, KTM, KVM, KXM, K1M, K4M, K7M, K9M, LBM, LEM, LHM, LJM, LKM, LKP, LLM, LPM, LSM, LWM, LYM, LZM, L1K, L1M, L3M, MCM, MEM, MGM, MJM, MLL, MLM, MMM, MXM, M6M, M8M, NAM, NCM, NEM, NFM, NJM, NMM, NUM, Q3M, VHM, VJM, V8L, V8N, ZBA, ZGM, ZGY, ZJK, ZJM, ZMM, ZQM, ZTM, ZTU, Z2W, Z5B, Z5C, Z5D, Z5E, Z5H And nature of action is not 100 through 199 or 500 through 599, Then position occupied must be 1 or asterisk. Default: Insert asterisks in current appointment authority."
+Dynamics,100.22.3,"If either current appointment authority begins with M or N (other than NUM), then tenure must be 0 or 3."
+Dynamics,100.25.3,"If either current appointment authority begins with K (other than KLM), then tenure must be 1 or 2."
+Dynamics,100.28.3,"If either current appointment authority is YEB, YEC, YEP, YER, or YES,Then tenure must be 2 or asterisk."
+Dynamics,100.31.3,"If either current appointment authority is WXM, then tenure must be 0 or 3."
+Dynamics,100.35.3,"If either current appointment authority is V8V, then agency_subelement_cd must be VA and position occupied must be 2."
+Dynamics,100.36.3,"If pay plan is GS, and grade is 01 through 10, then neither current appointment authority may be ZKM or ZNM."
+Dynamics,100.37.3,"If either current appointment authority is NEM, LBM, or LZM, then veterans preference may not be 1 or 5."
+Dynamics,100.51.3,"If either current appointment authority is ZVG Then agency must be AF, AR, DD, or NV"
+Dynamics,100.56.2,"If either current appointment authority is NRM, NSM, NTM, NVM, NWM, NXM, VAG, VBJ, VCJ, V4L, V2M, V4M, V6M, V4P, Z4V, or Z4W, then pay plan must be ES or null."
+Dynamics,100.58.3,"If CRNT_APPT_AUTHORITY_1_CD is ZZZ,Then service computation date must be less than January 1982 or be asterisks, and position occupied must be 1 or asterisk."
+Dynamics,100.61.2,"If nature of action is 1xx (other than 132) or 5xx, then CRNT_APPT_AUTHORITY_1_CD must match legal authority (1) and CRNT_APPT_AUTHORITY_2_CD (if present) must match legal authority (2)."
+Dynamics,100.64.3,"If either current appointment authority is WEM, then occupation must be 0904 or null."
+Dynamics,100.70.3,"If either current appointment authority is WDM, then occupation must be 0905, 1222, or null."
+Dynamics,100.73.3,"If either current appointment authority is ACM, AYM, or KQM, and agency_subelement_cd is not RR00, then occupation must be other than 0904 or 0905."
+Dynamics,100.74.3,"If either current appointment authority is Z2U or Z2W, then position occupied must be 1, 2 or astrisk."
+Dynamics,100.76.3,"If either current appointment authority is H2L or VEM, then pay plan must be ED, EF, EH, or null."
+Dynamics,100.98.3,"If CRNT_APPT_AUTHORITY_1_CD is ZZZ, then CRNT_APPT_AUTHORITY_2_CD must be ZZZ, or null."
+Dynamics,100.99.3,"If CRNT_APPT_AUTHORITY_2_CD is ZZZ, then CRNT_APPT_AUTHORITY_1_CD must be ZZZ."
+Dynamics,110.00.2,Actual_birth_dt must be a numeric value (with century 19-20 and month 01-12).
+Dynamics,110.02.2,"If nature of action is 300, then PERSONNEL_ACT_EFF_DT year must be 50 or more years later than Actual_birth_dt year."
+Dynamics,110.05.2,Actual_birth_dt must be at least 13 years less than the PERSONNEL_ACT_EFF_DT.
+Dynamics,120.00.2,Duty Station must be a valid code as reported in the GPDS or null.
+Dynamics,130.00.3,Education_Level_cd must be a valid code as reported in the GPDS or null.
+Dynamics,130.02.3,"If tenure is 1 or 2, then Education_Level_cd must not be null."
+Dynamics,130.04.3,"If pay plan is ES, then Education_Level_cd must not be null."
+Dynamics,140.00.2,"PERSONNEL_ACT_EFF_DT must be a numeric value (with century 19-20, month 01-12, and day 01-31). If month is 01, 03, 05, 07, 08, 10, or 12, then day must be 01-31. If month is 04, 06, 09, or 11, then day must be 01-30. If month is 02, then day must be 01-29"
+Dynamics,140.08.2,The effective date of the personnel action must not be more than 6 months in advance of the production date.
+Dynamics,165.00.3,"ETHNICITY_RACE_CD must be a valid code as reported in the GPDS or null. If the ETHNICITY_RACE_CD field is populated, then each of the ETHNICITY_RACE_CD positions must be 0 or 1, and at least one of the ETHNICITY_RACE_CD positions must be 1."
+Dynamics,165.05.2,"If nature of action is other than 817, and each of the ETHNICITY_RACE_CD positions is null, then race or national origin must be other than null."
+Dynamics,165.07.2,"If race or national origin is space and nature of action is other than 817, then each of the ETHNICITY_RACE_CD positions must be other than null."
+Dynamics,165.09.2,"If nature of action is 1xx, and PERSONNEL_ACT_EFF_DT is on or after July 1, 2006, then each of the ETHNICITY_RACE_CD positions must be other than null."
+Dynamics,165.11.2,"If nature of action is 1xx, and PERSONNEL_ACT_EFF_DT is on or after July 1, 2006, then race or national origin must be null."
+Dynamics,190.00.3,Frozen Service must be a numeric value or null.
+Dynamics,220.00.2,Disability must be a valid code as reported in the GPDS or null.
+Dynamics,220.02.2,"If either legal authority is WUM, then disability must be 01 through 03 or 06 through 99."
+Dynamics,220.05.2,"If nature of action is 1xx, then Disability must not be 04."
+Dynamics,220.07.2,"If nature of action is 1xx and personnel action effective date is on or after September 26, 2010 then disability must not be (04,16,17,23,24,25,27-29,32-38,45-49,57,62-68,71-78,89)."
+Dynamics,250.00.2,Legal Authority (1) must be a valid code as reported in the GPDS or null.
+Dynamics,250.01.2,Legal Authority (2) must be a valid code as reported in the GPDS or null.
+Dynamics,250.02.2,"If either legal authority is ZVB, then agency_subelement_cd must be TD03."
+Dynamics,250.03.2,"If either legal authority is UAM, UKM, Z2U, Z2W then agency must be AF, AR, DD, or NV."
+Dynamics,250.07.2,"If either legal authority is ZVC, then agency_subelement_cd must be HSBC."
+Dynamics,250.08.2,"If either legal authority is M6M or M8M, then nature of action must be 115, 190, 515, 590, or 760."
+Dynamics,250.09.2,"If either legal authority is UDM, then agency must be TR."
+Dynamics,250.13.2,"If either legal authority is UFM, then pay plan must be FA, FE, FO, FP, GG, spaces, or asterisks."
+Dynamics,250.16.2,"If either legal authority is V8K or V8N, then agency_subelement_cd must be AFNG, AFZG, or ARNG."
+Dynamics,250.19.2,"If nature of action is other than 350, 355, 817, 840-849, 886, 887, or 889, then at least one of the legal authorities must not be null."
+Dynamics,250.20.2,"If nature of action is 356, and either legal authority is VDK, then pay plan must be ES."
+Dynamics,250.25.2,"If either legal authority is WXM, then nature of action must be 171 or 571."
+Dynamics,250.30.2,"If either legal authority is ZSP, then agency_subelement_cd must be CM57."
+Dynamics,250.35.2,"If either legal authority is BDN or BYM, then agency_subelement_cd must be AG03 or AG11."
+Dynamics,250.38.2,"If either legal authority is V8V, then agency_subelement_cd must be VA."
+Dynamics,250.39.2,"If either legal authority is V7R, then agency_subelement_cd must be TR93."
+Dynamics,250.40.2,"If either legal authority is Z4A thru Z4H, Z4J thru Z4N, Z4P, Z4S, Z4T, or Z4V thru Z4Y, then agency must be NN."
+Dynamics,250.41.2,"If LAC is Z2X, Then agency must be Department of Navy (NV00)."
+Dynamics,250.50.2,"If either legal authority is Z5Y, Z6M, or Z6N,Then nature of action must be 713 And agency must be AF, AR, DD, or NV."
+Dynamics,250.51.2,"If LAC is VAF, then NOAC must be 450, and required remark code S52 must be used."
+Dynamics,250.52.2,"If LAC is VAI, then NOAC must be 450, and required remark code S52 must be used."
+Dynamics,250.53.2,"If LAC is VAT, then NOAC must be 450, and required remark code S52 must be used."
+Dynamics,250.54.2,"If LACs are VAU and USP, then NOAC must be 450, and required remark code S52 must be used."
+Dynamics,250.55.2,"If LACs are VAX and USR, then NOAC must be 450, and required remark code S52 must be used."
+Dynamics,250.56.2,"If LAC is ABU, then NOAC must be 713 and required remark code S53 must be used."
+Dynamics,250.57.2,"If LACs are ABV and USM, then NOAC must be 713, and required remark code S53 must be used."
+Dynamics,250.58.2,"If LAC is RYN, then NOAC must be 330 and required remark code S55 must be used."
+Dynamics,250.59.2,"If LACs are RYO and V8J, then NOAC must be 330 and required remark code S55 must be used."
+Dynamics,251.05.2,"If either legal authority is ZVG Then NOA must be 171, 571, or 760 And agency must be AF, AR, DD, or NV"
+Dynamics,252.14.2,"If either legal authority is YEK, YEL,or YEM then nature of action must be 702."
+Dynamics,252.15.2,"If either legal authority is YEA then nature of action must be 170,171,570,571,721,760."
+Dynamics,252.16.2,If either legal authority is MAH Then NOA must be 765
+Dynamics,252.17.2,"If legal authority (2) is ZBB Then NOA must be 001,002,100,101,107,108,115,120,122,124,130,132,140,141,142,143,145,146,147,148,149,170,171,190,198,199,293,500,501,508,507,515,520,522,524,540,541,542,543,546,548,549,570,571,590,615,616,702,703,713,721,730,731,732,740,741,750,760,762,765,769,770,790,867,868"
+Dynamics,252.60.2,"If  legal authority 2 is Z3Z,  then nature of action must be 357, 385, 330, 792 or 721."
+Dynamics,252.61.2,"If legal authority 2 is RZM,  then nature of action must be 300, 301, 302, 303, 304, 307, 308, 615, 616, 353, 390 or 317"
+Dynamics,255.02.2,"If nature of action is 100, then legal authority must be ABK, ABL, ABM, ACA, ACM, ALM, AQM, AYM, A2M, BAB, BAC, BAD, BAE, BAG, BAH, BAI, BBM, BDN, BKM, BLM, BNK, BNM, BNN, BNR, BNY, BNZ, BWA, BWM, BYM, BYO, HAM, K1M, K4M, K7M, K8M, K9M, LAE, LAK, LAM, LEM, LHM, LJM, LKM, LKP, PWM, P3M, P5M, P7M, QAK, QBK, QCK, UDM, VGL, VJM, V1P, V8L, V8N, W9C, ZBA, ZEA, ZGM, ZJK, ZJR, ZLM, ZQM, ZRM, ZSK, ZSP, ZTU, ZVD, Z2U, Z2W, Z5C"
+Dynamics,255.04.2,"If nature of action is 101, then legal authority must be ABK, ABL, ABM, ACA, ACM, ALM, AQM, AYM, A2M, BAB, BAC, BAD, BAE, BAG, BAH, BAI, BBM, BDN, BKM, BLM, BNK, BNM, BNN, BNR, BNY, BNZ, BWA, BWM, BYM, BYO, HAM, K1M, K4M, K7M, K8M, K9M, LAE, LAK, LAM, LEM, LHM, LJM, LKM, LKP, PWM, P3M, P5M, P7M, QAK, QBK, QCK, UDM, VGL, V1P, V8L, V8N, W9C, ZBA, ZEA, ZGM, ZJK, ZJR, ZLM, ZQM, ZRM, ZSK, ZSP, ZTU, ZVD, Z2U, Z2W, Z4N, Z4P, Z5C"
+Dynamics,265.02.2,"If nature of action is 107, then legal authority must be ABL, ABM, ABR, ABS, ALM, AQM, BAG, BWA, BWM, HAM, HDM, HGM, HJM, HLM, NUM, QBK, V1P, V8N, W9C, ZLM, ZEA, ZRM, ZSK, Z2U"
+Dynamics,265.04.2,"If nature of action is 108, then legal authority must be ABK, ABL, ABM, ABR, ABS, ALM, AYM, BAB, BAC, BAD, BAE, BAG, BAH, BAI, BDN, BWA, BWM, BYO, HAM, LDM, MAB, MAE, MEM, MGM, MJM, MLK, MLM, MMM, NUM, QAK, UDM, VGL, VJM, V1P, V8L, V8N, W9C, ZEA, ZJK, ZLM, ZQM, ZRM, ZSK, ZSP, ZTM, Z2U, Z2W, Z4J, Z4K, Z5C"
+Dynamics,265.10.2,"If nature of action is 115, then legal authority must be ABK, ABL, ABM, ABR, ABS, ALM, AYM, BAB, BAC, BAD, BAE, BAG, BAH, BAI, BDN, BWA, BWM, BYO, HAM, KLM, MAD, MXM, M6M, M8M, NAM, NCM, NEM, NJM, NUM, QAK, SZX, UDM, VGL, VJM, V1P, V8L, V8N, ZEA, ZJK, ZLM, ZQM, ZRM, ZSK, ZSP, ZTM, ZTU, Z2U, Z2W, Z5C"
+Dynamics,270.04.2,"If nature of action is 120, then legal authority must be BAG, ZEA, ABM, ALM, AQM, AYM, BWM, HAM, HNM, HRM, QAK, QBK, QCK, V1P, ZLM, ZRM, ZSK, Z5C"
+Dynamics,270.07.2,"If nature of action is 122, then legal authority must be ZEA, ABM, ALM, BWM, HAM, HNM, HRM, H3M, QAK, V1P, ZLM, ZRM, ZSK"
+Dynamics,270.10.2,"If nature of action is 124, then legal authority must be ZEA, ABM, ALM, AQM, A7M, BWM, HAM, LBM, NFM, NJM, NMM, QAK, QBK, QCK, V1P, ZLM, ZRM, ZSK"
+Dynamics,275.02.2,"If nature of action is 130, then legal authority must be ABR, ABS, ABT, J8M, KTM, KVM, KXM, SZT, UDM, VGL, V1P, V8N, W9C, ZEA, ZLM, ZSK, ZSP, Z2U, Z4X, Z4Y"
+Dynamics,275.04.2,"If nature of action is 132, then legal authority must be V1P, V6M, ZLM, Z4X, Z4Y"
+Dynamics,280.02.2,"If nature of action is 140, then legal authority must be ABL, ABM, ABR, ABS, BWM, HAM, KQM, NUM, SZW, UDM, VGL, V1P, V8N, W9C, ZEA, ZLM, ZSK, ZSP, Z2U"
+Dynamics,280.04.2,"If nature of action is 141, then legal authority must be ABL, ABM, ABR, ABS, BWM, HAM, KQM, NUM, UDM, VGL, V1P, V8N, W9C, ZEA, ZLM, ZSK, ZSP, Z2U"
+Dynamics,280.07.2,"If nature of action is 142, then legal authority must be HAM, P2M, P3M, P5M, P7M, QAK, UFM, V2M, W9C, ZEA, ZJR, ZLM, ZSK, ZVB, ZVC"
+Dynamics,280.10.2,"If nature of action is 143, then legal authority must be HAM, UFM, VBJ, VCJ, ZLM, ZSK, ZVB, ZVC, ZEA"
+Dynamics,280.13.2,"If nature of action is 145, then legal authority must be HAM, UFM, V6M, ZLM, ZSK, ZVB, ZVC, ZEA"
+Dynamics,280.16.2,"If nature of action is 146, then legal authority must be AWM, HAM, UFM, V4L, ZJR, ZLM, ZSK, ZVB, ZVC, QAK"
+Dynamics,280.19.2,"If nature of action is 147, then legal authority must be AWM, HAM, UFM, VAG, ZLM, ZSK, ZVB, ZVC, ZEA"
+Dynamics,280.22.2,"If nature of action is 148, then legal authority must be AWM, HAM, UFM, V4M, ZLM, ZSK, ZVB, ZVC, Z4V, Z4W, QAK, ZEA"
+Dynamics,280.25.2,"If nature of action is 149, then legal authority must be AWM, HAM, UFM, V4P, ZLM, ZSK, ZVB, ZVC, QAK, ZEA"
+Dynamics,290.02.2,"If nature of action is 170, then legal authority must be ABK, ABL, ABM, ALM, AQM, BPM, BWM, HAM, H2L, J8M, PWM, P3M, P5M, P7M, QAK, QBK, QCK, UAM, UDM, UFM, UKM, VGL, V1P, V8K, V8V, Wxx, Xxx, Yxx, ZJR, ZKM, ZLM, ZNM, ZRM, ZSK, ZSP, ZVB, ZVC, Z2M, Z2U, Z6J, ZEA"
+Dynamics,290.04.2,"If nature of action is 171, then legal authority must be ABK, ABL, ABM, ABR, ALM, BPM, BWM, HAM, H2L, J8M, P3M, QAK, UAM, UDM, UFM, UKM, VGL, VPE, V1P, V8K, V8V, Wxx, Xxx, Yxx (except YEB, YEC, YKB), ZKM, ZLM, ZNM, ZSK, ZSP, ZVB, ZVC,ZVG, ZWM, Z2M, Z6J , ZEA"
+Dynamics,290.20.2,"If nature of action is 190, then legal authority must be ABK, ABL, ABM, ABR, ABS, ACM, AWM, AYM, BPM, BWA, BWM, HAM, H2L, J8M, KLM, MXM, M6M, M8M, NAM, NCM, NEM, NJM, NUM, SZX, UAM, UFM, UKM, VGL, VJM, VPE, V1P, V4M, V4P, V8K, V8L, V8N, V8V, Wxx, Xxx, Yxx, ZJK, ZKM, ZLM, ZNM, ZQM, ZRM, ZSK, ZSP, ZTM, Z2U, Z4V, Z4W, ZEA"
+Dynamics,290.30.2,"If nature of action is 198, then legal authority must be R9R, V1P, ZVB, ZVC"
+Dynamics,290.35.2,"If nature of action is 199, then legal authority must be R9N, V1P, ZVB, ZVC"
+Dynamics,295.02.2,"If nature of action is 280, then legal authority must be CUL, ZVB, ZVC"
+Dynamics,295.04.2,"If nature of action is 292, then legal authority must be ALM, AQM, CGM, DAM, NYM, PSM, Q3K,QRD, R9N, UFM, ZJR, ZJT, ZJU, ZJV, ZJW, ZVC"
+Dynamics,295.10.2,"If nature of action is 293, then legal authority must be R9R, ZVB, ZVC"
+Dynamics,300.02.2,"If nature of action is 300, then legal authority must be SWM, UFM, USM, V8V"
+Dynamics,300.04.2,"If nature of action is 301, then legal authority must be SUM, UFM, USM, V8V"
+Dynamics,300.07.2,"If nature of action is 302, then legal authority must be SQM, SRM, UFM, USM, V8V"
+Dynamics,300.10.2,"If nature of action is 303, then legal authority must be AZM, USM, V3P, V8V, ZLM"
+Dynamics,300.13.2,"If nature of action is 304, then legal authority must be SQM, USM, V8V"
+Dynamics,300.14.2,"If nature of action is 307, then legal authority must be SAF,SAG"
+Dynamics,300.15.2,"If nature of action is 308, then legal authority must be SAF,SAG"
+Dynamics,300.16.2,"If nature of action is 312, then legal authority must be RPM, RPR, RQM, RRM, RSM, RTM, RTR, RUM, RWM, RXM, R6M, R7M, R8M, R9M, V8V, ZVB, ZVC, Z2U"
+Dynamics,300.17.2,"If nature of action is 615, then legal authority must be SAB, SAC"
+Dynamics,300.18.2,"If nature of action is 616, then legal authority must be SAD, SAE, SBD,SBE"
+Dynamics,300.19.2,"If nature of action is 317, then legal authority must be RPM, RQM, RRM, RSM, RUM, R6M, UFM, V8V, ZVB, ZVC"
+Dynamics,305.02.2,"If nature of action is 330, then legal authority must be HAM, LTM, LUM, QGM, QHM, RYM, UAM, UFM, VAA, VAJ, VHJ, VJJ, VWP, VWR, V2J, V4J, V5J, V6J, V7J, V8J, V8K, V8V, V9A, V9B, ZEM, ZLM, ZVB, ZVC, Z2U, Z2W"
+Dynamics,307.02.2,"If nature of action is 351, then legal authority must be RPM"
+Dynamics,310.02.2,"If nature of action is 352, then legal authority must be DBM, DFM, DKM, HAM, PDM, PZM, VCR, VCS, VCT, VCW, VDJ, V8V, ZPM, ZVB, ZVC, Z2U"
+Dynamics,310.05.2,"If nature of action is 353, then legal authority must be Q3K, UFM, V8V, ZJR, ZJS, ZJT, ZJU, ZJV, ZJW, ZVB, ZVC"
+Dynamics,310.11.2,"If nature of action is 356, then legal authority must be HAM, PNM, PNR, UAM, UFM, VDK, VGL, V8K, V8V, ZVB, ZVC, Z2W"
+Dynamics,310.14.2,"If nature of action is 357, then legal authority must be A3M, C7M, HAM, LTM, LUM, MUM, R9Q, UAM, UFM, USM, UTM, UXM, UYM, VAA, VCM, V8K, V8N, V8V, ZLJ, ZLK, ZLL, ZLM, ZVB, ZVC, Z2U"
+Dynamics,315.02.2,"If nature of action is 385, then legal authority must be HAM, L2M, L4M, L5M, L6M, L8M, LXM, UAM,UFM, VGL, VUM, VYM, V2M, V8V, ZSP, ZVB, ZVC, Z2U"
+Dynamics,320.02.2,"If nature of action is 430, then legal authority must be CUL, ZVB, ZVC"
+Dynamics,320.05.2,"If nature of action is 450, then legal authority must be UAM, UFM, USP, USR, VAA, VAB, VAC,VAD, VAE, VAV,VDS, V4J, V8V, VWJ, ZEM, ZVB, ZVC"
+Dynamics,320.08.2,"If nature of action is 452, then legal authority must be UAM, UFM, USM, VAJ, VHJ, V8V, ZVB, ZVC"
+Dynamics,320.11.2,"If nature of action is 460, then legal authority must be DAK, DAM, L9K, NYM, Q3K, UFM, V8V, ZJR, ZJT, ZVB, ZVC"
+Dynamics,320.17.2,"If nature of action is 471, then legal authority must be L9K, PNM, UFM, USM, VAJ, VDR, V8V, ZVB, ZVC"
+Dynamics,320.20.2,"If nature of action is 472, then legal authority must be L9K, PNM, UFM, USM, VAJ, VDR, V8V, ZVB, ZVC"
+Dynamics,320.23.2,"If nature of action is 473, then legal authority must be Q3K,QRD, ZJU, ZJV, ZJW, ZVC"
+Dynamics,320.26.2,"If nature of action is 480, then legal authority must be UAM,UFM, VGL, V3M, ZSP, ZVB, ZVC, Z2W"
+Dynamics,320.26.2,"If nature of action is 480, then legal authority must be UAM, UFM, VGL, V3M, ZSP, ZVB, ZVC, Z2W"
+Dynamics,325.02.2,"If nature of action is 500, then legal authority must be ABK, ABL, ABM, ACA, ACM, AYM, A2M, BAB, BAC, BAD, BAE, BAG, BAH, BAI, BBM, BDN, BLM, BNK, BNM, BNN, BNR, BNY, BWA, BWM, BYM, BYO, HAM, K1M, K7M, K8M, K9M, LAE, LAG, LAH, LAK, LAL, LAM, LAP, LAQ, LAT, LBM, LEM, LHM, LJM, LKM, LKP, LLM, LPM, LSM, LWM, LYM, LZM, L1M, L2K, PNR, P5M, UDM, VGL, VJM, V1P, V8N, W9C, ZBA, ZEA, ZGM, ZGY, ZHK, ZJK, ZLM, ZMM, ZQM, ZRM, ZSK, ZSP, ZTR, ZTU, ZTZ, ZVB, ZVD, Z2U, Z2W, Z4L, Z4M, Z4N, Z4P, Z4S, Z4T, Z4X, Z4Y, Z5C"
+Dynamics,325.05.2,"If nature of action is 501, then legal authority must be ABK, ABL, ABM, ACA, ACM, AYM, A2M, BAB, BAC, BAD, BAE, BAG, BAH, BAI, BBM, BDN, BLM, BNK, BNM, BNN, BNR, BNY, BWA, BWM, BYM, BYO, HAM, K1M, K7M, K8M, K9M, LAE, LAG, LAH, LAK, LAL, LAP, LAQ, LBM, LEM, LHM, LJM, LKM, LKP, LLM, LPM, LSM, LYM, LZM, L1M, L2K, PNR, P5M, UDM, VGL, V1P, V8M, V8N, W9C, ZBA, ZGM, ZHK, ZJK, ZLM, ZQM, ZRM, ZSK, ZSP, ZTU, ZTZ, Z2U, Z2W, Z4L, Z4M, Z4N, Z4P, Z4S, Z4T, Z4X, Z4Y, ZEA, Z5C"
+Dynamics,325.17.2,"If nature of action is 507, then legal authority must be ABL, ABM, ABR, ABS, BAG, BWA, BWM, HAM, HDM, HGM, HJM, HLM, NUM, PNR, V1P, V8N, W9C, ZEA, ZLM, ZRM, ZSK, Z2U, Z4X, Z4Y"
+Dynamics,325.20.2,"If nature of action is 508, then legal authority must be ABK, ABL, ABM, ABR, ABS, AYM, BAB, BAC, BAD, BAE, BAG, BAH, BAI, BDN, BWA, BWM, BYO, HAM, LDM, MAB, MAC, MAE, MAF, MEM, MGM, MJM, MLK, MLM, MMM, NMM, NUM, PNR, UDM, VGL, VJM, V1P, V8N, W9C, ZEA, ZJK, ZLM, ZQM, ZRM, ZSK, ZSP, ZTZ, Z2U, Z2W, Z4J, Z4K, Z4X, Z4Y, Z5C"
+Dynamics,325.26.2,"If nature of action is 515, then legal authority must be ABL, ABM, ABR, ABS, AYM, BAB, BAC, BAD, BAE, BAG, BAH, BAI, BDN, BWA, BWM, BYO, HAM, KLM, LCM, MAD, MXM, M6M, M8M, NAM, NCM, NEM, NMM, NUM, PNR, SZX, UDM, VGL, VJM, V1P, V8L, V8N, W9C, ZEA, ZJK, ZLM, ZQM, ZRM, ZSK, ZSP, ZTM, ZTU, Z2U, Z2W, Z4X, Z4Y, Z5C"
+Dynamics,325.32.2,"If nature of action is 520, then legal authority must be ABM, AYM, BAG, BWM, HAM, HNM, HRM, PNR, V1P, W9C, ZEA, ZLM, ZRM, ZSK, Z4X, Z4Y, Z5C"
+Dynamics,325.35.2,"If nature of action is 522, then legal authority must be ABM, BWM, HAM, HNM, HRM, H3M, PNR, V1P, W9C, ZEA, ZLM, ZRM, ZSK, Z4X, Z4Y, Z5C"
+Dynamics,325.38.2,"If nature of action is 524, then legal authority must be ABM, A7M, BWM, HAM, LBM, NFM, NMM, PNR, V1P, W9C, ZEA, ZLM, ZRM, ZSK, Z4X, Z4Y"
+Dynamics,325.44.2,"If nature of action is 540, then legal authority must be ABL, ABM, ABR, ABS, BWM, HAM, KQM, LAB, LAD, NUM, PNR, QGM, QHM, UDM, USM, VAJ, VCS, VCT, VCW, VDJ, VFJ, VGJ, VGL, VHJ, V1P, V2M, V8N, W9C, ZEA, ZLM, ZSK, ZSP, Z2U, Z4X, Z4Y"
+Dynamics,325.47.2,"If nature of action is 541, then legal authority must be ABL, ABM, ABR, ABS, BWM, HAM, KQM, LAB, LAD, NUM, PNR, QGM, QHM, UDM, USM, VAJ, VCS, VCT, VCW, VDJ, VFJ, VGJ, VGL, VHJ, V1P, V2M, V8N, W9C, ZEA, ZLM, ZSK, ZSP, Z2U, Z4X, Z4Y"
+Dynamics,325.50.2,"If nature of action is 542, then legal authority must be BWM, HAM, NRM, NTM, NXM, PNR, P3M, P5M, UFM, V2M, ZLM, ZSK, ZVB, ZVC, ZEA"
+Dynamics,325.53.2,"If nature of action is 543, then legal authority must be BWM, HAM, PNR, UFM, VBJ, VCJ, ZLM, ZSK, ZVB, ZVC, ZEA"
+Dynamics,325.57.2,"If nature of action is 546, then legal authority must be AUM, AWM, BWM, HAM, NSM, NWM, PNR, UFM, V4L, ZLM, ZSK, ZVB, ZVC, ZEA"
+Dynamics,325.60.2,"If nature of action is 548, then legal authority must be AWM, BWM, HAM, NVM, PNR, UFM, V4M, ZLM, ZSK, ZVB, ZVC, Z4V, Z4W, ZEA"
+Dynamics,325.63.2,"If nature of action is 549, then legal authority must be AWM, BWM, HAM, PNR, UFM, V4P, ZLM ZSK, ZVB, ZVC, ZEA"
+Dynamics,325.81.2,"If nature of action is 570, then legal authority must be ABK, ABL, ABM, ABR, BPM, BWM, HAM, H2L, J8M, PNR, P5M, QGM, QHM, UAM, UDM, UFM, UKM, USM, U2M, VAJ, VCS, VCT, VCW, VDJ, VFJ, VGJ, VGL, VHJ, V1P, V8K, V8V, Wxx, Xxx, Yxx (except YKB), ZEA, ZKM, ZLM, ZNM, ZRM, ZSK, ZSP, ZTZ, ZVB, ZVC, Z2M, Z2U, Z2W, Z4X, Z4Y"
+Dynamics,325.84.2,"If nature of action is 571, then legal authority must be ABK, ABL, ABM, ABR, BPM, BWM, HAM, H2L, J8M, PNR, UAM, UDM, UFM, UKM, VGL, V1P, V8K, V8V, Wxx, Xxx, Yxx (except YEB, YEC), ZEA, ZKM, ZLM, ZNM, ZWM, ZSK, ZSP, ZVB, ZVC, Z2M, Z2U, Z2W, Z4X, Z4Y"
+Dynamics,325.90.2,"If nature of action is 590, then legal authority must be ABK, ABL, ABM, ABR, ABS, ACM, AWM, AYM, BPM, BWA, BWM, CRK, CRL, CRN, C1K, C1L, C1N, C2K, C2L, C2N, C3K, C3L, C3N, C4K, C4L, C4N, HAM, H2L, J8M, KLM, MXM, M6M, M8M, NAM, NCM, NEM, NUM, NVM, PNR, UAM, UFM, UKM, VGL, VJM, V1P, V4M, V4P, V8K, V8L, V8N, V8V, Wxx, Xxx, Yxx, ZEA, ZJK, ZKM, ZLM, ZNM, ZQM, ZRM, ZSK, ZSP, ZTM, Z2U, Z4V, Z4W, Z4X, Z4Y"
+Dynamics,326.02.2,"If nature of action is 617, then legal authority must be ZVH and agency subelement must be HSBD"
+Dynamics,326.03.2,"If nature of action is 820 then legal authority must be in VPD, VPI, VPK then agency subelement must be in HS, HSAA, HSAB, HSAC, HSAD, HSAE, HSBB, HSBC, HSBD, HSBE, HSCA, HSCB, HSDA, HSFA, and occupational series must be in 2230, 2299"
+Dynamics,326.04.2,"If nature of action is 890 and legal authority is Q3I then agency subelement must be in HS, HSAA, HSAB, HSAC, HSAD, HSAE, HSBB, HSBC, HSBD, HSBE, HSCA, HSCB, HSDA, HSFA, and occupational series must be in 2230, 2299"
+Dynamics,326.05.2,"If nature of action is in 822 and 823 then legal authority must in VPQ and VPZ then agency subelement must be in HS, HSAA, HSAB, HSAC, HSAD, HSAE, HSBB, HSBC, HSBD, HSBE, HSCA, HSCB, HSDA, HSFA, and occupational series must be in 2230, 2299"
+Dynamics,328.02.2,"If nature of action is 803, then legal authority must be CGM, ZLM, ZSE, ZSL, ZSM"
+Dynamics,328.10.2,"If nature of action is 810, then legal authority must be UDM, UFM, VPH, VXK, V8K, V7R, V8N, V8V, ZLM, ZTZ, ZVB, ZVC, Z4G, Z4H"
+Dynamics,329.05.2,"If nature of action is 815, then legal authority must be UAM, UDM, UFM, VPF, VPO, VPT, V7R, V8K, V8N, V8V, ZLM, ZVB, ZVC, Z4A, Z4B"
+Dynamics,329.07.2,"If nature of action is 816, then legal authority must be UAM, UDM, UFM, VPF, VPO, VPW, V7R, V8K, V8N, V8V, ZLM, ZTY, ZVB, ZVC, Z4E, Z4F"
+Dynamics,329.09.2,"If nature of action is 818, then legal authority must be RMM, UFM, V8K, V8N, V8V, ZLM, ZVB, ZVC"
+Dynamics,329.17.2,"If nature of action is 826, then legal authority must be Z4C, Z4D"
+Dynamics,329.18.2,"If nature of action is 827, then legal authority must be VPN, VPR, VPS, VPX, VPY, Z4G, Z4H"
+Dynamics,329.50.2,"If nature of action is 867, then legal authority must be Q9K, ZVB, ZVC"
+Dynamics,329.55.2,"If nature of action is 868, then legal authority must be Q9M, ZVB, ZVC"
+Dynamics,329.58.2,"If nature of action is 871, then legal authority must be UAM"
+Dynamics,330.11.2,"If nature of action is 878, then legal authority must be UBM, UFM, V7G, V8G, V9N, V9P, ZVB, ZVC"
+Dynamics,330.12.2,"If nature of action is 879, then legal authority must be UBM, UFM, VWK, ZLM, ZVB, ZVC"
+Dynamics,330.13.2,"If nature of action is 820, then legal authority must be in VPD, VPI, VPK"
+Dynamics,330.14.2,"If legal authority is Q3I, then NOAC must be 890 and agency must be one of the following: HS, HSAA, HSAB, HSAC, HSAD, HSAE, HSBB, HSBC, HSBD, HSBE, HSCA, HSCB, HSDA, HSFA"
+Dynamics,331.02.2,TSA Specific LAC Code to Document Non-Title 5 Pay Adjustments.
+Dynamics,370.00.2,"Nature of Action must be a valid code as reported in the GPDS. If nature of action (1) is 001 or 002, then nature of action (2) may not be 001, 002, or null. Or, if nature of action (1) is other than 001 or 002, then nature of action (2) must be null."
+Dynamics,370.02.2,"If nature of action is other than 001 or 817, then the following data elements may not be spaces: CRNT_APPT_AUTHORITY_1_CD, Actual_birth_dt, duty station, employee name1, handicap, organizational component, personnel office identifier, position occupied, retirement plan, service computation date, sex, supervisory status, tenure, veterans preference, veterans status2. Notes: (1)Employee name may be spaces if agency_subelement_cd is DJ15, HSAD, or TR40. (2) Veterans status may be space if: agency_subelement_cd is AFNG, AFZG, or ARNG. OR agency_subelement_cd is CM63 and legal authority (1) or CRNT_APPT_AUTHORITY_1_CD is XZM."
+Dynamics,370.04.2,"If nature of action is 1xx, 2xx, 5xx, 6xx, 7xx, or 8xx (except 817) (where ""xx"" represent the last two positions of a valid nature of action), then the following data elements may not be null: basic pay, grade, occupation, pay basis, pay plan, pay rate determinant, step or rate, work schedule."
+Dynamics,370.07.2,"If nature of action is 3xx, 4xx, 5xx, 6xx, 7xx, or 8xx (except 815-817, 825-827, 840-849, 878-879, 885-887, 889), then the following data elements may not be null: prior basic pay, prior duty station, prior grade, prior occupation, prior pay basis, prior pay plan, prior pay rate determinant, prior step or rate, prior work schedule."
+Dynamics,370.25.2,"If pay plan is spaces, then the following data elements must be spaces or asterisks: basic pay, grade, locality adjustment, pay basis, pay rate determinant, step or rate,adjusted basic pay, total salary rate"
+Dynamics,370.25.2,"If pay plan is null, then the following data elements must be null: basic pay, grade, locality adjustment, pay basis, pay rate determinant, step or rate."
+Dynamics,370.30.2,"If prior pay plan is spaces, then the following data elements must be spaces or asterisks: prior adjusted basic pay, prior basic pay, prior grade, prior locality adjustment, prior pay basis, prior pay rate determinant, prior step or rate, prior total salary rate."
+Dynamics,370.35.2,"If nature of action is 600 through 610, then agency_subelement_cd must be TD03."
+Dynamics,370.36.2,"If nature of action is 871, then agency must be AF, AR, DD, or NV."
+Dynamics,370.37.2,"If nature of action is 611, 612, or 613, then agency must be AF, AR, DD, or NV."
+Dynamics,370.40.2,"If NOAC is 811, then Agency code must be in (AF, AR, DD, NV))."
+Dynamics,390.00.2,Occupation must be a valid code as reported in the GPDS or null.
+Dynamics,390.05.2,"If nature of action is 817, then occupation must not be null."
+Dynamics,390.07.2,"If pay plan is Gx or ST, then occupation must be less than 2500."
+Dynamics,390.13.2,"If pay plan is Wx, then occupation must be greater than 2499."
+Dynamics,390.28.2,"If occupation is 0605, then the first two positions of agency_subelement_cd must be VA."
+Dynamics,390.46.2,"This edit was deleted on 11/4/05 with Update 45 of CPDF Edits. If occupation is 4431, Then the first two positions of agency_subelement_cd must be LP. Default: Insert asterisks in occupation."
+Dynamics,390.49.2,"If occupation is 2230 or 2299, then pay plan must be DC or DL."
+Dynamics,390.50.2,"If nature of action is either 820 or 290, then occupation must be 2230 or 2299."
+Dynamics,400.00.2,Organizational Component must not be null. May be null for nature of action codes 001 (cancellation) and 817 (student loan repayment).
+Dynamics,400.01.2,"If LAC1 is 901, LAC2 is ZBB, NOAC is 849, and Effective Date <= 8/31/2023 then Agency code must be in (AG11,IN01,IN05,IN06,IN10,IN15,IN28)."
+Dynamics,400.01.3,"If LAC1 is in (VPN,VPX,VPR,VPS,VPY,VPA,VPB, or VPC) and LAC2 is ZBB and NOAC is 827 then Agency code must be in (AG11,IN01,IN05,IN06,IN10,IN15,IN28)."
+Dynamics,410.00.2,"Pay Basis must be a valid code as reported in the GPDS,spacesor asterisks"
+Dynamics,410.02.3,"If pay rate determinant is other than A, B, E, F, U, or V and pay plan is AL, CA, ES, EX, GG, GH, GM, GS or SL, then pay basis must be PA. If pay rate determinant is other than A, B, E, F, U, or V and pay plan is KA, then pay basis must be PA, PH. If pay rate determinant is other than A, B, E, F, U, or V and pay plan is Xx, then pay basis must be PH. If pay rate determinant is other than A, B, E, F, U, or V and pay plan is ZZ, then pay basis must be WC"
+Dynamics,410.07.3,"If pay basis is BW, PA, PD, PM,PH, or WC, and pay plan is other than AD, and occupation is other than 0602 or 0680, then basic pay must be within the range for the pay basis shown in Table 56."
+Dynamics,420.02.3,"If pay plan is WL, then grade must be 01 through 15."
+Dynamics,420.04.3,"If pay plan is WS , then grade must be 01 through 18."
+Dynamics,420.13.3,"If pay plan is GM, then grade must be 13 through 15."
+Dynamics,420.16.3,"If pay plan is GS, then grade must be 01 through 15."
+Dynamics,420.19.3,"This edit was deleted on 11/4/05 with update 45. If pay plan is FV, Then grade must be AA, BB, CC, DD, EE, FF, GG, HH, II, JJ, KK,LL, MM, or asterisks. Default: Insert asterisks in grade, step or rate, pay basis, and basic pay."
+Dynamics,420.22.3,"This edit was deleted on 11/4/05 with update 45. If pay plan is VM, Then grade must be 11 through 15, 96, 97, or asterisks. Default: Insert asterisks in grade, step or rate, pay basis, and basic pay."
+Dynamics,420.28.3,"If pay plan is VP, then grade must be 11 through 15."
+Dynamics,420.31.3,"If pay plan is WG , then grade must be 01 through 15."
+Dynamics,420.34.3,"If pay plan is EX, then grade must be 01 through 05."
+Dynamics,420.44.3,"If pay plan is FO, then grade must be 01 through 08."
+Dynamics,420.45.3,"If pay plan is FP, then grade must be 01 through 09."
+Dynamics,420.47.3,"If pay plan is FE, then grade must be CA, CM, MC, OC, or 01 through 03."
+Dynamics,420.55.3,"If pay plan is AL or CA, then grade must be 01 through 03."
+Dynamics,420.59.2,"If either legal authority is J8M, and pay plan is GG or GS, and nature of action is 170 or 570, then grade must be 01 through 11."
+Dynamics,420.65.3,"If pay plan is GG, then grade must be 01 through 15, SL, or null."
+Dynamics,420.70.3,"If pay plan is GH, then grade must be 13 through 15, or null."
+Dynamics,420.77.3,"This edit was deleted on 11/4/05 with update 45. If pay plan is VE, Then grade must be 01, 02, or asterisks. Default: Insert Asterisks in grade, step or rate, pay basis, and basic pay."
+Dynamics,420.79.3,"If pay plan is AA, then grade must be 01 through 06."
+Dynamics,420.80.3,"If pay plan is GL, then grade must be 03 through 10."
+Dynamics,440.00.3,"Pay Plan must be a valid code as reported in the GPDS or null. Note: If pay plan is GL, and grade is equal to or greater than 11, then pay plan must be GS."
+Dynamics,440.02.3,The pay plan and agency_subelement_cd combination must exist in the table for edit 440.02.3 in the Edit Guide.
+Dynamics,440.13.2,"If nature of action is 891, Then pay plan must be CG, CM, Dx, EM, EO, FM, GH, GM, NB, NC, ND, NG, NH, NJ, NK, NO, NP, NR, NT, PD, TM, VH, ZA, ZP, ZS, ZT, or asterisks. Default: Insert asterisks in pay plan, grade, step or rate, pay basis, and basic pay."
+Dynamics,440.22.2,"If nature of action is 142, 143, 145 through 149, 542, 543, 546, 548, or 549, then pay plan must be ES, FB, FE, FJ, or FX."
+Dynamics,440.25.2,"If nature of action is 893, Then pay plan may not be GM. Default: Insert asterisks in pay plan, grade, step or rate, pay basis and basic pay."
+Dynamics,440.30.2,"If nature of action is 1xx (other than 132), and agency is other than AF, AR, DD, or NV, then pay plan may not be GM."
+Dynamics,440.35.2,"If nature of action is 5xx or 721, and supervisory status is 8, then pay plan may not be GM."
+Dynamics,440.40.2,"If nature of action is 702, 703, 713, or 740, then pay plan may not be GM."
+Dynamics,440.45.3,"If either current appointment authority is UAM or UKM, then pay plan may not be GS."
+Dynamics,440.46.2,"If nature of action is 871, then pay plan must be GG."
+Dynamics,450.00.3,Pay Rate Determinant must be a valid code as reported in the GPDS or null.
+Dynamics,450.02.3,"If pay rate determinant is 4, then pay plan may not begin with W or X."
+Dynamics,450.03.2,"If pay rate determinant is 4, and pay plan is GM or GS, then prior pay rate determinant must be 4 or null, or nature of action must be 5xx, 702, 703, 740, or 741, and prior pay rate determinant must be 5, 6, E, F, J, or K."
+Dynamics,450.04.3,"If pay plan is FA or EX, Then pay rate determinant must be 0, C, S, or asterisk. Default: Insert asterisks in pay rate determinant, pay basis, and basic pay."
+Dynamics,450.05.3,"If pay plan is GH or GM, then pay rate determinant may not be A, B, E, F, U, or V."
+Dynamics,450.19.2,"If pay plan is ES, then pay rate determinant must be 0, 2, or C."
+Dynamics,450.22.2,"If nature of action is 740 or 741, then pay rate determinant or prior pay rate determinant must be A, B, E, F, U, or V, Y."
+Dynamics,450.25.2,"If nature of action is 702 or 721, then pay rate determinant may not be A, B, E, F, U or V."
+Dynamics,450.28.2,"If nature of action is 892 or 893, Then pay rate determinant must be 0, 5, 6, 7, A, B, E, F, M, T or asterisk. Default: Insert asterisks in pay rate determinant, pay basis, and basis pay."
+Dynamics,450.43.3,"If pay rate determinant is Z, then pay plan must not be FO or FP, and agency must be AM, GY, or ST, and the first two positions of duty station must be CA or MX."
+Dynamics,460.00.2,Personnel Office Identifier must be a valid code as reported in the GPDS. May be null for nature of action codes 001 (cancellation) and 817 (student loan repayment).
+Dynamics,470.00.2,Rating of Record (Level) must be a valid code as reported in the GPDS. May be spaces for nature of action codes 001 (cancellation) and 817 (student loan repayment).
+Dynamics,470.02.2,"If nature of action is other than 001 or 817, then rating of record (level) may not be null."
+Dynamics,470.03.3,"If rating of record (pattern) is A, then rating of record (level) must be 1, 3, X, or Z."
+Dynamics,470.04.3,"If rating of record (pattern) is B, then rating of record (level) must be 1, 3, 5, X, or Z."
+Dynamics,470.05.3,"If rating of record (pattern) is C, then rating of record (level) must be 1, 3, 4, X, or Z."
+Dynamics,470.06.3,"If rating of record (pattern) is D, then rating of record (level) must be 1, 2, 3, X, or Z."
+Dynamics,470.07.3,"If rating of record (pattern) is E, then rating of record (level) must be 1, 3, 4, 5, X, or Z."
+Dynamics,470.08.3,"If rating of record (pattern) is F, then rating of record (level) must be 1, 2, 3, 5, X, or Z."
+Dynamics,470.09.3,"If rating of record (pattern) is G, then rating of record (level) must be 1, 2, 3, 4, X, or Z."
+Dynamics,470.10.3,"If rating of record (pattern) is H, then rating of record (level) must be 1, 2, 3, 4, 5, X, or Z."
+Dynamics,471.00.3,Rating of Record (Pattern) must be a valid code as reported in the GPDS or null.
+Dynamics,471.02.3,"If rating of record (level) is 1 through 5, then neither rating of record (pattern) nor rating of record (period) may be null."
+Dynamics,471.03.3,"If pay plan is ES, then rating of record (pattern) must not be A, B, C, or E."
+Dynamics,472.00.3,Rating of Record (Period) must be a numeric value (with century 19-20 and month 01-12) or null.
+Dynamics,472.02.2,"If rating of record (period) is not null, then it must be equal to or less than the PERSONNEL_ACT_EFF_DT."
+Dynamics,472.04.2,"If rating of record (period) is not null, then it must not be more than 5 years earlier than the PERSONNEL_ACT_EFF_DT."
+Dynamics,500.00.2,Position Occupied must be a valid code as reported in the GPDS or null.
+Dynamics,500.02.3,"If pay plan is ED, EE, EF, EG, EH, EI, Fx (other than FC), MA, SV, SW, VE, VM, VN, or VP, then position occupied must be 2."
+Dynamics,500.04.3,"If pay plan is ES, then position occupied must be 3 or 4."
+Dynamics,500.07.2,"If nature of action is other than 3xx or 4xx, and position occupied is 3 or 4, then pay plan must be ES."
+Dynamics,500.13.2,"If nature of action is 100, 101, 107, 108, 115, 120, 122, 124, 140, 141, 500, 501, 507, 508, 515, 520, 522, 524, 540, or 541, then position occupied must be 1."
+Dynamics,500.16.2,"If nature of action is 170, 171, 550, 551, 553, 554, 555, 570, or 571, then position occupied must be 2."
+Dynamics,520.00.2,Prior Occupation must be a valid code as reported in the GPDS or null.
+Dynamics,520.04.2,"If prior pay plan is Gx or ST, then prior occupation must be less than 2500."
+Dynamics,520.07.2,"If prior pay plan is Wx, then prior occupation must be greater than 2499."
+Dynamics,520.13.2,"If prior occupation is 0605, then the first two positions of agency_subelement_cd must be VA."
+Dynamics,530.00.2,Prior Pay Basis must be a valid code as reported in the GPDS or null.
+Dynamics,530.02.2,"If prior pay rate determinant is other than A, B, E, F, M, U, or V, Prior Pay Basis must be according to the following format: (Prior Pay Plan : Prior Pay Basis); (AL : PA), (CA : PA), ES : PA), (EX : PA), (GG : PA), (GH : PA), (GM : PA), (GS : PA), (KA : PA, PH), (SL : PA),(Xx : PH), (ZZ : WC). Default: Insert asterisks in prior pay basis and prior basic pay."
+Dynamics,530.07.2,"If prior pay basis is BW, PA, PD, PH,PM, or WC and prior pay plan is other than AD, then prior basic pay must be within the range for the prior pay basis shown in Table 56."
+Dynamics,540.02.2,"If pay plan equals GM or GS, and prior pay plan equals GM or GS, and grade does not equal prior grade, and neither grade nor prior grade are null, then nature of action must be 5xx, 702, 703, 713, 740, or 741."
+Dynamics,540.04.2,"If nature of action is 769, then prior grade must equal current grade."
+Dynamics,540.07.2,"If prior pay plan is CG, MG, WL, or XG, then prior grade must be 01 through 15."
+Dynamics,540.10.2,"If prior pay plan is WS or XH, then prior grade must be 01 through 19."
+Dynamics,540.18.2,"If prior pay plan is AL or CA, then prior grade must be 01 through 03."
+Dynamics,540.19.2,"If prior pay plan is GM, then prior grade must be 13 through 15."
+Dynamics,540.20.2,"If prior pay plan is GS, then prior grade must be 01 through 15."
+Dynamics,540.22.2,"This edit was deleted on 2/23/06 with update 46. If prior pay plan is VM, Then prior grade must be 11 through 15, 96, 97, or asterisks. Default: Insert asterisks in prior grade, prior step or rate, prior pay basis, prior basic pay."
+Dynamics,540.25.2,"If prior pay plan is VN, then prior grade must be 01 through 06, 08, 09, or 11 through 15."
+Dynamics,540.28.2,"If prior pay plan is VP, then prior grade must be 11 through 15."
+Dynamics,540.31.2,"If prior pay plan is WG or XF, then prior grade must be 01 through 15."
+Dynamics,540.34.2,"If prior pay plan is EX, then prior grade must be 01 through 05."
+Dynamics,540.35.2,"If prior pay plan is NH or NJ, then prior grade must be 01 through 04."
+Dynamics,540.38.2,"This edit was deleted on 2/23/06 with update 46. If prior pay plan is FV, Then prior grade must be AA, BB, CC, DD, EE, FF, GG, HH, II, JJ, KK, LL, MM, or asterisks. Default: Insert asterisks in prior grade, prior step or rate, prior pay basis, and prior basic pay."
+Dynamics,540.43.2,"If prior pay plan is FO, then prior grade must be 01 through 08."
+Dynamics,540.45.2,"If prior pay plan is FP, then prior grade must be 01 through 09 or AA through EE."
+Dynamics,540.46.2,"If prior pay plan is FE, then prior grade must be CA, CM, MC, OC, or 01 through 03."
+Dynamics,540.55.2,"If prior pay plan is GG, then prior grade must be 01 through 15, SL, or null."
+Dynamics,540.60.2,"If prior pay plan is GH, then prior grade must be 13 through 15, or null."
+Dynamics,540.62.2,"This edit was deleted on 2/23/06 with update 46. If prior pay plan is VE,Then prior grade must be 01, 02, or asterisks. Default: Insert asterisks in prior grade, prior step or rate, prior pay basis, and prior basic pay."
+Dynamics,540.64.2,"If prior pay plan is AA, then prior grade must be 01 through 06."
+Dynamics,540.65.2,"If prior pay plan is GL, then prior grade must be 03 through 10."
+Dynamics,550.00.2,"Prior Pay Plan must be a valid code as reported in the GPDS or null. If prior pay plan is GL, and prior grade is equal to or greater than 11, then prior pay plan must be GS."
+Dynamics,560.00.2,Prior Pay Rate Determinant must be a valid code as reported in the GPDS or null.
+Dynamics,560.02.2,"If nature of action is 741, then prior pay rate determinant must be A, B, E, F, U, or V."
+Dynamics,560.04.2,"If the nature of action is 703, and prior pay rate determinant is A, B, E, F, U, or V, and pay plan is other than Yx, then pay rate determinant must be A, B, E, F, U, or V."
+Dynamics,560.07.2,"If prior pay rate determinant is 4, then prior pay plan may not begin with W or X."
+Dynamics,560.10.2,"This edit was deleted on 11/4/05 with Update 45 of CPDF Edits. If nature of action is 7xx or 8xx (other than 702, 703, 713, 721, 740, 741, 800, 815-817, 825, 840-848, 849, 866, 878-879, 894, or 899), And pay rate determinant is other than M, And prior pay rate determinant is other than 5, 7, M, or asterisk, Then pay rate determinant must equal prior pay rate determinant or be asterisk. Default: Insert asterisks in prior pay rate determinant, prior pay basis, and prior basic pay."
+Dynamics,560.13.2,"If PAED is >=20140126 and <=20150110 then If prior pay plan is FA, ST, or EX, then prior pay rate determinant must be C, S, 0,T or asterisk else If prior pay plan is FA, ST, or EX, then prior pay rate determinant must be C, S, 0 or asterisk"
+Dynamics,560.43.2,"If prior pay rate determinant is Z, then prior pay plan must not be FO or FP and agency must be AM, GY, or ST and the first two positions of prior duty station must be CA or MX."
+Dynamics,570.00.2,Prior Basic Pay must be a numeric value or null.
+Dynamics,570.02.2,"If prior pay plan is GS or VP and prior pay rate determinant is 0 or 7 then prior basic pay must match the entry for prior grade, and prior step or rate on Table 1."
+Dynamics,570.04.2,"If prior pay plan is GS, And prior pay rate determinant is 2, 3, 4, J, K, or R, Then prior basic pay must be equal to or exceed the minimum basic pay for prior grade on Table 2 or be asterisks. Default: Insert asterisks in prior pay basis and prior basic pay."
+Dynamics,570.07.2,If prior pay plan is GM and prior pay rate determinant is 0 or 7 then prior basic pay must fall within the appropriate range for prior grade on Table 3.
+Dynamics,570.10.2,"If prior pay plan is GH, GM, or GS and prior pay rate determinant is 2, 3, 4, J, K, or R then prior basic pay must equal or exceed the minimum basic pay for prior grade on Table 2."
+Dynamics,570.13.2,If prior pay plan is EX and prior pay rate determinant is 0 then prior basic pay must match the entry for prior grade on Table 5.
+Dynamics,570.17.2,"If prior pay plan is ES or FE and prior pay rate determinant is not C, then prior basic pay must be within the range on Table 55.CPDF is not able to identify SES employees who are under a certified performance appraisal syatem."
+Dynamics,570.21.2,"If prior pay plan is GL,And prior pay rate determinant is 0 or 7,Then prior basic pay must match the entry for the prior grade and prior step on Table 57. Default: Insert asterisks in prior pay basis and prior basic pay."
+Dynamics,570.22.2,"If prior pay plan is KA, Then prior basic pay must fall within the range on Table 17 or be asterisks. Default: Insert asterisks in prior pay basis and prior basic pay."
+Dynamics,570.28.2,"If nature of action is 7xx or 8xx (other than 702, 703, 713, 721, 740, 741, 855, 866-868, 871, 890-894, 896, or 897), then prior basic pay must equal basic pay."
+Dynamics,570.43.2,"If prior pay plan is AF, FO, or FP, and prior pay rate determinant is not C, then prior basic pay must fall within the range for prior grade on Table 10."
+Dynamics,570.50.2,"If prior pay plan is GS, and prior pay rate determinant is 5 or 6, then prior basic pay must equal or exceed the entry for prior grade and prior step or rate on Table 1."
+Dynamics,570.60.2,"If prior pay plan is AL, and prior pay rate determinant is not C, then prior basic pay must match the entry for the prior grade and prior step or rate on Table 22."
+Dynamics,570.65.2,"If prior pay plan is CA, and prior pay rate determinant is not C, then prior basic pay must match the entry on Table 23 for the prior grade."
+Dynamics,570.70.2,"If prior pay plan is SL or ST, and prior pay rate determinant is not C or D, then prior basic pay must be within the range in Table 21."
+Dynamics,570.80.2,"If prior pay plan is GG, and prior grade is 01 through 15, and prior step is 01 through 10, and prior pay rate determinant is 0 or 7, then prior basic pay must match the entry for prior grade and prior step or rate on Table 1."
+Dynamics,570.82.2,"If prior pay plan is GG, and prior grade is SL, and prior pay rate determinant is 0, then prior basic pay must be within the range on Table 21."
+Dynamics,570.84.2,"If prior pay plan is GG, and prior grade is 01 through 15, and prior pay rate determinant is 2, 3, 4, J, K, or R, then prior basic pay must be equal to or exceed the minimum for prior grade on Table 2."
+Dynamics,570.87.2,"If prior pay plan is AA, and prior pay rate determinant is 0, then prior basic pay must match the entry for the grade on Table 53."
+Dynamics,580.02.2,"If nature of action is 7xx or 8xx (other than 702, 703, 713, 721, 740, 855, 866-868, 871, 891-894, 890, or 899), then prior step or rate must equal step or rate."
+Dynamics,580.04.2,"If pay plan is GS, and nature of action is 892 or 893, and pay rate determinant is 0, 5, 6, or 7, then prior step or rate must be less than step or rate."
+Dynamics,580.07.2,"If prior pay plan is CE or CY, then prior step or rate must be 00 through 21."
+Dynamics,580.19.2,"If prior pay rate determinant is 2, 3, 4, or alphabetic (other than M), And prior pay plan is not WT, FA, or EX, Then prior step or rate must be 00 or asterisks. Default: Insert 00 in prior step or rate."
+Dynamics,580.22.2,"If prior pay plan is GG, GL, GS, or VP, and prior grade is 01 through 15, and neither current appointment authority is UAM or UKM, and prior pay rate determinant is 0, 5, 6, or 7, then prior step or rate must be 01 through 10."
+Dynamics,580.25.2,"If prior pay plan is VE or VM, And prior grade is not 97, Then prior step or rate must be 00 through 10 or asterisks. Default: Insert asterisks in prior step or rate."
+Dynamics,580.27.2,"If prior pay plan is VN, then prior step must be 00 through 28."
+Dynamics,580.31.2,"If prior pay plan is FO, then prior step or rate must be 01 through 14."
+Dynamics,580.32.2,"If prior pay plan is FP, and prior grade is 01 through 09, then prior step or rate must be 01 through 14."
+Dynamics,580.52.2,"If prior pay plan is AL, and prior grade is 03, then prior step or rate must be A through F."
+Dynamics,590.00.2,Prior Work Schedule must be a valid code as reported in the GPDS or null.
+Dynamics,590.02.2,"If nature of action is 781, then prior work schedule may not equal work schedule."
+Dynamics,590.04.2,"If nature of action is 430, then prior work schedule must be G, J, Q, or T."
+Dynamics,600.00.3,Race or National Origin must be a valid code as reported in the GPDS or null.
+Dynamics,600.02.3,"If race or national origin is Y, then the first 2 positions of duty station must be RQ."
+Dynamics,600.04.3,"If race or national origin is F, G, H, J, K, L, M, N, P, or Q, then the first 2 positions of duty station must be 15."
+Dynamics,600.07.3,"If the first 2 positions of duty station are RQ, then race or national origin must be D, Y, or null."
+Dynamics,600.10.3,"If the first 2 positions of duty station are 15, then race or national origin must be A, C through Q, or null."
+Dynamics,640.00.3,Retirement Plan must be a valid code as reported in the GPDS or null.
+Dynamics,650.00.2,Basic Pay must be a numeric value or null.
+Dynamics,650.02.2,"If pay plan is GS or VP, and pay rate determinant is 0 or 7, then basic pay must match the entry for grade and step or rate on Table 1."
+Dynamics,650.10.2,"If pay plan is GS, and pay rate determinant is 2, 3, 4, J, K, or R, then basic pay must equal or exceed the minimum basic pay for the grade on Table 2."
+Dynamics,650.19.3,"If pay plan is GM, and pay rate determinant is 0 or 7, then basic pay must fall within the range for grade on Table 3."
+Dynamics,650.21.2,"If pay plan is GL,And pay rate determinant is 0 or 7,Then basic pay must match the entry for the grade and step on Table 57 . Default: Insert asterisks in pay basis and basic pay."
+Dynamics,650.25.2,"If pay plan is GH, GM, or GS, and pay rate determinant is 2, 3, 4, J, K, or R, then basic pay must equal or exceed the minimum basic pay for the grade on Table 2."
+Dynamics,650.32.3,"This edit was deleted on 11/4/05 with Update 46 or 47 of CPDF Edits. If pay plan is VE, And pay rate determinant is 0, Then basic pay must be within the range for the grade on Table 52 or be asterisks. Default: Insert asterisks in pay basis and basic pay."
+Dynamics,650.34.2,"If pay plan is EX, and pay rate determinant is 0, then basic pay must equal the entry for the grade on Table 5."
+Dynamics,650.35.3,"If pay plan is ES, SL, ST And pay rate determinant is T,Then basic pay must be within the 2010 effective range on Table 55 or be asterisks."
+Dynamics,650.36.3,"If pay plan is EX ,And pay rate determinant is T,Then basic pay must equal the entry for the 2010 effective grade on Table 5 or be asterisks."
+Dynamics,650.37.3,"If pay plan is ES or FE, and pay rate determinant is 0, then basic pay must be within the range on Table 55."
+Dynamics,650.38.2,"If pay plan is GG, and grade is 01 through 15, and step is 01 through 10, and pay rate determinant is 0 or 7, then basic pay must equal the entry for the grade and step on Table 1."
+Dynamics,650.39.2,"If pay plan is GG, and grade is 01 through 15, and step is 01 through 10, and pay rate determinant is 5 or 6, then basic pay must equal or exceed the entry for the grade and step on Table 1."
+Dynamics,650.42.2,"If pay plan is GG, and grade is 01 through 15, and pay rate determinant is 2, 3, 4, J, K, or R, then basic pay must be equal to or exceed the entry for the grade on Table 2."
+Dynamics,650.48.2,"If pay plan is GG, and grade is SL, and pay rate determinant is 0, then basic pay must be within the range shown on Table 21."
+Dynamics,650.53.2,"If pay plan is AF, FO, or FP, and pay rate determinant is not C, then basic pay must fall within the range for the grade on Table 10."
+Dynamics,650.60.2,"If pay plan is VM and pay rate determinant is 0, Then grade and basic pay must match Table 12 or be asterisks. Default: Insert asterisks in pay basis and basic pay."
+Dynamics,650.66.3,"If pay plan is VN, and pay rate determinant is 0, and occupation is 0601 or 0603, then basic pay must be within the range for the grade on Table 14."
+Dynamics,650.78.2,"If pay plan is KA, Then basic pay must fall within the range on Table 17 or be asterisks. Default: Insert asterisks in pay basis and basic pay."
+Dynamics,650.83.2,"If pay plan is GS, and pay rate determinant is 5 or 6, then basic pay must equal or exceed the entry for grade and step or rate on Table 1."
+Dynamics,650.95.3,"If pay plan is AA, and pay rate determinant is 0, then basic pay must match the entry for the grade on Table 53."
+Dynamics,650.96.2,"If pay plan is AL, and pay rate determinant is not C, then basic pay must match the entry for the grade and step or rate on Table 22."
+Dynamics,650.97.2,"If pay plan is CA, and pay rate determinant is not C, then basic pay must match the entry on Table 23 for the grade."
+Dynamics,650.98.2,"If pay plan is SL or ST, And pay rate determinant is not C or D, Then basic pay must fall within the range on Table 21 or be asterisks."
+Dynamics,652.00.3,Locality Adjustment must be a numeric value or null.
+Dynamics,652.10.2,"If pay plan is FO, FP, GG, GH, GM, or GS, and pay rate determinant is 0 or 7, And neither current appointment authority is UAM or UKM, and locality pay area is other than ZZ, then the amount of the locality adjustment, as a percentage of basic pay, must match the percentage for the locality pay area on Table 25."
+Dynamics,652.15.2,"If pay plan is GG, GH, GM, or GS, and pay rate determinant is 5 or 6, then the special rate supplement must be greater than zero."
+Dynamics,652.20.3,"If agency is other than HS, and locality pay area is ZZ, and pay rate determinant is other than 5, 6, E, or F, and pay plan is GM or GS, then locality adjustment must be null."
+Dynamics,652.30.3,"If pay plan is ES, EX, FE, or ZZ, and pay rate determinant is other than A, B, E, F, or S, then locality adjustment must be null."
+Dynamics,652.60.2,"If pay plan is AA, AL, or CA, And locality pay area is other than ZZ or asterisks,Then the locality adjustment amount must not be spaces or an amount, as a percentage of basic pay, greater than the percentage for the locality pay area on Table 25."
+Dynamics,653.00.2,Prior Locality Adjustment must be a numeric value or null.
+Dynamics,653.08.2,"If prior pay plan is AA, AL, or CA,And prior locality pay area is other than ZZ or asterisks,Then prior locality adjustment must not be spaces or an amount, as a percentage of prior basic pay, greater than the percentage on Table 25 for the prior locality pay area."
+Dynamics,653.15.2,"If prior pay plan is FO, FP, GG, GH, GM, or GS, and prior pay rate determinant is 0 or 7, and neither current appointment authority is UAM or UKM, and prior locality pay area is other than ZZ, then the amount of the prior locality adjustment, as a percentage of prior basic pay, must match the percentage for the prior locality pay area on Table 25."
+Dynamics,653.16.2,"If prior pay plan is GG, GH, GM, or GS, and prior pay rate determinant is 5 or 6, then the prior special rate supplement must be greater than zero."
+Dynamics,653.30.2,"If agency is other than HS, and prior locality pay area is ZZ, and prior pay rate determinant is other than 5, 6, E, or F, and prior pay plan is GM or GS, then prior locality adjustment must be null."
+Dynamics,653.40.2,"If prior pay plan is Bx, EH, EI, EX, Wx, Xx, or ZZ, And prior pay rate determinant is other than A, B, E, F, S, U, or V, Then prior locality adjustment must be spaces or asterisks. Default: Insert spaces in prior locality adjustment. Failing the edit does not cause the record or data element to be counted as an error, but Agency should submit spaces for the data element."
+Dynamics,653.45.2,"If prior pay rate determinant is C, then prior locality adjustment must be null."
+Dynamics,653.50.2,"If prior pay plan is ES, EX, FE, SL, ST or ZZ, and prior pay rate determinant is other than A, B, E, F, or S, then the amount of the prior locality adjustmentmust be null."
+Dynamics,654.00.2,Prior Duty Station must be a valid code as reported in the GPDS or null.
+Dynamics,655.00.3,Retention Allowance must be a numeric value or null.
+Dynamics,655.10.3,"If pay plan is ES, EX, GM, GS, SL, or ST, and retention allowance is other than null or zeros, and agency is other than NN, then retention allowance must not exceed 25% of basic pay."
+Dynamics,655.15.2,"If nature of action is 810, and either legal authority is VPG, then retention allowance may not be null."
+Dynamics,657.00.3,Supervisory Differential must be a numeric value or null.
+Dynamics,657.20.2,"If nature of action is 810, and either legal authority is VPH, then supervisory differential may not be null."
+Dynamics,660.00.2,Service Computation Date (Leave) must be a GPDS format(YYYYMMDD) or null.
+Dynamics,660.02.3,Service computation date (leave) must be at least 13 years greater than Actual_birth_dt.
+Dynamics,660.07.2,Service computation date (leave) must be equal to or less than the effective date.
+Dynamics,665.00.2,Service Computation Date (Retirement) must be a GPDS format(YYYYMMDD) or null.
+Dynamics,665.01.2,SCD Retirement must be equal to or less than as of date or be asterisks or spaces.
+Dynamics,665.02.3,SCD Retirement must be at least 13 years greater than Actual_birth_dt or be asterisks or spaces.
+Dynamics,665.03.3,IF neither SCD retirement and SCD Leave is blank then SCD retirement must be greater than or equal to SCD Leave.
+Dynamics,670.00.3,Gender must be a valid code as reported in the GPDS or null.
+Dynamics,680.00.3,"Social Security Number must be a 9 digit numeric value. If the first position of SSN is 9, then positions 2 through 5 of SSN must match the personnel office identifier. If the first position of SSN is other than 9, 1-3 must not be 000 or 666;4-5 must not be 00; 6-9 must not be 0000."
+Dynamics,700.04.3,"If pay plan is GG, GL, GS, or VP, and neither current appointment authority is UAM or UKM, and grade is 01 through 15, and pay rate determinant is 0, 5, 6, or 7, then step or rate must be 01 through 10"
+Dynamics,700.07.3,"This edit was deleted on 11/4/05 with Update 46 or 47 of CPDF Edits. If pay plan is VE or VM, And grade is not 97, Then step or rate must be 01 through 10 or asterisks. Default: Insert asterisks in step or rate."
+Dynamics,700.10.3,"This edit was deleted on 11/4/05 with Update 46 or 47 of CPDF Edits. If pay plan is VM, And grade is 97, Then step or rate must be 01 through 09 or asterisks. Default: Insert asterisks in step or rate."
+Dynamics,700.31.3,"If pay plan is FO, then step or rate must be 01 through 14."
+Dynamics,700.34.3,"If pay plan is FP, and grade is 01 through 09, then step or rate must be 01 through 14."
+Dynamics,700.60.3,"If pay plan is AL, and grade is 03, then step or rate must be A through F."
+Dynamics,700.65.3,"If pay plan is GG, and grade is 01 through 15, and pay rate determinant is 0, 5, 6, or 7, and either current appointment authority is UAM or UKM, then step or rate must be 01 through 12."
+Dynamics,710.00.3,Supervisory Status must be a valid code as reported in the GPDS or null.
+Dynamics,710.07.3,"If pay plan is BS, JR, JT, KS, NS, WA, WN, WQ, WS, XC, XN, or XS, then supervisory status must be 2."
+Dynamics,710.10.3,"If pay plan is FA, then supervisory status must be 2."
+Dynamics,710.13.3,"If pay plan is ES, EX, or FE, then supervisory status must be 2 or 8."
+Dynamics,710.16.3,"If pay plan is GM, then supervisory status must be 2, 4, 5, or 7."
+Dynamics,710.19.3,"If pay plan is BL, JL, JQ, KL, NL, WL, WO, WR, XB, or XL, then supervisory status must be 6."
+Dynamics,710.22.3,"If pay plan is BB, ED, EE, EF, EG, EH, EI, JG, JP, KG, NA, WD, WG, WK, WT, WU, WY, XA, XD, or XP, then supervisory status must be 4 or 8."
+Dynamics,710.25.3,"If pay plan is BP, WB, WE, or WM, then supervisory status must be 2, 6, or 8."
+Dynamics,720.00.3,Tenure must be a valid code as reported in the GPDS or null.
+Dynamics,720.02.3,"If pay plan is ES, then tenure must be 0."
+Dynamics,720.04.3,"If pay plan is VM, VN, or VP, then tenure must be 1."
+Dynamics,720.08.3,"If either current appointment authority is Y7M, Y8M, Y9K, or Y9M, then tenure must be 0, 3, or null."
+Dynamics,720.13.2,"If nature of action is 100, 130, 140, 500, or 540, then tenure must be 1 or 2."
+Dynamics,720.16.2,"If nature of action is 101, 141, 501, or 541, then tenure must be 2."
+Dynamics,720.19.2,"If nature of action is 107, 108, 115, 120, 122, 124, 171, 190, 507, 508, 515, 520, 522, 524, 571, or 590, then tenure must be 0 or 3."
+Dynamics,720.22.2,"If either legal authority is YEB, YEC,YEF,YEH,YEP,YER,YES Then tenure must be 2."
+Dynamics,720.25.2,"If nature of action is 170 or 570, and neither legal authority is ZKM or ZNM, and pay plan is other than Yx, then tenure must not be 0."
+Dynamics,720.28.2,"If the nature of action is 760, then tenure must be 0 or 3."
+Dynamics,720.31.2,"If the nature of action is 765, then tenure must be 3."
+Dynamics,720.35.3,"If either current appointment authority is ZKM (Presidential appointment), and pay plan is AD or EX, then tenure must be 0."
+Dynamics,720.40.3,"If either current appointment authority is ZNM (Presidential appointment with advice and consent of Senate), and pay plan is AD or EX, then tenure must be 0."
+Dynamics,750.00.3,Veterans Preference must be a valid code as reported in the GPDS or null.
+Dynamics,750.02.2,"If either legal authority is LBM, LZM, NEM, or MMM, then veterans preference must be 2, 3, 4, or 6."
+Dynamics,760.00.2,Veterans Status (Active Military Service) must be a valid code as reported in the GPDS or null.
+Dynamics,760.05.3,"If veterans status (active military service) is X, then veterans preference must not be 2, 3, 4, or 6."
+Dynamics,760.10.2,"If nature of action is 1xx (other than 132), then veterans status (active military service) may not be N."
+Dynamics,770.00.3,Work Schedule must be a valid code as reported in the GPDS or null.
+Dynamics,770.02.2,"If nature of action is 280, then work schedule must be G, Q, J, or T."
+Dynamics,780.00.3,Year Degree or Certificate Attained must be a numeric value (with century 19-20) or null.
+Dynamics,780.03.2,"Year degree or certificate attained must be less than or equal to the PERSONNEL_ACT_EFF_DT year, or be null."
+Dynamics,780.04.3,"If Instructional_Program_cd is other than null, and Education_Level_cd is other than 14, 16, 18, 20, or 22, then year degree or certificate attained must not be null."
+Dynamics,805.00.3,If cyber security code does not exist in cyber security dimension table invalidate the code
+Dynamics,805.01.3,"If Cyber Security Code is 901, then Supervisory Status must be 2. Otherwise if Cyber Security Code is 90, then Supervisory Status must be either 2, 4, 5, or 7"
+Dynamics,805.03.3,If Occupational Series is 2210 Then cybersecurity category/specialty area must not be blank
+Dynamics,820.00.2,Adjusted Basic Pay should be numeric or blank.
+Dynamics,820.09.3,Adjusted basic pay must be equal to basic pay plus standard and special supplements
+Dynamics,820.10.3,Adjusted basic pay must be equal to or less than total pay
+Dynamics,821.00.2,Prior Adjusted Basic Pay should be numeric or blank.
+Dynamics,821.09.2,Prior adjusted basic pay must be equal to prior basic pay plus prior standard and prior special supplements
+Dynamics,830.00.2,Total Pay should be numeric or blank.
+Dynamics,900.00.3,Position Sensitivity and Risk must be a valid code as reported in the GPDS.
+Dynamics,910.00.3,Security Clearance Level must be a valid code as reported in the GPDS.
+Dynamics,920.00.3,Program and Project Management Job Identifier must be a valid code as reported in the GPDS.
+Dynamics,999.99.2,Check for duplicate records in Dynamics ICD.

@@ -1,0 +1,52 @@
+table Reasons
+	lineageTag: 0fac6be8-3a57-5a16-bca7-87d771735804
+
+	column Reason
+		dataType: string
+		lineageTag: da19e26d-c2c0-597c-b5f2-11a7cff6159e
+		summarizeBy: none
+		sourceColumn: Reason
+		sortByColumn: 'Reason order'
+
+	column 'Reason order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a02fc03-b5d0-5a88-b5ac-79d98feb18f6
+		summarizeBy: none
+		sourceColumn: Reason order
+
+	column Kind
+		dataType: string
+		lineageTag: a0b5af93-1c6d-52e3-bc4c-35d21e54a5a1
+		summarizeBy: none
+		sourceColumn: Kind
+		sortByColumn: 'Kind order'
+
+	column 'Kind order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aa71660f-038e-57bb-9124-8243e418d01b
+		summarizeBy: none
+		sourceColumn: Kind order
+
+	column Meaning
+		dataType: string
+		lineageTag: d7924b51-ae70-5f7e-8cb6-2e11eddea617
+		summarizeBy: none
+		sourceColumn: Meaning
+
+	column 'What to do'
+		dataType: string
+		lineageTag: 435c1485-0dda-5340-a716-5d9e2bfb5980
+		summarizeBy: none
+		sourceColumn: What to do
+
+	partition Reasons = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "reasons.parquet"]))
+				in
+				    Source

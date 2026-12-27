@@ -1,0 +1,10 @@
+{
+  "name": "everyone-accounted-for",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "build": "node scripts/build.mjs" },
+  "dependencies": { "@duckdb/duckdb-wasm": "1.33.1-dev57.0", "esbuild": "0.28.2" },
+  "devDependencies": { "axe-core": "^4.14.1" }
+}

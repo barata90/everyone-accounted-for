@@ -1,0 +1,148 @@
+{
+ "open": {
+  "name": "At the start",
+  "order": 0,
+  "kind": "Headcount",
+  "color": "stay",
+  "sign": 1,
+  "meaning": "Everybody in the file of the month before.",
+  "todo": "Nothing. This is the starting point."
+ },
+ "joined": {
+  "name": "Joined",
+  "order": 1,
+  "kind": "Joined",
+  "color": "in",
+  "sign": 1,
+  "meaning": "New in this month's file, with a joining record.",
+  "todo": "Nothing. This is a normal start."
+ },
+ "left": {
+  "name": "Left",
+  "order": 2,
+  "kind": "Left",
+  "color": "out",
+  "sign": -1,
+  "meaning": "Gone from the file, with a leaving record.",
+  "todo": "Nothing. This is a normal end."
+ },
+ "last_day": {
+  "name": "Left on the last day of the month before",
+  "order": 3,
+  "kind": "Left",
+  "color": "out",
+  "sign": -1,
+  "meaning": "Their leaving record belongs to the month before. They worked until its last day, so they were still in that file.",
+  "todo": "Say in the report whether people who leave on the last day still count.",
+  "setting": "Maintain Trended Workers, Configuration, Include Terminations on Period End Date",
+  "setting_why": "It decides whether somebody who leaves on the last day still counts in that month"
+ },
+ "moved_in": {
+  "name": "Moved in from another unit",
+  "order": 4,
+  "kind": "Moved",
+  "color": "move",
+  "sign": 1,
+  "meaning": "The same person, now under another unit code.",
+  "todo": "Tell both units, so that nobody reads a reorganisation as hiring.",
+  "setting": "Transfer In Count and Transfer Out Count in the walk, and the prompt Include Subordinate Organizations",
+  "setting_why": "A reorganisation then shows as a move and not as people leaving"
+ },
+ "moved_out": {
+  "name": "Moved out to another unit",
+  "order": 5,
+  "kind": "Moved",
+  "color": "move",
+  "sign": -1,
+  "meaning": "The same person, now under another unit code.",
+  "todo": "Tell both units, so that nobody reads a reorganisation as a loss.",
+  "setting": "Transfer In Count and Transfer Out Count in the walk, and the prompt Include Subordinate Organizations",
+  "setting_why": "A reorganisation then shows as a move and not as people leaving"
+ },
+ "back": {
+  "name": "Back in the file",
+  "order": 6,
+  "kind": "Not explained",
+  "color": "miss",
+  "sign": 1,
+  "meaning": "Missing in an earlier file, and here again now.",
+  "todo": "Correct the earlier month, or add a note to it.",
+  "setting": "Worker Trending Audit, and a check that every feed has arrived before the report is run",
+  "setting_why": "A missing feed looks exactly like people leaving"
+ },
+ "here": {
+  "name": "Here without a joining record",
+  "order": 7,
+  "kind": "Not explained",
+  "color": "miss",
+  "sign": 1,
+  "meaning": "In the file, and no record says when or how they joined.",
+  "todo": "Ask the unit for the joining records.",
+  "setting": "The prompts Effective Date and Entry Date",
+  "setting_why": "A report by effective date finds a leaver that was entered after the report of last month was run"
+ },
+ "twice": {
+  "name": "Counted twice",
+  "order": 8,
+  "kind": "Not explained",
+  "color": "miss",
+  "sign": 1,
+  "meaning": "Records that repeat another record in every field.",
+  "todo": "Count each person once, and tell the office that sent the file.",
+  "setting": "Worker Trending Audit, and a check that every feed has arrived before the report is run",
+  "setting_why": "A missing feed looks exactly like people leaving"
+ },
+ "missing": {
+  "name": "Missing here, back within three months",
+  "order": 9,
+  "kind": "Not explained",
+  "color": "miss",
+  "sign": -1,
+  "meaning": "Not in this file, back in a later one, and no leaving record. Most likely employees all along.",
+  "todo": "Ask for the missing file before the number is used.",
+  "setting": "Worker Trending Audit, and a check that every feed has arrived before the report is run",
+  "setting_why": "A missing feed looks exactly like people leaving"
+ },
+ "away": {
+  "name": "Away, back within a year",
+  "order": 10,
+  "kind": "Not explained",
+  "color": "miss",
+  "sign": -1,
+  "meaning": "Not in this file, back after four to twelve months.",
+  "todo": "Check whether this is unpaid leave or seasonal work.",
+  "setting": "The prompts Worker Types, Employee Type, Active and Remove Exclude From Headcount",
+  "setting_why": "They decide who counts at all"
+ },
+ "gone": {
+  "name": "Gone without a leaving record",
+  "order": 11,
+  "kind": "Not explained",
+  "color": "miss",
+  "sign": -1,
+  "meaning": "No longer in the file, and no record says why.",
+  "todo": "Send the list to the unit and ask for the leaving records.",
+  "setting": "The prompts Effective Date and Entry Date",
+  "setting_why": "A report by effective date finds a leaver that was entered after the report of last month was run"
+ },
+ "untwice": {
+  "name": "Double count removed",
+  "order": 12,
+  "kind": "Not explained",
+  "color": "miss",
+  "sign": -1,
+  "meaning": "The repeated records of the month before are gone again.",
+  "todo": "Correct the month before.",
+  "setting": "Maintain Trended Workers, Configuration, Number of Retroactive Periods (1 to 6)",
+  "setting_why": "It decides how far back corrections change numbers that were already published"
+ },
+ "small": {
+  "name": "Small numbers, put together",
+  "order": 13,
+  "kind": "Small numbers",
+  "color": "small",
+  "sign": 1,
+  "meaning": "Reasons with fewer than ten people in this unit. They are shown as one number, so nobody can be singled out.",
+  "todo": "Ask the unit if the details matter."
+ }
+}

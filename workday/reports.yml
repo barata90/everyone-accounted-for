@@ -1,0 +1,192 @@
+# Thirteen report definitions, ready to be typed into Workday Report Writer.
+# Names of report types, data sources, fields, functions and settings follow Workday's public Administrator Guide and course manuals.
+# They were written without access to a Workday system, because no public one exists. "here" says what stands in for each field in this project.
+security_note: Every report is shared with a security group, never with single people. Detail columns inherit the domain of the field, so a reader without pay access sees no pay.
+small_groups: "Matrix reports use a filter on aggregations: Count greater than or equal to 10. Smaller groups then stay out of the report."
+
+reports:
+  - name: Headcount by Unit
+    question: How many people work in each unit on a given day?
+    type: Matrix
+    data_source: Workers for HCM Reporting
+    primary_business_object: Worker
+    rows: [Supervisory Organization, Location Hierarchy]
+    columns: [Worker Type]
+    summaries: [Count, Percent of Column Total]
+    prompts: [Effective Date, Organization, Include Subordinate Organizations, Worker Types]
+    filters: [Exclude From Headcount is not selected]
+    drill_down: [Job Profile, Management Level, Time Type]
+    domain: "Worker Data: Headcount Reports"
+    schedule: First working day of the month
+    here: Unit, state, permanent or temporary
+  - name: Headcount Walk
+    question: Why is this month's headcount different from last month's?
+    type: Trending
+    data_source: Trended Workers
+    data_source_filter: Trended Workers for All Organizations
+    primary_business_object: Trended Worker
+    rows: [Organization]
+    columns: [Month]
+    summaries: [Opening Headcount, Hire Count, Transfer In Count, Transfer Out Count, Termination Count, Ending Headcount, Unexplained]
+    calculated: [Opening Headcount, Unexplained]
+    prompts: [Time Series Start Date, Time Series End Date, Organization, Include Subordinate Organizations, Active]
+    filters: []
+    drill_down: [Staffing event, Worker]
+    domain: "Worker Data: Headcount Reports"
+    schedule: Second working day of the month, before anything is sent
+    here: The page "Headcount check"
+  - name: Turnover Rate, 12 Months
+    question: How many of every 100 people left, and how many of them chose to?
+    type: Trending
+    data_source: Trended Workers
+    data_source_filter: Trended Workers for All Organizations
+    primary_business_object: Trended Worker
+    rows: [Organization]
+    columns: [Month]
+    summaries: [Termination Count, Voluntary Termination Count, Involuntary Termination Count, Turnover Rate]
+    calculated: [Average Headcount, Turnover Rate]
+    prompts: [Time Series Start Date, Time Series End Date, Organization, Include Subordinate Organizations]
+    filters: [Employee Type is Regular]
+    drill_down: [Termination Reason, Length of Service, Job Family]
+    domain: "Worker Data: Active and Terminated Workers"
+    schedule: Third working day of the month
+    here: Leavers by reason, divided by average headcount
+  - name: Leavers, One Line per Person
+    question: Who left, when, and why?
+    type: Advanced
+    data_source: All Active and Terminated Workers
+    primary_business_object: Worker
+    fields: [Employee ID, Supervisory Organization, Job Profile, Hire Date, Termination Date, Primary Termination Reason, Length of Service in Years, Left on the Last Day, Entered Late]
+    calculated: [Years of Service, Left on the Last Day, Entered Late]
+    prompts: [Termination Date from, Termination Date to, Organization, Include Subordinate Organizations]
+    filters: [Termination Date is on or after the first prompt, Termination Date is on or before the second prompt]
+    drill_down: []
+    domain: "Worker Data: Active and Terminated Workers"
+    schedule: On request
+    here: The leaving records, without names
+  - name: New Starters and First-Year Leavers
+    question: Do the people we hire stay for at least a year?
+    type: Matrix
+    data_source: All Active and Terminated Workers
+    primary_business_object: Worker
+    rows: [Hire month]
+    columns: [First-Year Leaver]
+    summaries: [Count, Percent of Row Total]
+    calculated: [Hire month, First-Year Leaver]
+    prompts: [Hire Date from, Hire Date to, Organization]
+    filters: [Hire Date is inside the prompts]
+    drill_down: [Source, Job Family, Location]
+    domain: "Worker Data: Active and Terminated Workers"
+    schedule: Quarterly
+    here: Joining records matched with leaving records
+  - name: Span of Control
+    question: How many people does a manager look after?
+    type: Trending
+    data_source: Trended Workers
+    data_source_filter: Trended Workers for All Organizations
+    primary_business_object: Trended Worker
+    rows: [Supervisory Organization Hierarchy]
+    columns: [Quarter]
+    summaries: [Ending Headcount, Manager Count, Span of Control]
+    calculated: [Span of Control]
+    prompts: [Time Series Start Date, Time Series End Date, Organization]
+    filters: []
+    drill_down: [Management Level]
+    domain: "Worker Data: Headcount Reports"
+    schedule: Quarterly
+    here: People per supervisor or manager
+  - name: Pay by Grade
+    question: Is pay fair and inside the range for every grade?
+    type: Matrix
+    data_source: Workers for HCM Reporting
+    primary_business_object: Worker
+    rows: [Compensation Grade]
+    columns: [Time Type]
+    summaries: [Count, "Percentile 25, 50 and 75 of Total Base Pay Annualized", Average Position in the Range]
+    calculated: [Position in the Range]
+    prompts: [Effective Date, Organization, Currency]
+    filters: ["Filter on aggregations: Count is at least 10"]
+    drill_down: [Job Family, Location]
+    domain: "Worker Data: Compensation"
+    schedule: Before each pay review
+    here: Middle pay by grade, for groups of 10 or more
+  - name: Performance Ratings by Unit
+    question: Do units use the rating scale in the same way?
+    type: Matrix
+    data_source: Workers for HCM Reporting
+    primary_business_object: Worker
+    rows: [Supervisory Organization]
+    columns: [Last Completed Review Rating]
+    summaries: [Count, Percent of Row Total]
+    prompts: [Review Period, Organization]
+    filters: ["Filter on aggregations: Count is at least 10"]
+    drill_down: [Management Level, Job Family]
+    domain: "Worker Data: Performance"
+    schedule: After each review period
+    here: The publisher's rating table for each department
+  - name: Records to Correct
+    question: Which records will make the next report wrong?
+    type: Advanced
+    data_source: All Active and Terminated Workers
+    primary_business_object: Worker
+    fields: [Employee ID, Supervisory Organization, HR Partner, What Is Wrong, Since]
+    calculated: [Missing Cost Center, Manager Has Left, Hired After Leaving, Entered Late, What Is Wrong]
+    prompts: [Organization]
+    filters: [What Is Wrong is not empty]
+    drill_down: []
+    domain: "Worker Data: Current Staffing Information"
+    schedule: Every Monday, sent to the HR partner of each unit
+    here: The page "Tests"
+  - name: Learning Due
+    question: Who still has to finish required training, and by when?
+    type: Matrix
+    data_source: Learning Enrollments
+    primary_business_object: Learning Enrollment
+    rows: [Learning Content]
+    columns: [Completion Status]
+    summaries: [Count, Percent of Row Total]
+    prompts: [Due Date to, Organization]
+    filters: [Required is selected]
+    drill_down: [Supervisory Organization]
+    domain: "Learning reports of the tenant"
+    schedule: Every two weeks
+    here: Not in the public data
+  - name: Open Positions and Days to Fill
+    question: Which vacancies are open, and for how long?
+    type: Advanced
+    data_source: Job Requisitions
+    primary_business_object: Job Requisition
+    fields: [Job Requisition, Supervisory Organization, Recruiting Start Date, Days Open, Status, Hiring Manager]
+    calculated: [Days Open]
+    prompts: [Organization, Status]
+    filters: [Status is Open]
+    drill_down: []
+    domain: "Recruiting reports of the tenant"
+    schedule: Every Monday
+    here: Not in the public data
+  - name: Monthly People Pack
+    question: What should a leader know this month?
+    type: Composite
+    data_source: The sub-reports below
+    primary_business_object: Organization
+    sub_reports: [Headcount by Unit, Headcount Walk, "Turnover Rate, 12 Months", Span of Control]
+    control_field: Organization
+    prompts: [Month, Organization]
+    filters: []
+    drill_down: [Each sub-report]
+    domain: The strictest domain of the sub-reports
+    schedule: Fifth working day of the month, after the headcount check has passed
+    here: The Excel pack and the dashboard
+  - name: Headcount by Unit, Feed
+    question: How does Power BI get the numbers without a copy by hand?
+    type: Advanced
+    data_source: Workers for HCM Reporting
+    primary_business_object: Worker
+    web_service: true
+    fields: [Organization Reference ID, Unit, Month, Headcount, Joined, Left, Moved In, Moved Out]
+    prompts: [Effective Date]
+    filters: []
+    drill_down: []
+    domain: "Worker Data: Headcount Reports"
+    schedule: Read by Power BI at every refresh, with an integration system user
+    here: The address /feed on this site answers in the same shape

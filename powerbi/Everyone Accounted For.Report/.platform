@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Everyone Accounted For",
+    "description": "Every person in a monthly headcount, with a reason for every change."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "048f4b85-b340-5659-adb2-b2748fc3eeb9"
+  }
+}

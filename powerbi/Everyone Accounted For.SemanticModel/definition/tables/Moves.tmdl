@@ -1,0 +1,53 @@
+table Moves
+	lineageTag: 93af2728-056d-5c1f-a32b-d4a795ae0d39
+
+	/// Moves of at least 10 people between two units.
+	measure 'People who moved' = SUM(Moves[People])
+		formatString: "#,0"
+		lineageTag: b3a3b016-0f7d-5ae4-a339-5bf255edfc0f
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: ee104d54-6be0-5ba4-b27a-e824fea40faa
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'From unit'
+		dataType: string
+		lineageTag: a635a676-5129-5700-93a2-f7e028fd6912
+		summarizeBy: none
+		sourceColumn: From unit
+
+	column 'To unit'
+		dataType: string
+		lineageTag: c56d61e4-561a-5f9b-8987-023a3b1b37ea
+		summarizeBy: none
+		sourceColumn: To unit
+
+	column 'From department'
+		dataType: string
+		lineageTag: 54dde5d5-a86a-5d69-9a01-1e9816aaba49
+		summarizeBy: none
+		sourceColumn: From department
+
+	column 'To department'
+		dataType: string
+		lineageTag: 15d474a6-c4cd-535d-9acb-0db6cd7c7a8e
+		summarizeBy: none
+		sourceColumn: To department
+
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: ff81c750-55ec-5829-8b95-714bf3ab0648
+		summarizeBy: none
+		sourceColumn: People
+
+	partition Moves = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "moves.parquet"]))
+				in
+				    Source

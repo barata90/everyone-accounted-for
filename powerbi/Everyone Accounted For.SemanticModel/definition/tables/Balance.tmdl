@@ -1,0 +1,83 @@
+table Balance
+	lineageTag: 601e2395-510f-5055-8193-11741073d6fb
+
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'The units, in words (Does it add up?)' =
+			VAR items = FILTER(ADDCOLUMNS(VALUES(Units[Unit]), "@v", [Not explained]), [@v] <> BLANK())
+			VAR best = TOPN(1, items, [@v], DESC)
+			VAR name = CONCATENATEX(best, Units[Unit], " and ")
+			VAR total = [Not explained]
+			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the not explained. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " units.")
+		lineageTag: 7377f412-ca63-5b3a-be5f-eb9009a779b2
+
+	/// Every reason with its sign. All reasons together give the people at the end.
+	measure 'People in the balance' = SUM(Balance[People])
+		formatString: "#,0"
+		lineageTag: 7f6962c9-3836-5816-b505-18c3c2c2c71e
+
+	measure 'People at the start' = CALCULATE([People in the balance], Reasons[Kind] = "Headcount")
+		formatString: "#,0"
+		lineageTag: 7e6e63e9-2301-5767-966f-b19552171c69
+
+	measure 'People at the end' = [People in the balance]
+		formatString: "#,0"
+		lineageTag: 91dac886-f3b7-564d-bce7-f20309f331f9
+
+	measure Joined = CALCULATE([People in the balance], Reasons[Kind] = "Joined") + 0
+		formatString: "#,0"
+		lineageTag: 200facdb-b80f-54e0-b56d-53731f8c7a29
+
+	measure Left = 0 - CALCULATE([People in the balance], Reasons[Kind] = "Left")
+		formatString: "#,0"
+		lineageTag: af5fb71c-f8ae-5d32-8797-add0ad48dbbb
+
+	measure 'Moved between units' = CALCULATE([People in the balance], Reasons[Kind] = "Moved") + 0
+		formatString: "#,0"
+		lineageTag: 62e5b9c6-0134-54fc-a035-2095ffcfc42e
+
+	/// People who are gone, minus people who came, without a record that says why.
+	measure 'Not explained' = 0 - CALCULATE([People in the balance], Reasons[Kind] = "Not explained")
+		formatString: "#,0"
+		lineageTag: 2aa0ba03-fc3f-5345-b392-e4caab288fba
+
+	measure 'Not explained, in percent' = DIVIDE([Not explained], [People at the start])
+		formatString: "0.0%"
+		lineageTag: c81eb9f9-7c4f-557c-b438-55117c4ce39d
+
+	measure 'People for this reason' = SUM(Balance[People])
+		formatString: "#,0"
+		lineageTag: 847c1651-591a-5c88-9376-81f9c5457eb3
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 3b175018-a41a-5264-b185-ae229a51c555
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Unit code'
+		dataType: string
+		lineageTag: aacb8a47-84a2-55bc-b142-310c740cceb4
+		summarizeBy: none
+		sourceColumn: Unit code
+
+	column Reason
+		dataType: string
+		lineageTag: 0fba8db4-1735-5351-9402-d43d2abcae2f
+		summarizeBy: none
+		sourceColumn: Reason
+
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 55eaf511-c3b5-5708-8a19-6d95ca4db105
+		summarizeBy: none
+		sourceColumn: People
+
+	partition Balance = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "balance.parquet"]))
+				in
+				    Source

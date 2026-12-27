@@ -1,0 +1,25 @@
+table Departments
+	lineageTag: d2694343-9ae8-52d9-8152-55cf4b5fd4bd
+
+	column Department
+		dataType: string
+		lineageTag: 5007d0e3-8107-5366-b3b5-695b0e8c1e54
+		summarizeBy: none
+		sourceColumn: Department
+		sortByColumn: 'Department order'
+
+	column 'Department order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e11762e-bcdd-59fe-bc27-c13be496527e
+		summarizeBy: none
+		sourceColumn: Department order
+
+	partition Departments = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "departments.parquet"]))
+				in
+				    Source

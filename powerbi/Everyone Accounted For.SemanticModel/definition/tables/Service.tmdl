@@ -1,0 +1,49 @@
+table Service
+	lineageTag: a65af1b2-69ae-5755-9d2d-fd1c70416554
+
+	measure 'People by years of service' = CALCULATE(SUM(Service[People]), Months[Month name] = "Oct 2026")
+		formatString: "#,0"
+		lineageTag: 8cc10fed-ed47-5ece-a35e-b9e0e07ea76b
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: b31fa1c6-28cb-52b2-8b6e-521ea1ec4898
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Department
+		dataType: string
+		lineageTag: 5263cd8f-2a56-5cde-88b6-c5137754157c
+		summarizeBy: none
+		sourceColumn: Department
+
+	column Service
+		dataType: string
+		lineageTag: 00b901fe-0da0-5d62-bbee-75ff44494129
+		summarizeBy: none
+		sourceColumn: Service
+		sortByColumn: 'Service order'
+
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a657804-c35e-51ea-9593-4d4345176056
+		summarizeBy: none
+		sourceColumn: People
+
+	column 'Service order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd17d0ff-0d10-5eb7-8a5e-128f94a451ce
+		summarizeBy: none
+		sourceColumn: Service order
+
+	partition Service = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "service.parquet"]))
+				in
+				    Source

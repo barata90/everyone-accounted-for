@@ -1,0 +1,94 @@
+table Pay
+	lineageTag: 62c7815c-9954-5e54-b15f-1da74843971d
+
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'The grades, in words (Pay)' =
+			VAR items = FILTER(ADDCOLUMNS(VALUES(Pay[Grade]), "@v", [Typical pay]), [@v] <> BLANK())
+			VAR best = TOPN(1, items, [@v], DESC)
+			VAR name = CONCATENATEX(best, Pay[Grade], " and ")
+			RETURN "The highest is " & name & " with " & FORMAT(MAXX(best, [@v]), """$""#,0") & "."
+		lineageTag: 8f95019b-5ad8-52b6-a96e-fa50be87e13e
+
+	/// Used to hide groups with fewer than ten people.
+	measure 'People with pay shown, by grade' = SUM(Pay[Paid people])
+		formatString: "#,0"
+		lineageTag: 910cd440-fa4b-564d-8b04-5a3ca181cb8c
+
+	/// Half of the people in this grade earn more, half earn less. A year of full-time work, before bonuses.
+	measure 'Typical pay' = IF([People with pay shown, by grade] >= 10, AVERAGE(Pay[Typical amount]))
+		formatString: """$""#,0"
+		lineageTag: d653e2f4-7d34-590d-a1de-0ab51a59c643
+
+	/// Pay of earlier years, raised by the increase in consumer prices since then.
+	measure 'Typical pay in today''s prices' = SUMX(Pay, Pay[Typical amount] * Pay[Price factor] * Pay[Paid people]) / SUM(Pay[Paid people])
+		formatString: """$""#,0"
+		lineageTag: bc635c7e-f919-5d42-aa39-fbf43492de15
+
+	measure 'One in ten earns less than' = IF([People with pay shown, by grade] >= 10, AVERAGE(Pay[Low amount]))
+		formatString: """$""#,0"
+		lineageTag: 18acfbc4-94fb-5112-add7-08a3fecd93ad
+
+	measure 'One in ten earns more than' = IF([People with pay shown, by grade] >= 10, AVERAGE(Pay[High amount]))
+		formatString: """$""#,0"
+		lineageTag: a90c4232-4884-55af-9aa1-361701e4d114
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: cf68066d-9bc0-521a-9c74-de90ff9f9798
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Grade
+		dataType: string
+		lineageTag: ef59474f-c46b-5df9-8917-105a38527f8e
+		summarizeBy: none
+		sourceColumn: Grade
+		sortByColumn: 'Grade order'
+
+	column 'Grade order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1ecebaed-3bd6-5766-9435-40e4f0f609ce
+		summarizeBy: none
+		sourceColumn: Grade order
+
+	column 'Paid people'
+		dataType: int64
+		formatString: 0
+		lineageTag: bd7e32e9-4454-5f9a-8e6c-7f789783a300
+		summarizeBy: none
+		sourceColumn: Paid people
+
+	column 'Typical amount'
+		dataType: double
+		lineageTag: 5f9f9583-69de-5d77-a1fb-6f4f6b803755
+		summarizeBy: none
+		sourceColumn: Typical amount
+
+	column 'Low amount'
+		dataType: double
+		lineageTag: 9cc4cf44-c921-54c9-8808-4c9f6c2e266f
+		summarizeBy: none
+		sourceColumn: Low amount
+
+	column 'High amount'
+		dataType: double
+		lineageTag: 574e0daa-38bc-5e7c-b6e9-18d018372dd2
+		summarizeBy: none
+		sourceColumn: High amount
+
+	column 'Price factor'
+		dataType: double
+		lineageTag: 6c9c7786-d2c7-50e0-b569-1b9761699fe8
+		summarizeBy: none
+		sourceColumn: Price factor
+
+	partition Pay = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "pay.parquet"]))
+				in
+				    Source

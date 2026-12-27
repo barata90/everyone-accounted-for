@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Months
+ref table Departments
+ref table Units
+ref table Reasons
+ref table Balance
+ref table Heads
+ref table Moves
+ref table History
+ref table Leaving
+ref table Ages
+ref table Service
+ref table Education
+ref table Roles
+ref table Pay
+ref table Averages
+ref table Jobs
+ref table Retire
+ref table Ratings
+ref table Outside
+ref table Cases
+ref table Errors
+ref table Checks

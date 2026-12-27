@@ -1,0 +1,61 @@
+table Errors
+	lineageTag: 90d6c299-7015-583d-8c1f-0b7c85d05031
+
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'The fields, in words (Data quality)' =
+			VAR items = FILTER(ADDCOLUMNS(VALUES(Errors[Field]), "@v", [Wrong records]), [@v] <> BLANK())
+			VAR best = TOPN(1, items, [@v], DESC)
+			VAR name = CONCATENATEX(best, Errors[Field], " and ")
+			VAR total = [Wrong records]
+			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the wrong records. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " fields.")
+		lineageTag: 8ffb5a1d-0165-545a-b75b-3eea29db3536
+
+	/// Only units with at least one wrong record are in the publisher's list, so this is higher than the share for everybody.
+	measure 'Share of wrong records' = DIVIDE(SUM(Errors[Wrong records]), SUM(Errors[Checked records]))
+		formatString: "0.0%"
+		lineageTag: 78ec7e27-0461-5501-ba8c-29297594ead4
+
+	measure 'Wrong records' = SUM(Errors[Wrong records])
+		formatString: "#,0"
+		lineageTag: ac57aaac-4a0c-5870-8a6c-97fdaa8d637c
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 59feab84-1490-5fec-b66d-9e58792c2ee7
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Department
+		dataType: string
+		lineageTag: acbcf911-2d64-5509-a9f4-9bc394c6d210
+		summarizeBy: none
+		sourceColumn: Department
+
+	column Field
+		dataType: string
+		lineageTag: 75c17bf2-1639-5348-aff3-9f7703f32063
+		summarizeBy: none
+		sourceColumn: Field
+
+	column 'Wrong records'
+		dataType: int64
+		formatString: 0
+		lineageTag: 88899b02-034f-59f2-b5fd-6f6fc43f603e
+		summarizeBy: none
+		sourceColumn: Wrong records
+
+	column 'Checked records'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cbfdd24-aba5-5624-956b-4fe90c103789
+		summarizeBy: none
+		sourceColumn: Checked records
+
+	partition Errors = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "errors.parquet"]))
+				in
+				    Source

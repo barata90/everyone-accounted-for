@@ -1,0 +1,43 @@
+# Two discovery boards and one set of metrics.
+boards:
+  - name: Workforce Overview
+    for: Leaders and HR partners who want to look for themselves
+    data_source: Trended Workers
+    sheets:
+      - name: This month
+        controls: [Month, Organization, Worker Type]
+        vizzes:
+          - { title: People, type: KPI Chart, drop_zones: { Summary Fields: Ending Headcount } }
+          - { title: Headcount walk, type: Waterfall, drop_zones: { Measures: "Opening Headcount, Hire Count, Transfer In Count, Termination Count, Ending Headcount" } }
+          - { title: Headcount over time, type: Line Chart, drop_zones: { X-Axis: Month, Y-Axis: Ending Headcount } }
+          - { title: People by unit, type: Bar Chart, drop_zones: { X-Axis: Ending Headcount, Y-Axis: Organization } }
+      - name: Who leaves
+        controls: [Month, Organization]
+        vizzes:
+          - { title: Leavers by reason, type: Donut Chart, drop_zones: { Angle: Termination Count, Color: Termination Category } }
+          - { title: Leavers by service and age, type: Heatmap, drop_zones: { X-Axis: Service Band, Y-Axis: Age Band, Color: Termination Count } }
+          - { title: Table for export, type: Pivot Table, drop_zones: { Rows: Organization, Columns: Month, Summary Fields: Termination Count } }
+  - name: Data Health
+    for: The reporting team
+    data_source: Trended Workers
+    sheets:
+      - name: Does it add up
+        controls: [Month]
+        vizzes:
+          - { title: Unexplained people, type: KPI Chart, drop_zones: { Summary Fields: Unexplained } }
+          - { title: Unexplained by unit, type: Table, drop_zones: { Columns: "Organization, Opening Headcount, Ending Headcount, Unexplained" } }
+          - { title: Entered late, type: Bar Chart, drop_zones: { X-Axis: Month, Y-Axis: Entered Late } }
+steps:
+  - Open Drive and select New, then Discovery Board.
+  - Choose the data source and its filter in the Data Source panel.
+  - Pick the type of viz in the Builder panel and drag fields into the drop zones.
+  - Add a filter for the sheet and link it to a control, so that readers can change it.
+  - Share the board with a security group as Can View. Up to 10 vizzes fit on one sheet.
+  - Use Create Report on a viz when the same view is needed every month.
+metrics:
+  - { name: Headcount, calculation: Ending Headcount, target: Workforce plan, good: "within 2% of the plan", act: "Look at open positions first" }
+  - { name: Unexplained people, calculation: Unexplained, target: 0, good: "0", act: "Hold the pack and open the headcount walk" }
+  - { name: "Turnover, 12 months", calculation: Turnover Rate, target: Outside benchmark, good: "below the benchmark", act: "Split by service: are new people leaving?" }
+  - { name: First-year leavers, calculation: First-Year Leaver, target: 10%, good: "below 10%", act: "Talk to the hiring managers of the units above it" }
+  - { name: Span of control, calculation: Span of Control, target: 8, good: "between 6 and 12", act: "Look for managers with fewer than 3 people" }
+  - { name: Records entered late, calculation: Entered Late, target: 5%, good: "below 5%", act: "Remind the units and show them their own list" }

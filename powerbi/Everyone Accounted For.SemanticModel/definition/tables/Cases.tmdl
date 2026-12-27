@@ -1,0 +1,94 @@
+table Cases
+	lineageTag: f2a23375-e15e-5a51-9936-1ae097fec852
+
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'The teams, in words (Question desk)' =
+			VAR items = FILTER(ADDCOLUMNS(VALUES(Cases[Team]), "@v", [Cases]), [@v] <> BLANK())
+			VAR best = TOPN(1, items, [@v], DESC)
+			VAR name = CONCATENATEX(best, Cases[Team], " and ")
+			VAR total = [Cases]
+			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the cases. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " teams.")
+		lineageTag: f416affd-3ca3-5a0d-815e-61fe1cf679a3
+
+	measure Cases = COUNTROWS(Cases)
+		formatString: "#,0"
+		lineageTag: 429f6dd9-ce7c-515b-b9d8-26882d7e08f1
+
+	/// Cases that missed the agreed time, as the desk itself recorded it.
+	measure 'Share late' = DIVIDE(CALCULATE([Cases], Cases[In time] = "Late"), [Cases]) + 0
+		formatString: "0%"
+		lineageTag: 2c55e240-a2e3-5fb5-984a-8dd2d24f9993
+
+	measure 'Average hours to solve' = AVERAGE(Cases[Hours to solve])
+		formatString: "#,0"
+		lineageTag: 97e6e00e-77b2-5803-ba86-48b189dcc9cc
+
+	measure 'Share that waited for the requester' = DIVIDE(CALCULATE([Cases], Cases[Waited for the requester] = "Yes"), [Cases]) + 0
+		formatString: "0%"
+		lineageTag: fa59ef9c-0f43-53d1-ad73-8a92020ef0c6
+
+	column Day
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 188fd12d-64ce-518e-9814-8aa002807e12
+		summarizeBy: none
+		sourceColumn: Day
+
+	column Team
+		dataType: string
+		lineageTag: b7997231-f1a3-5e4f-9e41-c69f1f1686d7
+		summarizeBy: none
+		sourceColumn: Team
+
+	column Category
+		dataType: string
+		lineageTag: 98bfbb04-e7e1-5e19-9192-e0dfeafccc04
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Priority
+		dataType: string
+		lineageTag: 8e0895f8-c636-59a9-990d-74d47c71a902
+		summarizeBy: none
+		sourceColumn: Priority
+
+	column 'Handed over'
+		dataType: string
+		lineageTag: e3af7e25-b0bc-5cd0-a2b5-b14daaee1f33
+		summarizeBy: none
+		sourceColumn: Handed over
+		sortByColumn: 'Handed over order'
+
+	column 'Handed over order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8b335ae2-9d38-53ac-9958-42d1f696803b
+		summarizeBy: none
+		sourceColumn: Handed over order
+
+	column 'Waited for the requester'
+		dataType: string
+		lineageTag: 23cf6747-659f-5e1d-8f1a-066c3e842512
+		summarizeBy: none
+		sourceColumn: Waited for the requester
+
+	column 'In time'
+		dataType: string
+		lineageTag: 5975ead9-0531-566e-90b4-635de48aa551
+		summarizeBy: none
+		sourceColumn: In time
+
+	column 'Hours to solve'
+		dataType: double
+		lineageTag: d47cc011-6207-5532-bd04-4164a606e10e
+		summarizeBy: none
+		sourceColumn: Hours to solve
+
+	partition Cases = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "cases.parquet"]))
+				in
+				    Source

@@ -1,0 +1,125 @@
+table History
+	lineageTag: 07f52a55-fd65-5a2f-b2fc-31f9946e93c4
+
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'The departments, in words (Summary)' =
+			VAR items = FILTER(ADDCOLUMNS(VALUES(Departments[Department]), "@v", [People who left in 12 months]), [@v] <> BLANK())
+			VAR best = TOPN(1, items, [@v], DESC)
+			VAR name = CONCATENATEX(best, Departments[Department], " and ")
+			VAR total = [People who left in 12 months]
+			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the people who left in 12 months. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " departments.")
+		lineageTag: 68abe38d-1d84-58cb-ada1-cda7c75fdffc
+
+	/// Employees in the file on the last day of the last month you chose.
+	measure People = CALCULATE(SUM(History[People]), LASTDATE(Months[Month]))
+		formatString: "#,0"
+		lineageTag: c045a2a8-fdf1-5cef-9645-6406bef62d17
+
+	/// Employees at the end of Oct 2026.
+	measure 'People today' = CALCULATE(SUM(History[People]), Months[Month name] = "Oct 2026")
+		formatString: "#,0"
+		lineageTag: d0974318-9c61-5650-acac-08cdf4c71d62
+
+	measure 'People a year before' = CALCULATE(SUM(History[People]), Months[Month name] = "Oct 2025")
+		formatString: "#,0"
+		lineageTag: 79307097-8080-5437-8a3e-b00b550d69a0
+
+	measure 'Change in a year' = [People today] - [People a year before]
+		formatString: "#,0"
+		lineageTag: ece27513-d61a-5c46-a1d0-1b96ab0b2f29
+
+	measure 'Change in a year, in percent' = DIVIDE([Change in a year], [People a year before])
+		formatString: "0.0%"
+		lineageTag: b9f7505e-6f72-5801-909d-f523d2bebc83
+
+	/// Joining records of the month.
+	measure 'People who joined' = SUM(History[Joined people])
+		formatString: "#,0"
+		lineageTag: f56d6831-c189-5699-9d9d-f133b284d7d5
+
+	/// Leaving records of the month.
+	measure 'People who left' = SUM(History[Left people])
+		formatString: "#,0"
+		lineageTag: 08dc4f05-61c2-58a5-a3b8-a61dfc82d3f9
+
+	/// People who left in twelve months, divided by the average number of people in those months.
+	measure Turnover = CALCULATE(DIVIDE(SUM(History[Left year]), SUM(History[Average year])), LASTDATE(Months[Month]))
+		formatString: "0.0%"
+		lineageTag: ef6d7358-e62b-536e-bd2e-2c78d40ae35a
+
+	/// People who joined in twelve months, divided by the average number of people.
+	measure Hiring = CALCULATE(DIVIDE(SUM(History[Joined year]), SUM(History[Average year])), LASTDATE(Months[Month]))
+		formatString: "0.0%"
+		lineageTag: 1c216a1c-4c94-59f7-8dcc-a75caab3e54b
+
+	measure 'Turnover in 12 months' = CALCULATE(DIVIDE(SUM(History[Left year]), SUM(History[Average year])), Months[Month name] = "Oct 2026")
+		formatString: "0.0%"
+		lineageTag: 0584e4e8-0738-53bd-803a-57945558253a
+
+	measure 'People who joined in 12 months' = CALCULATE(SUM(History[Joined year]), Months[Month name] = "Oct 2026")
+		formatString: "#,0"
+		lineageTag: 0d4a8556-d6ae-51e2-9166-88d5f43a86e2
+
+	measure 'People who left in 12 months' = CALCULATE(SUM(History[Left year]), Months[Month name] = "Oct 2026")
+		formatString: "#,0"
+		lineageTag: e12eb7a8-c357-545e-9e9a-be5a1c69b75a
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: fd80ef56-de9d-5716-927a-36e7844ebed9
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Department
+		dataType: string
+		lineageTag: 26fd20c3-ddcc-5345-ae48-114cf60d04ed
+		summarizeBy: none
+		sourceColumn: Department
+
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d4c77d6-7431-57fc-8a29-c48fee1f699e
+		summarizeBy: none
+		sourceColumn: People
+
+	column 'Joined people'
+		dataType: int64
+		formatString: 0
+		lineageTag: 491da5ed-8694-597d-8304-4dc32164e71f
+		summarizeBy: none
+		sourceColumn: Joined people
+
+	column 'Left people'
+		dataType: int64
+		formatString: 0
+		lineageTag: 97b618fe-cb09-5d69-aa74-d80abe2667b9
+		summarizeBy: none
+		sourceColumn: Left people
+
+	column 'Joined year'
+		dataType: double
+		lineageTag: f7bd7d65-ba13-50e9-bfaf-6dd2eb36797d
+		summarizeBy: none
+		sourceColumn: Joined year
+
+	column 'Left year'
+		dataType: double
+		lineageTag: 6ea81150-e25d-5a6d-90ba-48e76af26b0a
+		summarizeBy: none
+		sourceColumn: Left year
+
+	column 'Average year'
+		dataType: double
+		lineageTag: 98bb021e-9349-5d2a-b1b6-ac3ccb2b4216
+		summarizeBy: none
+		sourceColumn: Average year
+
+	partition History = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "history.parquet"]))
+				in
+				    Source

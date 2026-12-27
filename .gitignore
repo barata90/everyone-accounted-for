@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+/raw/
+/work/
+site/node_modules/
+site/public/js/
+site/public/duckdb/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+tests/tmdl/bin/
+tests/tmdl/obj/
+.DS_Store

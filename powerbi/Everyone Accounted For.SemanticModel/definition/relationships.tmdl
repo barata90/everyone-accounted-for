@@ -1,0 +1,107 @@
+relationship 631410c8-3064-5847-85fa-14166a7dc5a8
+	fromColumn: Units.Department
+	toColumn: Departments.Department
+
+relationship f37dea5c-72c0-5c9c-91f3-7b1b7902c495
+	fromColumn: Balance.Month
+	toColumn: Months.Month
+
+relationship ad9fdea5-765e-5000-a77d-9f6db694f54f
+	fromColumn: Balance.'Unit code'
+	toColumn: Units.'Unit code'
+
+relationship ad9bca4e-1261-5d4b-b5c7-f778385da047
+	fromColumn: Balance.Reason
+	toColumn: Reasons.Reason
+
+relationship e96c76f6-234f-5fe8-b783-7a2bfa71098f
+	fromColumn: Heads.Month
+	toColumn: Months.Month
+
+relationship 46cfb70e-e89a-5b03-88a2-b64548cd62a6
+	fromColumn: Heads.'Unit code'
+	toColumn: Units.'Unit code'
+
+relationship 91c91b0b-93f0-57e3-a512-69cd4536640b
+	fromColumn: Moves.Month
+	toColumn: Months.Month
+
+relationship f89037fb-e0f9-54bb-8135-bdd468798110
+	fromColumn: History.Month
+	toColumn: Months.Month
+
+relationship 580a8235-5279-5ca2-9e21-df65d50ab2aa
+	fromColumn: Leaving.Month
+	toColumn: Months.Month
+
+relationship 3bca2210-dd92-5646-9eb7-d1b5e7e1dff0
+	fromColumn: Ages.Month
+	toColumn: Months.Month
+
+relationship 1b96fa2d-d0cb-56f9-afde-68954b88dd0b
+	fromColumn: Service.Month
+	toColumn: Months.Month
+
+relationship 8d94b674-4842-574e-bd06-706581585f7e
+	fromColumn: Education.Month
+	toColumn: Months.Month
+
+relationship c9819e4b-8655-5115-aaf2-cd8ebca82f66
+	fromColumn: Roles.Month
+	toColumn: Months.Month
+
+relationship 4b17844d-bb81-537e-a37e-a6e1c11a1e72
+	fromColumn: Pay.Month
+	toColumn: Months.Month
+
+relationship e8355506-cfd4-5eeb-b1a1-74aba6ac1fab
+	fromColumn: Averages.Month
+	toColumn: Months.Month
+
+relationship 34a26e71-bdd6-5652-8205-fe547c9ef5fd
+	fromColumn: Jobs.Month
+	toColumn: Months.Month
+
+relationship 1369e9ef-8a9e-58b1-9ee5-7a8f40981307
+	fromColumn: Outside.Month
+	toColumn: Months.Month
+
+relationship 7bedd32d-d987-5149-ba94-e4a462fc0f81
+	fromColumn: Errors.Month
+	toColumn: Months.Month
+
+relationship cad56885-0914-5585-a56c-e20d17bfcbc7
+	fromColumn: Checks.Month
+	toColumn: Months.Month
+
+relationship 4dc39fa5-59f2-5c4e-875b-edb570d47854
+	fromColumn: History.Department
+	toColumn: Departments.Department
+
+relationship e27c6df7-06dd-51c2-9250-69066e76c11b
+	fromColumn: Leaving.Department
+	toColumn: Departments.Department
+
+relationship 085546ff-1696-519f-945d-91eeeb3440b0
+	fromColumn: Ages.Department
+	toColumn: Departments.Department
+
+relationship 72bd32c6-b1af-5f54-b42a-897897f92886
+	fromColumn: Service.Department
+	toColumn: Departments.Department
+
+relationship d4c512de-f5fc-5cca-99b9-22f092ef5740
+	fromColumn: Education.Department
+	toColumn: Departments.Department
+
+relationship 3a89d779-3b2f-563d-bf42-a04b1f35d685
+	fromColumn: Roles.Department
+	toColumn: Departments.Department
+
+relationship f4c70cc1-125a-5dd0-aed0-acffc735333e
+	fromColumn: Averages.Department
+	toColumn: Departments.Department
+
+relationship 2dca1d43-e1f0-5878-9689-94841e15f878
+	fromColumn: Errors.Department
+	toColumn: Departments.Department

@@ -1,0 +1,58 @@
+table Averages
+	lineageTag: e8977d56-0e7d-51be-8108-4af718b0f6b3
+
+	/// Used to hide groups with fewer than ten people.
+	measure 'People with pay shown' = SUM(Averages[Paid people])
+		formatString: "#,0"
+		lineageTag: 12735b56-9c26-550a-9969-096280e5e99f
+
+	/// Average of the records that show pay.
+	measure 'Average pay' = IF([People with pay shown] >= 10, DIVIDE(SUM(Averages[Pay amount]), SUM(Averages[Paid people])))
+		formatString: """$""#,0"
+		lineageTag: 4c27bd96-3bb7-5b4b-82c4-4bc681c48e44
+
+	/// The publisher hides pay for many records. A low share means that the average says little.
+	measure 'Records that show pay' = DIVIDE(SUM(Averages[Paid people]), SUM(Averages[People])) + 0
+		formatString: "0%"
+		lineageTag: 91a9b9be-5b18-5bbf-9683-f94cf79782ab
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 93da8e45-1d70-5e65-9e33-05a4ffff525b
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Department
+		dataType: string
+		lineageTag: 8394315a-fe22-569a-8ff4-d2f9b570bc5d
+		summarizeBy: none
+		sourceColumn: Department
+
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 648fca72-be22-5731-a784-dff510a7923c
+		summarizeBy: none
+		sourceColumn: People
+
+	column 'Paid people'
+		dataType: int64
+		formatString: 0
+		lineageTag: f27c6d63-846e-5888-baa4-99eefb36a768
+		summarizeBy: none
+		sourceColumn: Paid people
+
+	column 'Pay amount'
+		dataType: double
+		lineageTag: 04660520-edd1-5346-b217-77c2e9e3d905
+		summarizeBy: none
+		sourceColumn: Pay amount
+
+	partition Averages = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "averages.parquet"]))
+				in
+				    Source

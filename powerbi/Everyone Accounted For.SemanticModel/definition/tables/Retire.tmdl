@@ -1,0 +1,50 @@
+table Retire
+	lineageTag: dd0fe298-89ae-5f43-83c2-95c045ea55d3
+
+	/// Permanent staff who meet the age and service rules for retirement. The publisher counts them.
+	measure 'Can retire' = DIVIDE(SUM(Retire[Eligible people]), SUM(Retire[Permanent people]))
+		formatString: "0.0%"
+		lineageTag: 7d370e6b-58f7-590c-8527-b14342f91249
+
+	column Department
+		dataType: string
+		lineageTag: 8c2189fc-dd31-5f2d-87f6-f70a76b6221c
+		summarizeBy: none
+		sourceColumn: Department
+
+	column When
+		dataType: string
+		lineageTag: 51b47eab-c732-529d-a656-efbea65ba438
+		summarizeBy: none
+		sourceColumn: When
+		sortByColumn: 'When order'
+
+	column 'When order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a06572a-d26a-58dd-abb8-4c8072a5d6f7
+		summarizeBy: none
+		sourceColumn: When order
+
+	column 'Permanent people'
+		dataType: int64
+		formatString: 0
+		lineageTag: df737cf1-5448-5d40-82f4-e57a53888c3a
+		summarizeBy: none
+		sourceColumn: Permanent people
+
+	column 'Eligible people'
+		dataType: int64
+		formatString: 0
+		lineageTag: 78f1c1bd-53fc-528c-8023-964d6fa11e2d
+		summarizeBy: none
+		sourceColumn: Eligible people
+
+	partition Retire = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "retire.parquet"]))
+				in
+				    Source

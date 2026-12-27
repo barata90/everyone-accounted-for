@@ -1,0 +1,9 @@
+{
+  "report": "data/people.nusabi.json",
+  "title": "Everyone Accounted For",
+  "lang": "en",
+  "home": {
+    "label": "Back to the site",
+    "href": "/"
+  }
+}

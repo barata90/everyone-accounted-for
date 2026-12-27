@@ -1,0 +1,8 @@
+# Six reasons why two headcounts differ, and the setting or the prompt in Workday that decides it.
+reasons:
+  moved: { setting: "Transfer In Count and Transfer Out Count in the walk, and the prompt Include Subordinate Organizations", why: "A reorganisation then shows as a move and not as people leaving" }
+  late: { setting: "Worker Trending Audit, and a check that every feed has arrived before the report is run", why: "A missing feed looks exactly like people leaving" }
+  unsent: { setting: "The prompts Effective Date and Entry Date", why: "A report by effective date finds a leaver that was entered after the report of last month was run" }
+  lastday: { setting: "Maintain Trended Workers, Configuration, Include Terminations on Period End Date", why: "It decides whether somebody who leaves on the last day still counts in that month" }
+  corrected: { setting: "Maintain Trended Workers, Configuration, Number of Retroactive Periods (1 to 6)", why: "It decides how far back corrections change numbers that were already published" }
+  definition: { setting: "The prompts Worker Types, Employee Type, Active and Remove Exclude From Headcount", why: "They decide who counts at all" }

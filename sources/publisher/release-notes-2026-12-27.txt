@@ -1,0 +1,433 @@
+Copied from https://data.opm.gov/info-and-help/release-notes on 27 December 2026.
+
+Release 1.19.0 | December 16, 2026
+Release 1.18.0 | December 2, 2026
+New Datasets Published
+
+October 2026 datasets were published from EHRI Status, Dynamics, and Payroll data feeds, updating FWD visuals with the latest data.
+
+The October 2026 Payroll file from data provider AG00 is missing from the release. The file covers the pay period of September 20, 2026, through October 3, 2026. This affects certain visuals and raw data outputs for AG00. The missing data will be included in AG00's next successful submission, and the data set will be complete at that time.
+
+There are approximately 10,000 missing records from AR00 September Status across the following components: ARAF, ARTC, DD83, DD16, ARTA, ARCE, ARXA, ARFC, ARXQ, ARHR, ARTW, DD60, ARAP, ARCH, DD34, ARJA, ARX7, ARAS, ARMC, ARP1, ARX6, ARSP, ARX8, ARXT, ARXD, ARAE, ARSA, ARCB, ARAT, AR2A, ARSE, ARE1, ARE2, ARCS, ARAN, ARSB, ARMA, ARXP, AREN, ARMW, ARJ1, ARJC, ARXB, AR3A, ARHC, ARE3, AR5A, ARSC, ARGB, ARSO, ARE5, ARCC, DD06, ARX2, ARSJ, ARXK, ARPS, AF07. This affects certain visuals and raw data outputs. Missing transactions will be captured in AR00’s next successful submission, and the data set will be complete at that time.
+
+No other significant data quality issues have been identified.
+
+Updated EHRI Data Standards, Duty Station, and Personnel Office Identifier data standards
+
+Agency/Subelement:
+
+Updated existing codes: DD28, DD48, DJ07.
+
+Duty Station Code:
+
+Added new codes: 020000195, 020000198, 020065063, 020160198, 020315198, 020360063, 020465198, 020500063, 020520198, 020630198, 020769063, 020848198, 020875063, 020933110, 020959198, 021060198, 021070198, 021140198, 021210198, 021233063, 021313198, 021465063, 021600198, 021900198, 021902063, 022100198, 022122063, 022140198, 022171063, 022174063, 022540063, 022595198, 022750063, 022820063, 122466011, 200580103.
+
+Decommissioned codes: 020000201, 020160201, 020308201, 020315201, 020465201, 020520201, 020598280, 020630201, 020848201, 020959201, 021060201, 021070201, 021140280, 021210201, 021313201, 021406280, 021604201, 021900201, 022040280, 022100201, 022140280, 022275280, 022595201, 022850280.
+
+Personnel Office Identifier:
+
+Added new entries for codes: 2731, 2743.
+
+Updated existing code: 2743.
+
+Special Pay Table:
+
+Added new codes: V32G, V32H, V32I, V32J, V32K, V32L, V32M, V32N, V32O, V32P, V32Q, V32T, V32U, V32V, V32Y for the Department of Veterans Affairs.
+
+Updated GPPA Navigator
+
+Rule 11A-57 (Table 11-A, NOA 760, extension of an excepted appointment NTE) is back in the Navigator. It had been removed inadvertently in October.
+
+Corrected bugs
+
+Fixed minor bugs and UI design issues for an improved user experience.
+
+Release 1.17.0 | November 4, 2026
+New Datasets Published
+
+September 2026 datasets were published from EHRI Status, Dynamics, and Payroll data feeds, updating FWD visuals with the latest data.
+
+The second of two September 2026 Dynamics files reported by DOW data provider DD07 is missing from the release. This affects certain visuals and raw data outputs. There are approximately 1,700 missing records from DD07 Dynamics across the following components: DD07, DD16, DD83, DD63, DD12, AF1M, DD26, DD34, DD60, DD48, DD04, AF1Y, DD82, AF0R, AF0M, DD10, AF1C, AF0J, DD71, AF40, AF6N, AF1L, DD35, AF6S, AF4S, DD13, AF6F, AF0D, AF4F, AF3D, AF13, AF3Q, AF06, AF4V, AF0B, AF4G, AF0V, AFGS, DD81, AF2A, AF4D, AF09, AF02, AF6T, AF2I, AF4W, AF3C, AF2T, AF07, DD74, AF2L, AF5D. Missing transactions will be captured in DD07’s next successful submission, and the data set will be complete at that time.
+
+There are approximately 10,000 missing records from AR00 Status across the following components: ARAF, ARTC, DD83, DD16, ARTA, ARCE, ARXA, ARFC, ARXQ, ARHR, ARTW, DD60, ARAP, ARCH, DD34, ARJA, ARX7, ARAS, ARMC, ARP1, ARX6, ARSP, ARX8, ARXT, ARXD, ARAE, ARSA, ARCB, ARAT, AR2A, ARSE, ARE1, ARE2, ARCS, ARAN, ARSB, ARMA, ARXP, AREN, ARMW, ARJ1, ARJC, ARXB, AR3A, ARHC, ARE3, AR5A, ARSC, ARGB, ARSO, ARE5, ARCC, DD06, ARX2, ARSJ, ARXK, ARPS, AF07. This affects certain visuals and raw data outputs. Missing transactions will be captured in AR00’s next successful submission, and the data set will be complete at that time.
+
+No other significant data quality issues have been identified.
+
+Updated EHRI Data Standards, Duty Station, and Personnel Office Identifier data standards
+
+Agency/Subelement:
+
+Added new code(s): DDAP.
+
+Decommissioned code(s): ARAP.
+
+Current Appointment Authority:
+
+Updated existing code(s): BAK, BAL, BAM, BAN, ZVJ.
+
+Decommissioned code(s): ACA.
+
+Duty Station Code:
+
+Added new code(s): CA7942000, CH2850000, CH7009000, 511446107, 480506453, 483817121.
+
+Legal Authority Code:
+
+Added new code(s): PRB, PRC, PRD.
+
+Updated existing code(s): BAK, BAL, BAM, BAN, KMM, PGM, PKM, ZVJ.
+
+Decommissioned code(s): ACA.
+
+Personnel Office Identifier:
+
+Updated existing code(s): 4020.
+
+Remarks:
+
+Added new code(s): T12, T13, T14.
+
+Updated existing code(s): M10, N59.
+
+Decommissioned code(s): A31, T11, T29, E07.
+
+Special Pay Table:
+
+Added new code(s): V31R, V31O, V31P, V31Q, V31M, V31N, V31L, V31Y, V31Z, V32F for the Department of Veterans Affairs.
+
+Tenure:
+
+Updated existing code(s): 0, 1, 2.
+
+Decommissioned code(s): 3.
+
+Updated GPPA Navigator
+
+Removed the Presidential Management Fellows (PMF) program, which has ended: its rules in Chapters 9, 10, 11 and 14, its legal authority codes, and the 5 CFR Part 362 hyperlinks. Retired YEF (SCEP) and YEG (STEP), replaced by the Pathways Internship Program; their rules in Table 11-A are archived with a Pathways Guidance link.
+
+Reinstated rule 11A-61 for appointments under the Schedule Policy/Career provisions of 5 CFR 213.3601(a), with authority YEE and remarks E60 through E63.
+
+New and expanded authority codes: BY1 (DA-001) and BY2 (DA-002) for agency-specific direct hire on the direct-hire rules in Chapters 9 and 10, which also gain the early-career authorities BAK, BAL, BAM and BAN; P6M (22 USC 2385) on 9H-19 through 9H-22; Z3Z (Return to In-Person Work) on Table 31-B separation rules; and ZRM, "Cite authority for which reemployment or restoration is based," on the restoration and reemployment rules in place of a free-text instruction.
+
+Table 28-A (Processing Changes in Data Elements) now has two condition columns, "If reason for change is" and "SF-50 block to be changed is," and its 15 rules were reworded to match.
+
+Smaller fixes and cleanup: legal authority and remark descriptions aligned with the EHRI data standards and standardized ("5 CFR" before Part 213 citations, "Authority for Action" on pass-through codes, "Agency finding" remarks); duplicate YEA, YEB and W9P authority records merged; notes placed per the content review, with the Schedule A through D rules in Chapter 11 sharing one note that points to Figure 11-1; placeholder notes removed; 31B-66 adds S48, 32D-1 no longer lists C18 twice, and the 22 USC 2385 and 5 USC 5538 hyperlinks repaired.
+
+See GPPA Update 113 for a full list of GPPA changes.
+
+Corrected bugs
+
+Fixed minor bugs and UI design issues for an improved user experience.
+
+Release 1.16.1 | October 7, 2026
+Corrected bugs
+
+Fixed minor FWD Chat display issues for an improved user experience on mobile.
+
+Release 1.16.0 | October 7, 2026
+Introducing FWD Chat to help users easily find answers to their questions about the federal workforce
+
+Users can ask plain-English questions about federal employment, hiring, departures, and workforce trends.
+
+Use the 'How was this generated?' panel to review the dataset, measure, filters, and time period used.
+
+Explore follow-up questions, open results in Table Builder, or export results as CSV.
+
+Open 'How FWD Chat' works for an explanation of how questions are interpreted, how results use official OPM data, and how to verify answers.
+
+Newly designed homepage with refreshed navigation
+
+Updated homepage with improved navigation and clearer entry points to Workforce Insights, Table Builder, and Data Downloads.
+
+Added a Workforce Insights carousel featuring ready-made visuals and summaries on common workforce topics.
+
+Provides access to the beta version of the new FWD Chat that allows users to ask questions regarding federal employment, hiring, departures and workforce trends.
+
+Improved access to Table Builder with information describing the Employment, Accessions, and Separations datasets, and streamlined access to Data Downloads and Bulk API
+
+HR professional resources grouped together, including GPPA Navigator and EHRI Data Standards
+
+New Datasets Published
+
+June 2026 datasets were republished from EHRI Status. June 2026 Status data now include all previously missing DOW records, updating the affected visuals and raw data outputs.
+
+August 2026 datasets were published from EHRI Status, Dynamics, and Payroll data feeds, updating FWD visuals with the latest data. Dynamics transactions reported by DOW meet the expected record counts for 2026.
+
+Federal recruitment data refreshed daily starting with this release.
+
+New versions of Employment, Accessions, and Separations raw data files were published for January 2010 through the present. Bargaining unit descriptions (bargaining_unit) have been updated with more complete and accurate information from OPM’s Federal Labor Information System (FLIS). Bargaining unit status (bargaining_unit_status) now follows the same redaction rules as bargaining unit code (bargaining_unit_code) and description (bargaining_unit).
+
+No other significant data quality issues have been identified.
+
+Updated GPPA Navigator
+
+Added four Early Career DHA appointment authorities.
+
+Updated references for tenure group legal authorities KMM, PGM, and PKM.
+
+Added three new legal authorities, PRB, PRC and PRD, for changing tenure groups, and three new remark codes for tenure changes: T12, T13, T14.
+
+Applied data governance cleanup throughout: rules that carried their own wording for a standard authority or remark now show the standard text, 14 authority names and NOA 780 were aligned to their official wording, instructions on rules without an authority code were standardized, and duplicate hyperlinks were merged.
+
+See GPPA Update 112 for a full list of GPPA changes.
+
+Corrected bugs
+
+Fixed minor bugs and UI design issues for an improved user experience.
+
+Release 1.15.0 | September 16, 2026
+Updated EHRI Data Standards, Duty Station, and Personnel Office Identifier data standards
+
+Agency/Subelement updates:
+
+Updated existing codes: DJ07, IN27 (reinstated).
+
+Special pay table updates:
+
+Added new codes: V31K, V31J, V31F, V31G, V31C, V31A, V2X1, V31B, V31D, V31E, V30U for the Department of Veterans Affairs.
+
+Personnel Office Identifier updates:
+
+Added new codes: 0104, 1028, 1133, 1134, 1135, 1136, 1137.
+
+Updated existing code: 1014.
+
+Legal authority code updates:
+
+Added new codes: BAK, BAL, BAM, BAN, ZB3, ZVJ.
+
+Updated existing codes: ZCC, ZCD.
+
+Decommissioned existing codes: L2M, L4M, L5M, L6M, L8M, LXM, YEJ.
+
+Current appointment authority updates:
+
+Added new codes: BAK, BAL, BAM, BAN, ZB3, ZVJ.
+
+Updated existing codes: ZCC, ZCD.
+
+Decommissioned existing codes: L2M, L4M, L5M, L6M, L8M, LXM, YEJ.
+
+Corrected bugs
+
+Fixed minor bugs and UI design issues for an improved user experience.
+
+Release 1.14.0 | September 2, 2026
+New datasets published
+
+June 2026 datasets were re-published from EHRI Status. June 2026 Status data now includes 77,743 missing DOW records. There are still approximately 6,211 missing records from the following components: AF1S, DD01, DD08, DD16, DD21, DD23, DD25, DD29, DD53, DD65, and DD68. Once these providers are able to submit, we will re-release the data to complete the Status data set. June 2026 Dynamics files reported by data provider DD07 continue to be missing from the release due to a change in data processing at the Department of War.
+
+July 2026 datasets were published from EHRI Status, Dynamics, and Payroll data feeds. July 2026 Dynamics files reported by data provider DD07 are missing from the release due to a change in data processing at the Department of War.
+
+USAJOBS current job announcements are updated as of August 30, 2026.
+
+No other significant data quality issues have been identified.
+
+Updated EHRI Data Standards, Duty Station, and Personnel Office Identifier data standards
+
+Agency/Subelement updates:
+
+Added new codes: DD89, DD90, LCCC.
+
+Updated existing code: IN26.
+
+Decommissioned code: IN27.
+
+Added special pay table types: V30V, V30W, V30X, V30Y, V30Z, V30S, V30T, V30O, V30P, V30Q, V30R, V30N, V30M, V30L, V2Z3, V30J, and V30K for the Department of Veterans Affairs.
+
+Duty station code updates:
+
+Added new codes: ZA5800000, ZA4000000, ZA7900000.
+
+Personnel Office Identifier updates:
+
+Added new code: 1068.
+
+Updated existing code: 4342.
+
+Updated legal authority code: UFM.
+
+Updated the GPPA Navigator
+
+Removed four Schedule Policy/Career rules and added remark code P07 to compliment current remark code P05. See GPPA Update 111 for a full list of GPPA changes.
+
+Corrected bugs
+
+Fixed minor bugs and UI design issues for an improved user experience.
+
+Release 1.13.0 | August 5, 2026
+New datasets published
+
+June 2026 datasets were published from EHRI Status, Dynamics, and Payroll data feeds.
+
+USAJOBS current job announcements are updated as of July 29, 2026.
+
+The Status and Dynamics files reported by DD07/DD21 and DD35 are missing from the June 2026 release due to a change in data processing at the Department of War. This affects certain visuals and raw data outputs. Data will be updated once all files are received. There are approximately 83,000 missing records from the following components: AF3T, AF6D, ARXF, DD01, DD02, DD04, DD06, DD07, DD08, DD10, DD12, DD13, DD16, DD21, DD23, DD25, DD26, DD27, DD29, DD34, DD35, DD48, DD53, DD61, DD63, DD65, DD68, DD69, DD71, DD74, DD80, DD81, DD82. This issue is expected to persist through at least the July 2026 submission, currently scheduled for release on September 2, 2026. Once these providers are able to submit, we will re-release the data for the affected months.
+
+No other significant data quality issues have been identified.
+
+Updated columns on initial table view and drill-in table on Bargaining unit profiles visual
+
+Employee breakdowns by Professional, Non-professional, Blue collar, and White collar are now shown on the initial table view.
+
+OLMR number has moved to the drill-in table view.
+
+Updated EHRI Data Standards, Duty Station, and Personnel Office Identifier data standards
+
+Agency/Subelement code updates:
+
+Added new code: DD88.
+
+Updated existing code: SM04.
+
+Added special pay table types: V30A, V30B, V30C, V30D, V30E, V30F, V30G, V30H, and V30I for the Department of Veterans Affairs.
+
+Duty station code updates:
+
+Added new codes: PL8160000, PL5700000, CA0976000, PL6500000, 391826085, 370771019, 363023081, 366681081, 320031003, 131993089, 131993151, 063009037, 063999037, 171301089, 121691115, 121691081, 365943085, 360287081, 090399110, 020000280.
+
+Updated codes: 090369110, PL2500000, 511020177.
+
+Personnel Office Identifier updates:
+
+Updated codes: 1087, 4342, 6000.
+
+Updated the GPPA Navigator
+
+Search improvements: a new "Exact match" toggle on Rule and Remarks search and highlighted match terms in the chapter/table details on hover.
+
+Added the Quick Sheet: Determining Creditable Service for Leave to Summary page support resources, plus a banner on every page linking to the GPPA PDF.
+
+Minor content corrections across GPPA rules, authorities, and remarks to ensure Navigator guidance matches the GPPA PDF.
+
+Corrected bugs
+
+Fixed minor bugs and UI design issues for an improved user experience.
+
+Release 1.12.0 | July 15, 2026
+Introduced Guide to Processing Personnel Actions (GPPA) Navigator, a searchable reference tool for federal HR personnel action coding
+
+GPPA Navigator is a new web-based tool available under Policy & Guidance > Tools that helps HR Specialists identify the correct codes for personnel actions without manually searching across the GPPA PDFs.
+
+Guidance reflected in the Navigator is current as of July 2026. This is the initial release.
+
+Rule search and filters
+
+Search GPPA tables by keyword across all chapters, or browse by chapter and table.
+
+Narrow results by Nature of Action Code (NOAC) or Legal Authority Code (LAC).
+
+Codes and remarks, and export
+
+View the NOAC, LAC, and notes for the selected rule.
+
+Browse and search required and additional remarks, filtered to the relevant chapter.
+
+Review a complete summary of selections and linked references and export to a Word document.
+
+Updated FWD Data Dictionary
+
+Includes definitions for duty station city, department, department code and pathways group.
+
+Duty Stations page loads US tab automatically upon page visit
+
+Users no longer need to apply a filter before seeing results and can view the full list of Duty Stations on each tab.
+
+Corrected bugs
+
+Fixed minor bugs and UI design issues for an improved user experience.
+
+Release 1.11.0 | July 1, 2026
+Added new API Access page, offering open programmatic access to Employment, Accessions, and Separations data — no authentication required
+
+Supports filtering by date, month, year, and version. Code examples in R, cURL and Python are included to help you get started more quickly.
+
+New datasets published
+
+May 2026 datasets were published from EHRI Status, Dynamics, and Payroll data feeds.
+
+USAJOBS current job announcements are updated as of June 25, 2026.
+
+No significant data quality issues have been identified.
+
+Updates to dropdown filters, field naming conventions, and layout on the Bargaining unit profiles visual
+
+Added Department and Agency dropdown filters; renamed "BUS"/"BUS code" fields and dropdown filter to "Bargaining unit code," renamed "Activity" fields to "Bargaining unit description," and retitled "Unit description" (detail drill-in) to "Recognition and coverage".
+
+Added a "Bargaining unit code" row to the detail card and swapped the Bargaining unit code/OLMR number column order in the list view.
+
+Removed CPDF code column and added the agency subelement code to Subagency name/column.
+
+Added column-level filtering to the Data Standards pages
+
+Users can now apply filters at the column level within the Data Standards pages, making it easier to locate precise Data Standards information.
+
+Updated EHRI Data Standards, Duty Station, and Personnel Office Identifier data standards
+
+Agency/Subelement code updates:
+
+Added new codes: AFNF.
+
+Updated existing codes: DJ15.
+
+Added special pay table types: V2ZU, V2ZW, V2ZX, V2ZY and V2ZZ for the Department of Veterans Affairs.
+
+Duty station code updates:
+
+Added new codes: 240175017, 061808049, 080253013, 080253001, 080253059, 360706047, 374639063, 301307113, 021600198, 020000275, 020000280, 020000158, 020000263, 020000266, GM8461000, 484134085.
+
+Updated code: 364170081.
+
+Decommissioned codes: 061808029, 021600201, 021600195.
+
+Personnel Office Identifier updates:
+
+Updated codes: 1141, 1821 and 1051 for the Department of Veterans Affairs and 9945, 9946, 9947, 9948, 9949, 9950, 9951, 9953, 9954, 9955 and 9956 for XCCE.
+
+Corrected bugs
+
+Fixed minor bugs and UI design issues for an improved user experience.
+
+Rows per page:
+
+10
+
+1-10 of 24
+
+Workforce Insights
+Workforce Size & Composition
+Workforce Changes
+Compensation, Performance & Leave
+Federal Recruitment
+Demographics
+Location
+Labor Unions & Bargaining Units
+Data Tools
+Table Builder
+FWD Chat   
+Get Data
+Data Downloads
+API Access
+Data Standards
+EHRI Data Standards
+EHRI Data Validation Checks
+Personnel Office Identifiers (POI)
+Duty Stations
+References
+Guide to Human Resources Reporting
+Data Release Policy
+Privacy Impact Assessment
+System of Record Notice
+Tools
+GPPA Navigator
+Info & Help
+Getting Started
+Release Notes
+Submit Request
+Give Feedback
+Resources
+Data Sources
+Data Quality
+Release 1.19.0 | Site last updated December 16, 2026
+© 2026 Office of Personnel Management
+Give feedback

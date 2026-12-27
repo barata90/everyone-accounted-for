@@ -1,0 +1,36 @@
+{
+  "name": "Badge",
+  "dataColors": [
+    "#09A198",
+    "#553CAC",
+    "#CE7C11",
+    "#DD1B51",
+    "#8D86A3",
+    "#2F7FC1",
+    "#7D8F1D",
+    "#A2542F"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#2B1840",
+  "tableAccent": "#09A198",
+  "good": "#09A198",
+  "neutral": "#6E6179",
+  "bad": "#DD1B51",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "color": "#2B1840",
+      "fontSize": 12
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#2B1840",
+      "fontSize": 10
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#2B1840",
+      "fontSize": 26
+    }
+  }
+}

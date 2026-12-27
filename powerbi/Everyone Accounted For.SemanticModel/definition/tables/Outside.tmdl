@@ -1,0 +1,63 @@
+table Outside
+	lineageTag: c3f6abaa-5a02-52f4-a335-6fb3f3a1a2c1
+
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'The industries, in words (Compared with others)' =
+			VAR items = FILTER(ADDCOLUMNS(VALUES(Outside[Industry]), "@v", [Quit in a month]), [@v] <> BLANK())
+			VAR best = TOPN(1, items, [@v], DESC)
+			VAR name = CONCATENATEX(best, Outside[Industry], " and ")
+			VAR worst = TOPN(1, items, [@v], ASC)
+			RETURN "It runs from " & FORMAT(MINX(items, [@v]), "0.0%") & " (" & CONCATENATEX(worst, Outside[Industry], " and ") & ") to " & FORMAT(MAXX(items, [@v]), "0.0%") & " (" & name & ")."
+		lineageTag: 0f10115b-6870-551b-9f53-02e5c5329542
+
+	/// People who quit in a month, as a share of all jobs.
+	measure 'Quit in a month' = AVERAGE(Outside[Quit rate])
+		formatString: "0.0%"
+		lineageTag: 01658a26-6984-5920-bc57-0bb431ae6487
+
+	measure 'Left in a month' = AVERAGE(Outside[Left rate])
+		formatString: "0.0%"
+		lineageTag: 391c7736-5d8f-54e0-9491-bdceb3061d7c
+
+	measure 'Hired in a month' = AVERAGE(Outside[Hired rate])
+		formatString: "0.0%"
+		lineageTag: 7385f1b0-8b85-53ad-b321-9e7b1501d42e
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 89ca032f-f25a-565b-80ee-57b5afc46c16
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Industry
+		dataType: string
+		lineageTag: 32ff49b3-25a7-53aa-9573-3151ffa122da
+		summarizeBy: none
+		sourceColumn: Industry
+
+	column 'Hired rate'
+		dataType: double
+		lineageTag: 698f9a88-c4b2-50e1-84db-c2f378aeda52
+		summarizeBy: none
+		sourceColumn: Hired rate
+
+	column 'Quit rate'
+		dataType: double
+		lineageTag: 3aad1a64-314f-5335-b09f-1a0966575c75
+		summarizeBy: none
+		sourceColumn: Quit rate
+
+	column 'Left rate'
+		dataType: double
+		lineageTag: 3cdb35ab-c04f-5417-9ba8-8398969f8c26
+		summarizeBy: none
+		sourceColumn: Left rate
+
+	partition Outside = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "outside.parquet"]))
+				in
+				    Source

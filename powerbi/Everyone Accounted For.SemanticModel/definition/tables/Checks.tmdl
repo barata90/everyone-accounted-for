@@ -1,0 +1,58 @@
+table Checks
+	lineageTag: e78eb9fe-8f4f-5ea8-8ae4-2787f5194236
+
+	measure 'People concerned' = SUM(Checks[People concerned])
+		formatString: "#,0"
+		lineageTag: 67fd2dc0-40d6-5b75-8cbc-c4bf650c2027
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: d40e37c1-57da-570a-8f6c-ab9e0128ed87
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Check
+		dataType: string
+		lineageTag: 726a075d-a2dc-5683-addb-26b4103c2dcd
+		summarizeBy: none
+		sourceColumn: Check
+		sortByColumn: 'Check order'
+
+	column 'Check order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2a398268-3901-501f-9693-73401d899e6a
+		summarizeBy: none
+		sourceColumn: Check order
+
+	column Result
+		dataType: string
+		lineageTag: 009194c6-5f95-54c3-b486-f8ebd4021f00
+		summarizeBy: none
+		sourceColumn: Result
+		sortByColumn: 'Result order'
+
+	column 'Result order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40ecb2ba-83b3-5672-a6d8-85d67e9738b0
+		summarizeBy: none
+		sourceColumn: Result order
+
+	column 'People concerned'
+		dataType: int64
+		formatString: 0
+		lineageTag: af7a96c0-267b-5fa5-bd17-70afb119c871
+		summarizeBy: none
+		sourceColumn: People concerned
+
+	partition Checks = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "checks.parquet"]))
+				in
+				    Source

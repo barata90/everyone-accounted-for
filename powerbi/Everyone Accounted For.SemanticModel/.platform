@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Everyone Accounted For",
+    "description": "Every person in a monthly headcount, with a reason for every change."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0478e745-7772-516c-8828-34aef7f0abd5"
+  }
+}

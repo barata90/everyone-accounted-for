@@ -1,0 +1,107 @@
+table Months
+	lineageTag: 50ee1469-6401-54f7-b261-256a3f93f256
+
+	/// Reported people, plus the ones who were missing and came back within three months, minus the ones counted twice.
+	measure 'Best estimate' = CALCULATE(SUM(Months[Best people]), LASTDATE(Months[Month]))
+		formatString: "#,0"
+		lineageTag: a7d25ab7-aa41-576e-866e-318db0bb4aa5
+
+	/// The number in the file.
+	measure 'Reported people' = CALCULATE(SUM(Months[Reported people]), LASTDATE(Months[Month]))
+		formatString: "#,0"
+		lineageTag: 9fd83a99-4888-54ad-8184-6fa7e3f591f2
+
+	/// Reported people, minus last month plus joined minus left.
+	measure 'Not explained by records' = SUM(Months[Difference people])
+		formatString: "#,0"
+		lineageTag: 539b7413-5be3-5c94-8d0d-8aa3d4c8089e
+
+	measure 'Difference, in percent of people' = DIVIDE([Not explained by records], [Reported people])
+		formatString: "0.00%"
+		lineageTag: 39ba3ee0-fd06-5864-b2af-3904402f79e2
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: e2a09be2-a60d-5957-94ab-ce74080af97a
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Month name'
+		dataType: string
+		lineageTag: b29e7b51-40d2-510f-b35e-ebf5a7b34538
+		summarizeBy: none
+		sourceColumn: Month name
+		sortByColumn: 'Month order'
+
+	column 'Month order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4f7263e8-7e36-5138-a8ac-5cf1749f11ae
+		summarizeBy: none
+		sourceColumn: Month order
+
+	column Year
+		dataType: string
+		lineageTag: a1627deb-3c10-5ff1-9234-41723dcb9a53
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Decision
+		dataType: string
+		lineageTag: f88a6ccb-2dbe-5daf-9c02-214f1de0451c
+		summarizeBy: none
+		sourceColumn: Decision
+		sortByColumn: 'Decision order'
+
+	column 'Decision order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 013bb456-38c7-5d96-b405-bf0437ba902e
+		summarizeBy: none
+		sourceColumn: Decision order
+
+	column 'Reported people'
+		dataType: int64
+		formatString: 0
+		lineageTag: 32e7538b-e8c3-5867-8a83-c1759f792039
+		summarizeBy: none
+		sourceColumn: Reported people
+
+	column 'Best people'
+		dataType: int64
+		formatString: 0
+		lineageTag: dd117e26-7065-569e-824e-d62dabbc579b
+		summarizeBy: none
+		sourceColumn: Best people
+
+	column 'Joining records'
+		dataType: int64
+		formatString: 0
+		lineageTag: d947d129-a8af-5f9d-a4eb-5d4366130392
+		summarizeBy: none
+		sourceColumn: Joining records
+
+	column 'Leaving records'
+		dataType: int64
+		formatString: 0
+		lineageTag: 007199eb-5e52-510a-9a38-ba3847d929c4
+		summarizeBy: none
+		sourceColumn: Leaving records
+
+	column 'Difference people'
+		dataType: int64
+		formatString: 0
+		lineageTag: 403f8a10-904c-5eff-ba3e-7e1a41f64fe3
+		summarizeBy: none
+		sourceColumn: Difference people
+
+	partition Months = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "months.parquet"]))
+				in
+				    Source

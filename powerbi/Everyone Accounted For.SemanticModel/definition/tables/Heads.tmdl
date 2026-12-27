@@ -1,0 +1,44 @@
+table Heads
+	lineageTag: e1ded9a9-8385-5196-8452-4bbdddb04f27
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 75197bb9-5357-5093-8cad-cb7840ce7bcf
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Unit code'
+		dataType: string
+		lineageTag: 929e9033-bee6-59e2-ae55-2fb8314ad11f
+		summarizeBy: none
+		sourceColumn: Unit code
+
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c8334e0-24d3-585e-b7ac-e7722c651906
+		summarizeBy: none
+		sourceColumn: People
+
+	column 'Joined people'
+		dataType: int64
+		formatString: 0
+		lineageTag: 37887475-6b0b-5454-ae6f-c0f4452939d2
+		summarizeBy: none
+		sourceColumn: Joined people
+
+	column 'Left people'
+		dataType: int64
+		formatString: 0
+		lineageTag: e40ee1ba-3093-5d71-b803-fe97d7337ab6
+		summarizeBy: none
+		sourceColumn: Left people
+
+	partition Heads = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "heads.parquet"]))
+				in
+				    Source

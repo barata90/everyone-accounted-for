@@ -1,0 +1,73 @@
+table Jobs
+	lineageTag: 6c32b0b1-7c6e-5bdf-9a4a-b4274ab82605
+
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'The jobs, in words (Who works here)' =
+			VAR items = FILTER(ADDCOLUMNS(VALUES(Jobs[Job]), "@v", [People in this job]), [@v] <> BLANK())
+			VAR best = TOPN(1, items, [@v], DESC)
+			VAR name = CONCATENATEX(best, Jobs[Job], " and ")
+			VAR total = [People in this job]
+			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the people in this job. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " jobs.")
+		lineageTag: 658b5059-80fa-5474-af92-33836cc74990
+
+	measure 'People in this job' = CALCULATE(SUM(Jobs[People]), Months[Month name] = "Oct 2026")
+		formatString: "#,0"
+		lineageTag: f800a299-4ff9-534b-adde-1080776a1d0e
+
+	measure 'Ten years before' = CALCULATE(SUM(Jobs[People]), Months[Month name] = "Oct 2016")
+		formatString: "#,0"
+		lineageTag: bd56a17b-597d-5caf-b2e3-b248e208aa01
+
+	measure 'Share aged 60 or more' = DIVIDE(CALCULATE(SUM(Jobs[People aged 60 or more]), Months[Month name] = "Oct 2026"), [People in this job])
+		formatString: "0%"
+		lineageTag: d01dee7b-1ece-5c47-9c77-bcc11692de5f
+
+	measure 'Typical pay in this job' = IF([People in this job] >= 10, CALCULATE(AVERAGE(Jobs[Typical amount]), Months[Month name] = "Oct 2026"))
+		formatString: """$""#,0"
+		lineageTag: 7eb22e5e-fa6c-5f8a-9058-07d48552d3b7
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: ff948ba8-e190-57c7-92b2-150e49039cdf
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Job
+		dataType: string
+		lineageTag: 025c0f10-a239-5c6e-a018-6544e812ff3a
+		summarizeBy: none
+		sourceColumn: Job
+
+	column 'Job family'
+		dataType: string
+		lineageTag: d862d71f-7c70-5308-8bc9-b2733e3e39a2
+		summarizeBy: none
+		sourceColumn: Job family
+
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cad6524-84b8-59f8-ab2e-60d1cf9f50e0
+		summarizeBy: none
+		sourceColumn: People
+
+	column 'Typical amount'
+		dataType: double
+		lineageTag: 7f5c3457-7d62-5ac2-842f-646e1e29fd02
+		summarizeBy: none
+		sourceColumn: Typical amount
+
+	column 'People aged 60 or more'
+		dataType: double
+		lineageTag: 1278e4da-5042-5a19-8ca3-4ef753447012
+		summarizeBy: none
+		sourceColumn: People aged 60 or more
+
+	partition Jobs = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "jobs.parquet"]))
+				in
+				    Source

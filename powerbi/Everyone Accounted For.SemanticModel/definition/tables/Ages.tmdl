@@ -1,0 +1,66 @@
+table Ages
+	lineageTag: 76eafd6d-2432-5354-9c21-9e788a641563
+
+	measure 'People in 2026' = IF([People in the age table] >= 10, CALCULATE(SUM(Ages[People]), Months[Month name] = "Oct 2026"))
+		formatString: "#,0"
+		lineageTag: 6587d354-21f4-58ca-930e-4fee2b675060
+
+	measure 'People in 2016' = IF([People in the age table] >= 10, CALCULATE(SUM(Ages[People]), Months[Month name] = "Oct 2016"))
+		formatString: "#,0"
+		lineageTag: 82fdb2d1-bb24-5387-92a3-9ed26bff5f82
+
+	/// Used to hide groups with fewer than ten people.
+	measure 'People in the age table' = SUM(Ages[People])
+		formatString: "#,0"
+		lineageTag: ca85a93e-6755-5319-b5e7-34964e644ae9
+
+	measure 'Share under 30' = DIVIDE(CALCULATE(SUM(Ages[People]), Ages[Age order] <= 2), SUM(Ages[People]))
+		formatString: "0.0%"
+		lineageTag: df372332-295e-50e4-a091-848f9a2c9482
+
+	measure 'Share 60 and over' = DIVIDE(CALCULATE(SUM(Ages[People]), Ages[Age order] >= 9, Ages[Age order] <= 10), SUM(Ages[People]))
+		formatString: "0.0%"
+		lineageTag: 0ef950d1-0ccf-54c1-8b8b-95be22a5db6e
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 3a7333ff-6269-59f9-be25-0f23c272f5e4
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Department
+		dataType: string
+		lineageTag: 38014019-3520-5238-81fc-aa8020c445bc
+		summarizeBy: none
+		sourceColumn: Department
+
+	column Age
+		dataType: string
+		lineageTag: 9a173a08-d196-54d1-baf2-baa1815405fc
+		summarizeBy: none
+		sourceColumn: Age
+		sortByColumn: 'Age order'
+
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a4ae3be-4635-50df-895d-3b8f9a078a80
+		summarizeBy: none
+		sourceColumn: People
+
+	column 'Age order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6fb6657f-754b-5b1b-a0c4-b52d52c5c6d4
+		summarizeBy: none
+		sourceColumn: Age order
+
+	partition Ages = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "ages.parquet"]))
+				in
+				    Source

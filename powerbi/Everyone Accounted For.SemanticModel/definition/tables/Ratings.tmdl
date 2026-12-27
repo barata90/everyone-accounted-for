@@ -1,0 +1,35 @@
+table Ratings
+	lineageTag: 6a2b4ae3-8150-599b-b6e9-5cc8754c2684
+
+	measure 'Share of people rated' = SUM(Ratings[Share of people])
+		formatString: "0.0%"
+		lineageTag: 4d5cc372-5231-5dd8-9bc7-ed937fabc523
+
+	column Rating
+		dataType: string
+		lineageTag: bed006f9-86f4-524e-9475-b564f13c078a
+		summarizeBy: none
+		sourceColumn: Rating
+		sortByColumn: 'Rating order'
+
+	column 'Rating order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e83efab0-765f-5222-97d1-f02e8df7dc09
+		summarizeBy: none
+		sourceColumn: Rating order
+
+	column 'Share of people'
+		dataType: double
+		lineageTag: d429bd68-c24e-55e4-a8d5-ccd9ab3f3c85
+		summarizeBy: none
+		sourceColumn: Share of people
+
+	partition Ratings = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "ratings.parquet"]))
+				in
+				    Source
