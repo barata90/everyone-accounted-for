@@ -34,7 +34,7 @@ In September 2026, a real employer with two million people reported 7,811 fewer 
 | Part | What it is | How it is tested |
 | --- | --- | --- |
 | [Monthly check](people/gate.py) | Looks every working day for a new month, follows every record, runs six checks, writes a draft and calls a person | Two runs from nothing give the same result, in less than a minute |
-| [Dashboard](nusabi/) | NusaBI, my own version of Power BI, with four new charts for people data. I built it alone, and it is still being developed | 927 tests in its own repository |
+| [Dashboard](nusabi/) | NusaBI, my own version of Power BI, with four new charts for people data. I built it alone, and it is still being developed | NusaBI passes 927 tests with these additions |
 | [Power BI project](powerbi/) | The same tables, formulas and pages, written from the same definitions | Microsoft's own library reads the model |
 | [Workday designs](workday/) | 13 reports, 15 calculated fields, 2 discovery boards, 6 metrics | Every calculated field has an example with its result |
 | [Power Platform](power-platform/) | 3 flows, a request form, 6 lists | 30 tests follow the flows, and Microsoft's own tool packs them |
