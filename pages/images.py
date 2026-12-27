@@ -192,6 +192,40 @@ def team(browser, base: str) -> None:
     lead.set_viewport_size({"width": 760, "height": 475})
     lead.wait_for_timeout(500)
     save(lead.screenshot(), "team-mail.webp", 1140)
+    # The choice to follow the database, in the dialog that publishes a report.
+    page.goto("/?report=people&edit")
+    page.get_by_role("button", name="File", exact=True).click(timeout=60_000)
+    page.get_by_role("menuitem", name="Publish on the server").click()
+    page.get_by_test_id("publish-live").check()
+    page.get_by_role("combobox", name="Follow the source").select_option("1")
+    page.wait_for_timeout(9000)
+    save(page.screenshot(), "team-live.webp", 1200)
+    # Two people talk about one number beside its chart. What an earlier run wrote is removed first.
+    page.goto("/?report=people#adds")
+    page.evaluate(
+        "fetch('/api/reports/people/comments').then((r) => r.json()).then((all) => Promise.all(all.map((c) => fetch(`/api/reports/people/comments/${c.id}`, { method: 'DELETE' }))))"
+    )
+
+    def write(who, text: str) -> None:
+        who.goto("/?report=people#adds")
+        who.locator('[data-visual-id="d_walk"][data-status="ready"]').wait_for(timeout=60_000)
+        who.get_by_test_id("comments-open").click()
+        panel = who.get_by_test_id("comments")
+        panel.get_by_label("About").select_option(label=who.locator('[data-visual-id="d_walk"]').get_attribute("aria-label"))
+        panel.get_by_label("Your comment").fill(text)
+        panel.get_by_label("Show it to everybody who reads this report").check()
+        panel.get_by_role("button", name="Save comment").click()
+        panel.locator("li p").filter(has_text=text).wait_for()
+
+    director = open_as("director")
+    write(director, "Did all these people really leave in September?")
+    write(page, "No. 6,517 were only missing in the file and came back in October. For 12,535 no leaving record has arrived yet.")
+    director.get_by_test_id("comments").get_by_text("No. 6,517 were").wait_for(timeout=40_000)
+    director.add_style_tag(content=".reader-invite { display: none !important }")
+    director.locator('[data-visual-id="d_walk"]').evaluate("(e) => e.scrollIntoView({ block: 'start' })")
+    director.get_by_test_id("comments").evaluate("(e) => { e.scrollTop = 0 }")
+    director.wait_for_timeout(1200)
+    save(director.screenshot(), "team-talk.webp", 1200)
     # The list of people comes last, when somebody has signed in.
     page.goto("/?people")
     page.get_by_test_id("team-people").wait_for()

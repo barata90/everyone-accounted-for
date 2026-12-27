@@ -99,7 +99,7 @@ def write():
 <section class="soft" id="compared"><div class="wrap"><h2>Next to Power BI and Tableau</h2><p style="margin:10px 0 22px;max-width:78ch">For {ahead} of these {
         len(COMPARED)
     } needs I would choose NusaBI, and for {len(COMPARED) - ahead - same} a paid tool. In {
-        "one" if same == 1 else same
+        {1: "one", 2: "two", 3: "three"}[same]
     } all three are equally good. My choice is in bold. Prices are for one person, in US dollars, from the official pages on {READ}.</p>
 <div class="with-answer"><div>{
         hint(
@@ -118,7 +118,7 @@ def write():
         hint(
             "Click a step.",
             "The picture and the explanation change.",
-            ("#team-steps li:nth-child(3) button", "#team-steps li:nth-child(5) button", "#team-steps li:nth-child(7) button"),
+            ("#team-steps li:nth-child(3) button", "#team-steps li:nth-child(5) button", "#team-steps li:nth-child(8) button"),
         )
     }
 <ol class="picks" id="team-steps">{walk}</ol><div class="with-answer wide" style="margin-top:24px"><figure><img class="shot" id="team-pic" src="/img/{team[0]["pic"]}" alt="{
@@ -163,7 +163,7 @@ def write():
     }">The code of NusaBI on GitHub</a>.</p></div>
 <div><h2>Still in development</h2><p style="margin-top:12px">I use NusaBI in every project, and every project adds something. This one added {
         about["added"]
-    } kinds of charts, the explanation after every click, the walk through a page, the rules for data, the SQL screen, the files for PowerPoint, Excel, Power BI and dbt, and the server for a team.</p><p style="margin-top:12px">Next on my list:</p><ul style="margin:8px 0 0 20px"><li>Charts that ask the database at every click</li><li>Updates that read only the new rows of a large table</li><li>Comments that readers can leave beside a chart</li></ul></div></div></section>"""
+    } kinds of charts, the explanation after every click, the walk through a page, the rules for data, the SQL screen, the files for PowerPoint, Excel, Power BI and dbt, and the server for a team.</p><p style="margin-top:12px">Next on my list:</p><ul style="margin:8px 0 0 20px"><li>Charts that ask the database at every click</li><li>One server that shares its work with others</li><li>Snowflake and Databricks with a real account</li></ul></div></div></section>"""
     style = """.picks{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.picks button{padding:9px 14px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-weight:560;font-size:16px;text-align:left;cursor:pointer}.picks button:hover{border-color:var(--ink)}.picks [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 pre.wrapped{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1.5px solid var(--line-2);min-height:120px}pre.wrapped mark{background:var(--move-soft);color:inherit;border-radius:3px}
 .go{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.with-answer.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}#asked-open{display:block}#asked-pic{aspect-ratio:1200/750;object-fit:contain;object-position:top;background:#fff}

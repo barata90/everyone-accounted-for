@@ -1,7 +1,7 @@
 """What job ads for data work ask for, how NusaBI answers, and how it compares with the two best known paid tools.
 
 The counts come from 22 ads that I read in December 2026. Prices and limits come from the official pages of Microsoft and Tableau,
-read on 27 December 2026. Every line of the comparison names its page.
+read on 27 and 28 December 2026. Every line of the comparison names its page.
 """
 
 from urllib.parse import quote, urlencode
@@ -18,7 +18,7 @@ ORDER BY 2 DESC""",
     },
     quote_via=quote,
 )
-READ = "27 December 2026"
+READ = "27 and 28 December 2026"
 
 
 def asked(facts: dict) -> list[dict]:
@@ -38,7 +38,7 @@ def asked(facts: dict) -> list[dict]:
          "lines": ["Walk me through it points at one chart after the other and says in one sentence what it shows.", "The sentences come from the numbers on the screen, so they stay right after every click and every new month."],
          "todo": "Use it in the first hour with a new colleague, or to present a page on a big screen.", "go": ["Start the walk", "/report?tour"]},
         {"ask": "Data pipelines", "n": 10, "kind": "move", "pic": "team-updates.webp", "alt": "The history of updates with rows, rules, time and the rule that asks for a look", "name": "The same steps run again every morning",
-         "lines": ["Cleaning a table in NusaBI is a list of steps. The server reads the database at a chosen time, runs the steps again and checks every rule.", "When an important rule is broken, readers keep the last good data, and the data team gets the reason."],
+         "lines": ["Cleaning a table in NusaBI is a list of steps. The server reads the database at a chosen time, runs the steps again and checks every rule. For a very large table it can read only the last days.", "When an important rule is broken, readers keep the last good data, and the data team gets the reason."],
          "todo": "Build the report once by hand, then let the steps do the work.", "go": ["See how it works", "/nusabi#team"]},
         {"ask": "Monitoring", "n": 9, "kind": "miss", "pic": "nusabi-about.webp", "alt": "The window About the data with the result of every rule", "name": "Readers can check the data themselves",
          "lines": ["About the data runs all rules again, on the data that the reader has open, and shows the result.", "The server checks them after every update too. It sends the reason to Teams, Slack or by email when something is wrong."],
@@ -101,6 +101,11 @@ PAGES = {
     "tab_limits": ["Limits of Tableau Cloud", TAB + "online/en-us/to_site_capacity.htm"],
     "bi_sources": ["Sources that Power BI can read", "https://learn.microsoft.com/en-us/power-query/connectors/"],
     "tab_sources": ["Sources that Tableau can read", TAB + "pro/desktop/en-us/gallery_connectors.htm"],
+    "bi_page": ["Automatic page refresh in Power BI", BI + "create-reports/desktop-automatic-page-refresh"],
+    "tab_page": ["Fresh data in Tableau Cloud", TAB + "online/en-us/data_freshness_policy.htm"],
+    "tab_auto": ["Extension that refreshes a Tableau dashboard", "https://exchange.tableau.com/en-GB/products/933"],
+    "bi_comment": ["Comments in Power BI", BI + "explore-reports/end-user-comment"],
+    "tab_comment": ["Comments in Tableau", TAB + "pro/desktop/en-us/comment.htm"],
     "bi_alert": ["Alerts in Power BI", BI + "explore-reports/business-user-set-alerts"],
     "tab_alert": ["Alerts in Tableau", TAB + "server/en-us/data_alerts_admin.htm"],
 }
@@ -124,15 +129,19 @@ COMPARED = [
     {"need": "A file that must not leave the computer", "nusabi": "Opens in the browser and stays there", "bi": "Works in Power BI Desktop, on Windows", "tab": "Works in Tableau Desktop", "best": "nusabi",
      "why": ["In the browser version nothing is sent anywhere. The calculation runs inside the browser."], "from": []},
     {"need": "New data every morning, checked before anybody sees it", "nusabi": "Built in. Bad data is held back, and the last good data stays", "bi": "New data is built in, eight times a day with Pro. The checks are in another product", "tab": "New data is built in. The checks are in the Enterprise edition", "best": "nusabi",
-     "why": ["New data is easy. The hard part is the morning on which it is wrong, and nobody notices before the meeting.", "This needs the small server of NusaBI. It can read new data every five minutes, not more often."], "from": ["bi_limits", "bi_rules", "tab_rules"]},
+     "why": ["New data is easy. The hard part is the morning on which it is wrong, and nobody notices before the meeting.", "This needs the small server of NusaBI."], "from": ["bi_limits", "bi_rules", "tab_rules"]},
+    {"need": "An open page that changes by itself", "nusabi": "Built in, every minute. Nobody has to click", "bi": "Every 30 minutes with Pro, every second with a paid capacity", "tab": "Somebody clicks Refresh, or adds an extension", "best": "nusabi",
+     "why": ["On a screen in the office, or during a long meeting, nobody should have to press a button to see today's numbers.", "With a paid capacity Power BI can ask the database every second. NusaBI cannot be faster than once a minute."], "from": ["bi_page", "tab_page", "tab_auto"]},
     {"need": "A message when a number passes a limit", "nusabi": "Every reader, for every number, with PowerPoint or Excel", "bi": "For single tiles of a dashboard. For a report only with a paid capacity", "tab": "Built in, but not for people who can only view", "best": "nusabi",
      "why": ["The people who wait for a number are often those who only read. They should not have to ask a specialist for a message."], "from": ["bi_alert", "tab_alert"]},
     {"need": "Everybody signs in and sees only their own rows", "nusabi": "Built in, also with the accounts of the company", "bi": "Built in, with the accounts of the company", "tab": "Built in, also with the accounts of the company", "best": "same",
      "why": ["All three do this well. In NusaBI a reader costs nothing, and 1,000 people were no problem in my test. More than that I have not tried."], "from": []},
-    {"need": "A direct connection to a database", "nusabi": "Nine kinds, copied at chosen times", "bi": "More than 200 kinds, copied or asked at every click", "tab": "Dozens of kinds, copied or asked at every click", "best": "paid",
+    {"need": "Comments beside a chart", "nusabi": "Built in. Only people who see the same rows can read them", "bi": "Built in, with a Pro licence", "tab": "Built in", "best": "same",
+     "why": ["All three do this well, and all three remember what was selected when somebody wrote.", "A comment can name a number. So NusaBI shows it only to people who may see that number, unless the writer shares it with everybody."], "from": ["bi_comment", "tab_comment"]},
+    {"need": "A direct connection to a database", "nusabi": "Nine kinds, copied at chosen times or every minute", "bi": "More than 200 kinds, copied or asked at every click", "tab": "Dozens of kinds, copied or asked at every click", "best": "paid",
      "why": ["The nine kinds cover what most companies use. For a rare system, or for numbers that change every second, a paid tool is the better choice today."], "from": ["bi_sources", "tab_sources"]},
     {"need": "Very large data", "nusabi": "100 million rows on a small computer", "bi": "1 GB for one report with Pro, more with a paid capacity", "tab": "25 GB advised for one file in the cloud", "best": "paid",
-     "why": ["Up to 100 million rows NusaBI is quick, and I measured it. For more than that, the paid tools can share the work between many computers. NusaBI cannot do that yet."], "from": ["bi_limits", "tab_limits"]},
+     "why": ["Up to 100 million rows NusaBI is quick, and I measured it. An update can also read only the last days of a table.", "For more than that, the paid tools can share the work between many computers. NusaBI cannot do that yet."], "from": ["bi_limits", "tab_limits"]},
     {"need": "Help when something breaks", "nusabi": "Only me", "bi": "A large company", "tab": "A large company", "best": "paid",
      "why": ["I answer quickly, but I am one person."], "from": []},
 ]  # fmt: skip

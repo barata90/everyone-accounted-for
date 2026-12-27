@@ -349,7 +349,7 @@ def test_every_question_has_a_chart_and_every_formula_two_tools(visit):
         explained(page, "#asked-said", lambda i=i: page.locator("#asked-chart .hit").nth(17 - i).click())
         until(page, "document.querySelector('#asked-pic').complete && document.querySelector('#asked-pic').naturalWidth > 500")
         assert page.get_attribute("#asked-open", "href").startswith(("/report", "/nusabi#team"))
-    for i in range(14, -1, -1):
+    for i in range(16, -1, -1):
         explained(page, "#versus-said", lambda i=i: page.locator("#versus tbody tr").nth(i).click())
     for i in range(6):
         page.locator("#questions button").nth(i).click()
@@ -361,12 +361,12 @@ def test_every_question_has_a_chart_and_every_formula_two_tools(visit):
 def test_the_server_for_a_team_is_shown_step_by_step(visit):
     page = visit("/nusabi")
     steps = page.locator("#team-steps button")
-    assert steps.count() == 7
-    for i in (1, 2, 3, 4, 5, 6, 0):
+    assert steps.count() == 9
+    for i in (1, 2, 3, 4, 5, 6, 7, 8, 0):
         explained(page, "#team-said", lambda i=i: steps.nth(i).click())
         until(page, "document.querySelector('#team-pic').complete && document.querySelector('#team-pic').naturalWidth > 1000")
         assert len(page.get_attribute("#team-pic", "alt")) > 25
-    assert "11 of these 15" in page.inner_text("#compared")
+    assert "12 of these 17" in page.inner_text("#compared")
 
 
 def test_a_card_only_claims_to_be_calculated_when_it_is(visit):
