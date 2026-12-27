@@ -12,7 +12,7 @@ let ran = 0;
 const box = $('#result');
 const said = $('#said');
 const fmt = (v, kind = MEASURES[r.measure].kind) => (v === null || Number.isNaN(v) ? 'none' : kind === 'pct' ? pct(v, 1) : kind === 'usd' ? `$${n(v)}` : n(v));
-const tell = (share, text) => { $('#load').hidden = false; $('#load').textContent = `${text}${share ? `, ${pct(share)}` : ''}`; };
+const tell = (share, text) => { $('#load').textContent = `${text}${share ? `, ${pct(share)}` : ''}`; };
 const showOf = (f) => (v) => (v === 'Not reported' ? v : FIELDS[f].show ? FIELDS[f].show(String(v)) : String(v));
 
 // ---- running a report
@@ -29,7 +29,6 @@ async function run() {
     g = grid(r, lines);
     shown = null;
     paint();
-    $('#load').hidden = false;
     $('#load').textContent = `${n(records(r))} records read in ${one((performance.now() - start) / 1000)} seconds, on your computer.`;
     overall();
     texts();

@@ -13,7 +13,7 @@ def write():
     left_by = {ag: dict(rows) for ag, rows in f["left"].items()}
     army, air = ({ym: "fewer than 10" if v is None else v for ym, v in left_by[ag].items()} for ag in ("AR", "AF"))
     big = f["twice"]["units"][0]
-    groups = [("left", "Left"), ("last_day", "Left on the last day of August"), ("missing", "Missing here, back in October"), ("gone", "Gone without a record")]
+    groups = [("left", "Left"), ("last_day", "Left on 31 August"), ("missing", "Missing here, back in October"), ("gone", "Gone without a record")]
     crowd = "".join(f'<button type="button" data-k="{k}" aria-pressed="false"><b>{n(v)}</b><span>{t}</span></button>' for (k, t), v in zip(groups, s["total"], strict=False))
     finds = [
         (
@@ -99,7 +99,7 @@ def write():
     style = """.hero{padding-bottom:64px}.hero h1{max-width:17ch}.hero-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:24px 64px;align-items:end;margin-top:22px}
 .sum{font-size:18px}.sum div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:8px 0;border-bottom:1.5px solid rgb(43 24 64/.25)}.sum dd{font-size:26px;font-weight:720;white-space:nowrap}.sum .apart{border:0}.sum .apart dt{font-weight:680}.sum .apart dd{color:#b3103d}
 .crowd-h{margin-top:58px}.crowd{margin-top:26px;grid-template-columns:minmax(0,1fr) minmax(300px,344px)}#crowd{position:relative}#crowd canvas{display:block;width:100%}
-#crowd button{position:absolute;padding:0;border:0;background:none;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;border-radius:8px}#crowd button b{display:block;font-size:clamp(23px,2.2vw,31px);font-weight:760;letter-spacing:-.02em;line-height:1.1}#crowd button span{display:block;font-size:15.5px;line-height:1.2;font-weight:560;max-width:15ch}
+#crowd button:not([style]){visibility:hidden}#crowd button{position:absolute;padding:0;border:0;background:none;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;border-radius:8px}#crowd button b{display:block;font-size:clamp(23px,2.2vw,31px);font-weight:760;letter-spacing:-.02em;line-height:1.1}#crowd button span{display:block;font-size:15.5px;line-height:1.2;font-weight:560;max-width:15ch}
 #crowd button[data-k=missing] span,#crowd button[data-k=gone] span{max-width:17ch}#crowd button:hover span,#crowd button[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .finds{list-style:none;margin-top:26px;border-top:2px solid var(--ink)}.finds li{border-bottom:1px solid var(--line-2)}.finds button{display:flex;width:100%;justify-content:space-between;gap:20px;align-items:center;padding:19px 0;border:0;background:none;text-align:left;cursor:pointer;font-size:clamp(19px,1.8vw,23px);line-height:1.25}.finds button b{font-weight:690}
 .finds button::after{content:'';flex:none;width:12px;height:12px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px)}.finds button[aria-expanded=true]::after{transform:rotate(225deg) translate(-3px,-3px)}.finds li>div{padding:0 0 28px}.mini-said{min-height:3.2em;font-weight:620;padding-left:6px}.finds .do{margin-top:10px;font-weight:640}

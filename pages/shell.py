@@ -5,6 +5,8 @@ from html import escape as esc
 
 from people.paths import DATA, SITE
 
+from .space import reserve
+
 NAME, URL = "Everyone Accounted For", "https://everyone-accounted-for.vercel.app"
 REPO = "https://github.com/barata90/everyone-accounted-for"
 MENU = [
@@ -103,4 +105,4 @@ def page(file, title, description, body, current="", scripts=(), peach=False, st
 </body>
 </html>
 """
-    (SITE / f"{file}.html").write_text(html)
+    (SITE / f"{file}.html").write_text(reserve(file, html))

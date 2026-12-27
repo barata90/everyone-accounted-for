@@ -38,8 +38,9 @@ def explained(page, box, act):
 def test_every_page_fits_and_can_be_read(visit, path, width):
     page = visit(path, width, 1000 if width > 600 else 844)
     page.wait_for_load_state("networkidle")
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(2500 if path == "/build" else 500)
     assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, "the page is wider than the screen"
+    assert page.evaluate("window.moved") < 0.05, "the page moves while it loads: measure again with python -m pages.space"
     assert page.locator("h1").count() == 1
     assert page.evaluate("[...document.images].filter((i) => !i.alt).length") == 0
     nameless = "[...document.querySelectorAll('input, select, textarea, button')].filter((e) => !e.hidden && !(e.labels?.length || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.textContent.trim() || e.title)).map((e) => e.outerHTML.slice(0, 120))"

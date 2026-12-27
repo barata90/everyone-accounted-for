@@ -10,9 +10,9 @@ from playwright.sync_api import sync_playwright
 from tests.serve import server
 
 # Counts how long the page could not answer a click or a scroll. The browser reports every pause of more than 50 thousandths of a second.
-WATCH = (
-    "window.pauses = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.pauses.push(Math.round(e.duration)))).observe({ type: 'longtask', buffered: true });"
-)
+# And adds up how much of the screen moved while the page was loading: 0 is nothing, 1 is everything.
+WATCH = """window.pauses = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.pauses.push(Math.round(e.duration)))).observe({ type: 'longtask', buffered: true });
+window.moved = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.moved += e.value; })).observe({ type: 'layout-shift', buffered: true });"""
 
 
 @pytest.fixture(scope="session")
