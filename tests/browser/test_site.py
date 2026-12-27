@@ -228,11 +228,7 @@ def test_an_address_opens_one_part_of_the_dashboard(visit):
     until(page, "document.querySelector('[data-testid=\"tour\"]').innerText.includes('2 of')")
 
     page = visit("/report?about")
-    until(
-        page,
-        "document.querySelectorAll('[role=dialog] tr, [role=dialog] li').length > 15 || (document.querySelector('[role=dialog]')?.innerText ?? '').includes('rules are met')",
-        seconds=60,
-    )
+    until(page, "(document.querySelector('[role=dialog]')?.innerText ?? '').includes('rules are met')", seconds=60)
     assert "20 of 21 rules are met" in page.inner_text("[role=dialog]")
 
     page = visit("/report?edit=catalog")
