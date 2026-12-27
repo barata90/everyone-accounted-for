@@ -17,7 +17,7 @@ table Jobs
 		lineageTag: f800a299-4ff9-534b-adde-1080776a1d0e
 
 	/// People in this job ten years before.
-	measure 'Ten years before' = CALCULATE(SUM(Jobs[People]), Months[Month name] = "Oct 2016")
+	measure 'People in this job ten years before' = CALCULATE(SUM(Jobs[People]), Months[Month name] = "Oct 2016")
 		formatString: "#,0"
 		lineageTag: bd56a17b-597d-5caf-b2e3-b248e208aa01
 

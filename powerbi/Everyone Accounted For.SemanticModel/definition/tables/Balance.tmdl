@@ -4,11 +4,10 @@ table Balance
 
 	/// Writes the main point in words, from the numbers that are on the page.
 	measure 'The units, in words (Does it add up?)' =
-			VAR items = FILTER(ADDCOLUMNS(VALUES(Units[Unit]), "@v", [Not explained]), [@v] <> BLANK())
+			VAR items = FILTER(ADDCOLUMNS(VALUES(Units[Unit]), "@v", [People for the chosen reason]), [@v] <> BLANK())
 			VAR best = TOPN(1, items, [@v], DESC)
 			VAR name = CONCATENATEX(best, Units[Unit], " and ")
-			VAR total = [Not explained]
-			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the not explained. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " units.")
+			RETURN "The highest is " & name & " with " & FORMAT(MAXX(best, [@v]), "#,0") & "."
 		lineageTag: 7377f412-ca63-5b3a-be5f-eb9009a779b2
 
 	/// Every reason with its sign. All reasons together give the people at the end.
@@ -16,45 +15,50 @@ table Balance
 		formatString: "#,0"
 		lineageTag: 7f6962c9-3836-5816-b505-18c3c2c2c71e
 
-	/// Headcount at the end of the month before.
-	measure 'People at the start' = CALCULATE([People in the balance], Reasons[Kind] = "Headcount")
+	/// Headcount at the end of the month before, for units with people for the chosen reason.
+	measure 'People at the start' = IF([People for the chosen reason] > 0, CALCULATE([People in the balance], ALL(Reasons), Reasons[Kind] = "Headcount") + 0)
 		formatString: "#,0"
 		lineageTag: 7e6e63e9-2301-5767-966f-b19552171c69
 
-	/// Headcount at the end of the month. It is the start plus every reason.
-	measure 'People at the end' = [People in the balance]
+	/// Headcount at the end of the month, for units with people for the chosen reason. It is the start plus every reason.
+	measure 'People at the end' = IF([People for the chosen reason] > 0, CALCULATE([People in the balance], ALL(Reasons)) + 0)
 		formatString: "#,0"
 		lineageTag: 91dac886-f3b7-564d-bce7-f20309f331f9
 
-	/// People with a joining record that fits the month.
-	measure Joined = CALCULATE([People in the balance], Reasons[Kind] = "Joined") + 0
+	/// People with a joining record that fits the month, for units with people for the chosen reason.
+	measure Joined = IF([People for the chosen reason] > 0, CALCULATE([People in the balance], ALL(Reasons), Reasons[Kind] = "Joined") + 0)
 		formatString: "#,0"
 		lineageTag: 200facdb-b80f-54e0-b56d-53731f8c7a29
 
-	/// People with a leaving record that fits the month.
-	measure Left = 0 - CALCULATE([People in the balance], Reasons[Kind] = "Left")
+	/// People with a leaving record that fits the month, for units with people for the chosen reason.
+	measure Left = IF([People for the chosen reason] > 0, 0 - CALCULATE([People in the balance], ALL(Reasons), Reasons[Kind] = "Left"))
 		formatString: "#,0"
 		lineageTag: af5fb71c-f8ae-5d32-8797-add0ad48dbbb
 
-	/// People who came from another unit, minus people who went to one.
-	measure 'Moved between units' = CALCULATE([People in the balance], Reasons[Kind] = "Moved") + 0
+	/// People who came from another unit, minus people who went to one, for units with people for the chosen reason.
+	measure 'Moved between units' = IF([People for the chosen reason] > 0, CALCULATE([People in the balance], ALL(Reasons), Reasons[Kind] = "Moved") + 0)
 		formatString: "#,0"
 		lineageTag: 62e5b9c6-0134-54fc-a035-2095ffcfc42e
 
 	/// People who are gone, minus people who came, without a record that says why.
-	measure 'Not explained' = 0 - CALCULATE([People in the balance], Reasons[Kind] = "Not explained")
+	measure 'Not explained' = 0 - CALCULATE([People in the balance], ALL(Reasons), Reasons[Kind] = "Not explained")
 		formatString: "#,0"
 		lineageTag: 2aa0ba03-fc3f-5345-b392-e4caab288fba
-
-	/// People without a reason, as a share of the people at the start.
-	measure 'Not explained, in percent' = DIVIDE([Not explained], [People at the start])
-		formatString: "0.0%"
-		lineageTag: c81eb9f9-7c4f-557c-b438-55117c4ce39d
 
 	/// How many people this reason adds or takes away.
 	measure 'People for this reason' = SUM(Balance[People])
 		formatString: "#,0"
 		lineageTag: 847c1651-591a-5c88-9376-81f9c5457eb3
+
+	/// People who came or went for the reason you clicked. Without a click: the people that no record explains.
+	measure 'People for the chosen reason' = VAR n = IF(HASONEVALUE(Reasons[Reason]), ABS([People for this reason]), ABS([Not explained])) RETURN IF(n > 0, n)
+		formatString: "#,0"
+		lineageTag: 231b8904-2475-5dae-99a4-35be9e43afb7
+
+	/// People for the chosen reason, as a share of the people of this unit at the start.
+	measure 'Share of its people at the start' = IF([People for the chosen reason] <= [People at the start], DIVIDE([People for the chosen reason], [People at the start]))
+		formatString: "0.0%"
+		lineageTag: 026a52d3-dede-5b41-aeb5-f3a5064773f9
 
 	/// The month, written as its first day.
 	column Month

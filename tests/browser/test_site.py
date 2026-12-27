@@ -212,6 +212,68 @@ def test_the_dashboard_explains_a_click_and_filters_the_page(visit):
     page.click("text=Clear selection")
 
 
+# What every chart of the open page shows: its words, its shapes and its picture.
+SHOWN = """() => Object.fromEntries([...document.querySelectorAll('.reader [data-visual-id]')].map((e) => [e.dataset.visualId, e.innerText
+  + [...e.querySelectorAll('path, rect, circle')].map((x) => (x.getAttribute('d') ?? '') + (x.getAttribute('width') ?? '')).join() + [...e.querySelectorAll('canvas')].map((c) => c.toDataURL()).join()]))"""
+CLICKABLE = "[...document.querySelectorAll('.reader [data-visual-id]')].filter((e) => e.querySelector('.click-hint')).map((e) => e.dataset.visualId)"
+
+
+@pytest.mark.parametrize("part", range(12))
+def test_a_click_explains_and_never_empties_the_other_charts(visit, part):
+    """One click in every chart of a page. The others follow it or stay the same, and the last sentence of the explanation says which."""
+    page = visit("/report", 1360)
+    page.wait_for_selector(".reader-tabs button", timeout=60_000)
+    page.locator(".reader-tabs button").nth(part).click()
+    page.wait_for_timeout(1800)
+    answered = 0
+    for chart in page.evaluate(CLICKABLE):
+        before = page.evaluate(SHOWN)
+        page.evaluate("(id) => window.dispatchEvent(new CustomEvent('nusabi:example', { detail: id }))", chart)
+        page.wait_for_timeout(1500)
+        if not page.locator(".reader-explain").count():
+            continue  # it answers inside its own picture
+        answered += 1
+        said, after = page.inner_text(".reader-explain"), page.evaluate(SHOWN)
+        empty = [k for k, v in after.items() if "(Blank)" in v or "Nothing to show" in v]
+        assert not empty, f"{chart} empties {empty}"
+        changed = [k for k in before if k != chart and before[k] != after[k]]
+        assert bool(changed) == any(x in said for x in ("this selection only", "mark this selection", "marks this selection", "now follow this selection")), (
+            f"{chart}: {said} Changed: {changed}"
+        )
+        page.get_by_role("button", name="Clear selection").first.click()
+        page.wait_for_timeout(700)
+    assert answered
+
+
+def test_a_month_on_the_line_changes_the_whole_page(visit):
+    page = visit("/report", 1360)
+    head = '[data-visual-id="s_text"] h2'
+    until(page, "(q) => (document.querySelector(q)?.innerText ?? '').includes('Oct 2026')", head, seconds=60)
+    page.wait_for_timeout(1500)
+    box = page.locator('[data-visual-id="s_line"] canvas').first.bounding_box()
+    follows = "([q, m]) => document.querySelector(q).innerText.replace(/\\s+/g, ' ').includes(m)"
+    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.85)  # below the line, not on it
+    until(page, "document.querySelector('.reader-explain h2')?.innerText.trim()")  # the panel opens first, its words follow
+    month = page.inner_text(".reader-explain h2")
+    assert month != "Oct 2026"
+    until(page, follows, [head, f"at the end of {month}."])
+    # The first months have no twelve months before them, and the page says so.
+    page.mouse.click(box["x"] + 62, box["y"] + box["height"] * 0.85)
+    until(page, follows, [head, "Left in twelve months: not known."])
+
+
+def test_the_name_of_a_department_can_be_tapped(visit):
+    page = visit("/report", 390, 844)
+    page.wait_for_selector('[data-visual-id="s_dept"] canvas', timeout=60_000)
+    page.wait_for_timeout(2500)
+    chart = page.locator('[data-visual-id="s_dept"] canvas').first
+    chart.scroll_into_view_if_needed()
+    page.wait_for_timeout(500)
+    box = chart.bounding_box()
+    page.touchscreen.tap(box["x"] + 60, box["y"] + 60)
+    until(page, "document.querySelector('.reader-explain')?.innerText.includes('people')")
+
+
 @pytest.mark.parametrize("width", [1440, 768, 390])
 def test_the_dashboard_stays_still_while_it_loads(visit, width):
     page = visit("/report", width, 1000 if width > 600 else 844)
@@ -232,7 +294,7 @@ def test_an_address_opens_one_part_of_the_dashboard(visit):
     assert "20 of 21 rules are met" in page.inner_text("[role=dialog]")
 
     page = visit("/report?edit=catalog")
-    until(page, "(document.querySelector('[data-testid=\"govern-view\"]')?.innerText ?? '').includes('245 of 245 have a meaning')", seconds=60)
+    until(page, "(document.querySelector('[data-testid=\"govern-view\"]')?.innerText ?? '').includes('248 of 248 have a meaning')", seconds=60)
 
     page = visit('/report?edit=sql&sql=SELECT COUNT(*) AS people FROM "Units"')
     page.wait_for_selector('[data-testid="lab-result"]', timeout=60_000)
@@ -366,7 +428,7 @@ def test_the_server_for_a_team_is_shown_step_by_step(visit):
         explained(page, "#team-said", lambda i=i: steps.nth(i).click())
         until(page, "document.querySelector('#team-pic').complete && document.querySelector('#team-pic').naturalWidth > 1000")
         assert len(page.get_attribute("#team-pic", "alt")) > 25
-    assert "12 of these 17" in page.inner_text("#compared")
+    assert "12 of these 18" in page.inner_text("#compared")
 
 
 def test_a_card_only_claims_to_be_calculated_when_it_is(visit):

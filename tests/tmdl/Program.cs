@@ -8,8 +8,9 @@ var model = TmdlSerializer.DeserializeDatabaseFromFolder(args[0]).Model;
 var result = model.Validate();
 foreach (var e in result.Errors) Console.Error.WriteLine(e.Message);
 var measures = model.Tables.SelectMany(t => t.Measures).ToList();
-// A measure that writes a sentence needs no number format. Every other one does.
-foreach (var m in measures.Where(m => string.IsNullOrWhiteSpace(m.Expression) || string.IsNullOrWhiteSpace(m.FormatString) && !m.Name.Contains(", in words (")))
+// A measure that writes words needs no number format: a sentence, the title of a chart, or the name of the month shown. Every other one does.
+bool Words(string name) => name.Contains(", in words") || name.StartsWith("Title: ") || name.EndsWith(" shown");
+foreach (var m in measures.Where(m => string.IsNullOrWhiteSpace(m.Expression) || string.IsNullOrWhiteSpace(m.FormatString) && !Words(m.Name)))
 {
     Console.Error.WriteLine($"{m.Name} has no expression or no format");
     return 1;

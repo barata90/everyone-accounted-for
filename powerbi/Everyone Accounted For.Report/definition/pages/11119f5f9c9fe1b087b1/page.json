@@ -4,5 +4,52 @@
   "displayName": "Compared with others",
   "displayOption": "FitToWidth",
   "height": 1308,
-  "width": 1440
+  "width": 1440,
+  "visualInteractions": [
+    {
+      "source": "7b7f2ab47dc2317b5783",
+      "target": "e2e8143cfadb40de4e43",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c84a3566fcb049a05def",
+      "target": "e2e8143cfadb40de4e43",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e2e8143cfadb40de4e43",
+      "target": "2b9d94a02fcaff5054d3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7b7f2ab47dc2317b5783",
+      "target": "2b9d94a02fcaff5054d3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c84a3566fcb049a05def",
+      "target": "2b9d94a02fcaff5054d3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e2e8143cfadb40de4e43",
+      "target": "7b7f2ab47dc2317b5783",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e2e8143cfadb40de4e43",
+      "target": "c84a3566fcb049a05def",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c84a3566fcb049a05def",
+      "target": "7b7f2ab47dc2317b5783",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "7b7f2ab47dc2317b5783",
+      "target": "c84a3566fcb049a05def",
+      "type": "HighlightFilter"
+    }
+  ]
 }

@@ -4,5 +4,17 @@
   "displayName": "Question desk",
   "displayOption": "FitToWidth",
   "height": 1580,
-  "width": 1440
+  "width": 1440,
+  "visualInteractions": [
+    {
+      "source": "b9f4a34d221f0c9bc7e0",
+      "target": "0d3b2a876b4fd437943f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b9f4a34d221f0c9bc7e0",
+      "target": "b9c20295b344afc55d99",
+      "type": "HighlightFilter"
+    }
+  ]
 }

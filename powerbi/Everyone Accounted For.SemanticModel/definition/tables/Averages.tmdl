@@ -3,17 +3,17 @@ table Averages
 	lineageTag: e8977d56-0e7d-51be-8108-4af718b0f6b3
 
 	/// Used to hide groups with fewer than ten people.
-	measure 'People with pay shown' = SUM(Averages[Paid people])
+	measure 'People with pay shown' = CALCULATE(SUM(Averages[Paid people]), LASTDATE(Months[Month]))
 		formatString: "#,0"
 		lineageTag: 12735b56-9c26-550a-9969-096280e5e99f
 
 	/// Average of the records that show pay.
-	measure 'Average pay' = IF([People with pay shown] >= 10, DIVIDE(SUM(Averages[Pay amount]), SUM(Averages[Paid people])))
+	measure 'Average pay' = IF([People with pay shown] >= 10, CALCULATE(DIVIDE(SUM(Averages[Pay amount]), SUM(Averages[Paid people])), LASTDATE(Months[Month])))
 		formatString: """$""#,0"
 		lineageTag: 4c27bd96-3bb7-5b4b-82c4-4bc681c48e44
 
 	/// The publisher hides pay for many records. A low share means that the average says little.
-	measure 'Records that show pay' = DIVIDE(SUM(Averages[Paid people]), SUM(Averages[People])) + 0
+	measure 'Records that show pay' = CALCULATE(DIVIDE(SUM(Averages[Paid people]), SUM(Averages[People])), LASTDATE(Months[Month])) + 0
 		formatString: "0%"
 		lineageTag: 91a9b9be-5b18-5bbf-9683-f94cf79782ab
 

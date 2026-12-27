@@ -4,5 +4,32 @@
   "displayName": "Who works here",
   "displayOption": "FitToWidth",
   "height": 2090,
-  "width": 1440
+  "width": 1440,
+  "visualInteractions": [
+    {
+      "source": "b8a54007c4991af91a3a",
+      "target": "1f87d23eb73f88866eda",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1f87d23eb73f88866eda",
+      "target": "b8a54007c4991af91a3a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b8a54007c4991af91a3a",
+      "target": "33492f6b21cb852d3406",
+      "type": "NoFilter"
+    },
+    {
+      "source": "51238d1ecf1ee704c13b",
+      "target": "33492f6b21cb852d3406",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b8a54007c4991af91a3a",
+      "target": "51238d1ecf1ee704c13b",
+      "type": "NoFilter"
+    }
+  ]
 }

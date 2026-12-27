@@ -4,5 +4,12 @@
   "displayName": "Does it add up?",
   "displayOption": "FitToWidth",
   "height": 2260,
-  "width": 1440
+  "width": 1440,
+  "visualInteractions": [
+    {
+      "source": "cf38101720e30a1d2afb",
+      "target": "f5a054614e8fc3035a2c",
+      "type": "NoFilter"
+    }
+  ]
 }

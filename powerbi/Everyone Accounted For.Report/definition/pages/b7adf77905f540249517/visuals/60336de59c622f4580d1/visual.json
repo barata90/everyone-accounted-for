@@ -42,11 +42,11 @@
                       "Entity": "Education"
                     }
                   },
-                  "Property": "People by education"
+                  "Property": "People with this education"
                 }
               },
-              "queryRef": "Education.People by education",
-              "nativeQueryRef": "People by education"
+              "queryRef": "Education.People with this education",
+              "nativeQueryRef": "People with this education"
             }
           ]
         }
@@ -220,8 +220,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Education'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Months"
+                    }
+                  },
+                  "Property": "Title: Education (Who works here)"
                 }
               }
             },

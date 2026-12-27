@@ -4,5 +4,22 @@
   "displayName": "Pay",
   "displayOption": "FitToWidth",
   "height": 1410,
-  "width": 1440
+  "width": 1440,
+  "visualInteractions": [
+    {
+      "source": "7653cd4afacf790764c4",
+      "target": "6a8bd17621717e45592c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6a8bd17621717e45592c",
+      "target": "0244a2fd8ba1b8d29bfd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7653cd4afacf790764c4",
+      "target": "0244a2fd8ba1b8d29bfd",
+      "type": "NoFilter"
+    }
+  ]
 }

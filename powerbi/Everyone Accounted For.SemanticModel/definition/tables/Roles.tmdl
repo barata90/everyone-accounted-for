@@ -3,12 +3,12 @@ table Roles
 	lineageTag: 40d07952-bf2e-5b86-8567-c50cb7e7fd37
 
 	/// People whose record says that they manage others.
-	measure Managers = CALCULATE(SUM(Roles[People]), Roles[Role] = "Managers", Months[Month name] = "Oct 2026")
+	measure Managers = CALCULATE(SUM(Roles[People]), Roles[Role] = "Managers", LASTDATE(Months[Month]))
 		formatString: "#,0"
 		lineageTag: 5179ff50-23fc-500f-9949-ea9d41e9a395
 
 	/// Everybody who is not a manager, divided by the managers.
-	measure 'People per manager' = DIVIDE(CALCULATE(SUM(Roles[People]), Roles[Role] <> "Managers", Months[Month name] = "Oct 2026"), [Managers])
+	measure 'People per manager' = DIVIDE(CALCULATE(SUM(Roles[People]), Roles[Role] <> "Managers", LASTDATE(Months[Month])), [Managers])
 		formatString: "#,0.0"
 		lineageTag: 3e5659db-5d62-56e6-84ba-52a3cf5636af
 

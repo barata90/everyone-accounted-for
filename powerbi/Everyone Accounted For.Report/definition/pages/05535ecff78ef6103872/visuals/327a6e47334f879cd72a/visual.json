@@ -38,11 +38,11 @@
                       "Entity": "History"
                     }
                   },
-                  "Property": "People today"
+                  "Property": "People"
                 }
               },
-              "queryRef": "History.People today",
-              "nativeQueryRef": "People today"
+              "queryRef": "History.People",
+              "nativeQueryRef": "People"
             },
             {
               "field": {

@@ -220,8 +220,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Wrong records by field, Oct 2026'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Months"
+                    }
+                  },
+                  "Property": "Title: Wrong records by field (Data quality)"
                 }
               }
             },
@@ -266,7 +271,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'From the publisher''s own validation. The type of tenure leads, because one of its codes was retired in autumn 2026.'"
+                  "Value": "'From the publisher''s own validation. In Oct 2026 the type of tenure leads, because one of its codes was retired that autumn.'"
                 }
               }
             },
@@ -297,7 +302,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Wrong records by field, Oct 2026. From the publisher''s own validation. The type of tenure leads, because one of its codes was retired in autumn 2026.'"
+                  "Value": "'Wrong records by field. From the publisher''s own validation. In Oct 2026 the type of tenure leads, because one of its codes was retired that autumn.'"
                 }
               }
             }
@@ -306,65 +311,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b75dbb8692aeca4465e5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Months"
-              }
-            },
-            "Property": "Month name"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "Months",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "Month name"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Oct 2026'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User",
-        "isHiddenInViewMode": true,
-        "isLockedInViewMode": true
-      }
-    ]
   }
 }

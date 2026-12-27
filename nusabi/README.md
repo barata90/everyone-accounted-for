@@ -5,7 +5,7 @@
 | File | What it does |
 | --- | --- |
 | [`tables.py`](tables.py) | 24 tables from the results, with small groups put together |
-| [`report.py`](report.py) | 82 formulas, 12 pages, 21 rules for the data and one example of a role. The Power BI project is written from the same file |
+| [`report.py`](report.py) | 85 formulas, 12 pages, 21 rules for the data and one example of a role. The Power BI project is written from the same file |
 | [`meaning.py`](meaning.py) | What every number and every column means. The program stops when a meaning is missing |
 | [`embed.py`](embed.py) | Puts NusaBI and the report into the site, under `/report` |
 | [`team.py`](team.py) | Puts the 24 tables into a PostgreSQL database and writes the settings for the server of NusaBI: the dashboard behind a sign-in, with one role that sees only its own department. The pictures of [NusaBI for a team](https://everyone-accounted-for.vercel.app/nusabi#team) come from it |

@@ -154,8 +154,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'The units, in words'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reasons"
+                    }
+                  },
+                  "Property": "Title: The units, in words (Does it add up?)"
                 }
               }
             },

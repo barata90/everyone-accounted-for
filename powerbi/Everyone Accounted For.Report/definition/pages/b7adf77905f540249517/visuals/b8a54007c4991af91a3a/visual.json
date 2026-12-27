@@ -23,11 +23,11 @@
                       "Entity": "Months"
                     }
                   },
-                  "Property": "Year"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "Months.Year",
-              "nativeQueryRef": "Year",
+              "queryRef": "Months.Month",
+              "nativeQueryRef": "Month",
               "active": true
             }
           ]
@@ -75,7 +75,7 @@
                     "Entity": "Months"
                   }
                 },
-                "Property": "Year"
+                "Property": "Month"
               }
             },
             "direction": "Ascending"

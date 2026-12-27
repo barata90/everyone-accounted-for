@@ -24,7 +24,7 @@ QUESTIONS = [
     {"q": "How old are we, and what will change?", "pic": "nusabi-pyramid.webp", "alt": "People by age group in October 2016 and October 2026", "name": "Two groups by age", "kind": "in",
      "read": "Left is ten years ago, right is today. Compare the bars of one line.", "care": "Groups with fewer than ten people stay hidden. The rule sits in the calculation, so it also holds for tables and exports.", "use": "Use it for workforce planning, and next to the page about retirement."},
     {"q": "I clicked on something. What does it mean?", "pic": "nusabi-click.webp", "alt": "After a click on one reason, a panel explains the number, its share, its rank and the next step", "name": "An explanation after every click", "kind": "miss",
-     "read": "A click on any bar, line, box or table row opens an explanation: the number, its share, its place in the order, and what to do next.", "care": "Fixed rules write the sentences from the numbers on the screen. They cannot invent a number, and they make no forecast.", "use": "Use it when readers have nobody next to them who can explain the chart."},
+     "read": "A click on any bar, line, box or table row opens an explanation: the number, its share, its place in the order, and what to do next. The other charts then show the same month or department.", "care": "Fixed rules write the sentences from the numbers on the screen. They cannot invent a number, and they make no forecast.", "use": "Use it when readers have nobody next to them who can explain the chart."},
 ]  # fmt: skip
 SHOW = ["people", "best", "turnover", "gap_share", "span", "typical", "real", "can_retire", "shown", "late"]
 

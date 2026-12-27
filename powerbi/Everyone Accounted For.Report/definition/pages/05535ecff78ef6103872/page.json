@@ -4,5 +4,17 @@
   "displayName": "Summary",
   "displayOption": "FitToWidth",
   "height": 1852,
-  "width": 1440
+  "width": 1440,
+  "visualInteractions": [
+    {
+      "source": "4002d887c9e0be8ed3c9",
+      "target": "291319c2470f17790260",
+      "type": "NoFilter"
+    },
+    {
+      "source": "327a6e47334f879cd72a",
+      "target": "291319c2470f17790260",
+      "type": "NoFilter"
+    }
+  ]
 }

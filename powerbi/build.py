@@ -5,8 +5,9 @@ The model reads the Parquet files that the site publishes. Open `Everyone Accoun
 
 Some charts of NusaBI do not exist in Power BI. The balance becomes a bar chart of the reasons, the moves become a table, the
 pyramid becomes two bars for each age, the board of checks becomes a coloured matrix, and the automatic reading becomes a measure
-that writes the sentence in DAX. A heading with numbers in it becomes such a measure too, so it follows every filter. The rule that
-hides groups with fewer than ten people is part of the measures, as in NusaBI.
+that writes the sentence in DAX. A heading or a title with numbers in it becomes such a measure too, so it follows every filter. The
+rule that hides groups with fewer than ten people is part of the measures, as in NusaBI. A chart that ignores the clicks on another
+chart does so here as well.
 
 Power BI has no chart for the tests, the drivers, the similar groups and the sliders of NusaBI. The pages that are made of them
 (why people quit, side by side, what if) and two charts about the question desk stay in NusaBI. Their formulas are in the model.
@@ -109,11 +110,29 @@ def live_text(r: Report, text: str) -> str:
     by_name, parts = {m["name"]: m for m in r.measures}, []
     for i, part in enumerate(LIVE.split(text)):
         if i % 2:
-            pattern = format_string(by_name[part]["format"]).replace('"', '""')
-            parts.append(f'FORMAT([{part}], "{pattern}")')
+            shape = by_name[part]["format"]
+            pattern = format_string(shape).replace('"', '""')
+            written = f"[{part}]" if shape["kind"] == "text" else f'FORMAT([{part}], "{pattern}")'
+            parts.append(f'IF(ISBLANK([{part}]), "{shape["blank"]}", {written})' if "blank" in shape else written)
         elif part:
             parts.append('"' + part.replace('"', '""').replace("\n", '" & UNICHAR(10) & "') + '"')
     return " & ".join(parts)
+
+
+def without_numbers(title: str) -> str:
+    """A title without its live parts, for the names and descriptions that cannot change."""
+    return re.sub(r"(,| in|:)? ?" + LIVE.pattern, "", title)
+
+
+def titles(r: Report) -> dict:
+    """The titles that follow the month or the reason of a click, each as a measure that writes the title."""
+    out = {}
+    for page in shared_pages(r):
+        for v in page["visuals"]:
+            if v["type"] != "text" and LIVE.search(v.get("title", "")):
+                first = next(m for m in r.measures if m["name"] == LIVE.search(v["title"])[1])
+                out[v["id"]] = {"name": f"Title: {without_numbers(v['title'])} ({page['name']})", "tableId": first["tableId"], "expression": live_text(r, v["title"])}
+    return out
 
 
 def headings(r: Report) -> dict:
@@ -143,11 +162,11 @@ def readings(r: Report) -> dict:
             start = f'VAR items = FILTER(ADDCOLUMNS(VALUES({column}), "@v", [{m["name"]}]), [@v] <> BLANK())\nVAR best = TOPN(1, items, [@v], DESC)\nVAR name = CONCATENATEX(best, {column}, " and ")\n'
             if m["format"]["kind"] == "percent":
                 rest = f'VAR worst = TOPN(1, items, [@v], ASC)\nRETURN "It runs from " & {show("MINX(items, [@v])")} & " (" & CONCATENATEX(worst, {column}, " and ") & ") to " & {show("MAXX(items, [@v])")} & " (" & name & ")."'
-            elif o.get("overlap"):
+            elif o.get("overlap") or m["id"] == "b_pick":  # inside a unit, people who came and people who went cancel out, so the units do not add up to the total
                 rest = f'RETURN "The highest is " & name & " with " & {show("MAXX(best, [@v])")} & "."'
             else:
                 rest = f'VAR total = [{m["name"]}]\nRETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the {thing}. In total " & {show("total")} & ", over " & COUNTROWS(items) & " {words["many"]}.")'
-            out[v["id"]] = {"name": f"{v['title']} ({page['name']})", "tableId": m["tableId"], "expression": start + rest}
+            out[v["id"]] = {"name": f"{without_numbers(v['title'])} ({page['name']})", "tableId": m["tableId"], "expression": start + rest}
     return out
 
 
@@ -162,20 +181,22 @@ def table_tmdl(r: Report, meta: dict) -> str:
     out = [f"{described(means('table:' + meta['id']), '')}table {quoted(name)}\n\tlineageTag: {guid('table/' + name)}\n"]
     if meta.get("dateTable"):
         out[0] += "\tdataCategory: Time\n"
-    for id_, m in (readings(r) | headings(r)).items():
+    for id_, m in (readings(r) | headings(r) | {f"title/{k}": x for k, x in titles(r).items()}).items():
         if m["tableId"] == meta["id"]:
             body = m["expression"].replace("\n", "\n\t\t\t")
-            out.append(
-                f"\t/// Writes the main point in words, from the numbers that are on the page.\n\tmeasure {quoted(m['name'])} =\n\t\t\t{body}\n\t\tlineageTag: {guid('reading/' + id_)}\n"
+            about = (
+                "The title of a chart. It follows the month or the reason that is clicked."
+                if id_.startswith("title/")
+                else "Writes the main point in words, from the numbers that are on the page."
             )
+            out.append(f"\t/// {about}\n\tmeasure {quoted(m['name'])} =\n\t\t\t{body}\n\t\tlineageTag: {guid('reading/' + id_)}\n")
     for m in r.measures:
         if m["tableId"] == meta["id"]:
             pattern = format_string(m["format"]).replace('"', '""')
+            shape = "" if m["format"]["kind"] == "text" else f'\t\tformatString: "{pattern}"\n'
             rule = m.get("smallest")
             formula = f"IF([{next(x['name'] for x in r.measures if x['id'] == rule['of'])}] >= {rule['min']}, {m['expression']})" if rule else m["expression"]
-            out.append(
-                f'{described(m.get("description", ""), chr(9))}\tmeasure {quoted(m["name"])} = {formula}\n\t\tformatString: "{pattern}"\n\t\tlineageTag: {guid("measure/" + m["id"])}\n'
-            )
+            out.append(f"{described(m.get('description', ''), chr(9))}\tmeasure {quoted(m['name'])} = {formula}\n{shape}\t\tlineageTag: {guid('measure/' + m['id'])}\n")
     for c in meta["columns"]:
         lines = [f"\tcolumn {quoted(c['name'])}", f"\t\tdataType: {TYPES[c['dataType']]}"]
         if c["name"] in hidden:
@@ -267,6 +288,7 @@ class Pages:
         self.types = {(t["id"], c["name"]): c["dataType"] for t in r.tables() for c in t["columns"]}
         self.pages = shared_pages(r)
         self.said = {k: (self.names[m["tableId"]], m["name"]) for k, m in (readings(r) | headings(r)).items()}
+        self.titles = {k: (self.names[m["tableId"]], m["name"]) for k, m in titles(r).items()}
 
     def field(self, f: dict) -> tuple[dict, str]:
         if f["kind"] == "aggregate":
@@ -422,8 +444,11 @@ class Pages:
         body = self.chart(v)
         container = {"background": [props(show=False)], "border": [props(show=False)]}
         if v["type"] != "text":
-            title = v.get("title", "")
-            container["title"] = [props(show=True, text=title, fontSize=12, fontColor=color(INK), bold=True)]
+            title, shown = without_numbers(v.get("title", "")), lit(v.get("title", ""))
+            if v["id"] in self.titles:
+                entity, name = self.titles[v["id"]]
+                shown = {"expr": {"Measure": {"Expression": {"SourceRef": {"Entity": entity}}, "Property": name}}}
+            container["title"] = [props(show=True, text=shown, fontSize=12, fontColor=color(INK), bold=True)]
             if o.get("subtitle"):
                 container["subTitle"] = [props(show=True, text=o["subtitle"], fontSize=10, fontColor=color(GREY))]
             container["general"] = [props(altText=". ".join(x for x in (title or v["id"], o.get("subtitle", "")) if x))]
@@ -475,6 +500,7 @@ def write_report(r: Report, folder: Path) -> None:
                 "useStylableVisualContainerHeader": True,
                 "exportDataMode": "AllowSummarized",
                 "defaultDrillFilterOtherVisuals": True,
+                "defaultFilterActionIsDataFilter": True,  # a click filters the other charts, as in NusaBI
                 "useEnhancedTooltips": True,
             },
         },
@@ -505,6 +531,17 @@ def write_report(r: Report, folder: Path) -> None:
     )
     for p in book.pages:
         here = d / "pages" / short(p["id"])
+        there = {v["id"] for v in p["visuals"]}
+        pair = lambda source, target, what: {"source": short(f"{p['id']}/{source}"), "target": short(f"{p['id']}/{target}"), "type": what}  # noqa: B023, E731
+        clicked = [v["id"] for v in p["visuals"] if v["type"] not in ("text", "reading", "card", "kpi", "slicer")]
+        special = [pair(other, v["id"], "NoFilter") for v in p["visuals"] for other in v["options"].get("ignores", []) if other in there]
+        special += [
+            pair(other, v["id"], "HighlightFilter")
+            for v in p["visuals"]
+            if v["options"].get("follow") == "mark"
+            for other in clicked
+            if other != v["id"] and other not in v["options"].get("ignores", [])
+        ]
         height = max(v["layout"]["y"] + v["layout"]["h"] for v in p["visuals"]) * 34 + 16
         write_json(
             here / "page.json",
@@ -515,7 +552,8 @@ def write_report(r: Report, folder: Path) -> None:
                 "displayOption": "FitToWidth",
                 "height": height,
                 "width": 1440,
-            },
+            }
+            | ({"visualInteractions": special} if special else {}),
         )
         for i, v in enumerate(p["visuals"]):
             write_json(here / "visuals" / short(f"{p['id']}/{v['id']}") / "visual.json", book.visual(p["id"], v, i))

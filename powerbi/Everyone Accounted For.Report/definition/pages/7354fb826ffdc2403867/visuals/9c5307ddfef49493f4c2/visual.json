@@ -42,11 +42,11 @@
                       "Entity": "Months"
                     }
                   },
-                  "Property": "Difference, in percent of people"
+                  "Property": "Difference as a share of people"
                 }
               },
-              "queryRef": "Months.Difference, in percent of people",
-              "nativeQueryRef": "Difference, in percent of people"
+              "queryRef": "Months.Difference as a share of people",
+              "nativeQueryRef": "Difference as a share of people"
             }
           ]
         }

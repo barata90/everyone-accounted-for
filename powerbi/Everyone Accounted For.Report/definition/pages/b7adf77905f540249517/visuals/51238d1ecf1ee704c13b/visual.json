@@ -66,11 +66,11 @@
                       "Entity": "Jobs"
                     }
                   },
-                  "Property": "Ten years before"
+                  "Property": "People in this job ten years before"
                 }
               },
-              "queryRef": "Jobs.Ten years before",
-              "nativeQueryRef": "Ten years before"
+              "queryRef": "Jobs.People in this job ten years before",
+              "nativeQueryRef": "People in this job ten years before"
             },
             {
               "field": {

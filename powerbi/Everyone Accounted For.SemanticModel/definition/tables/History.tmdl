@@ -13,12 +13,12 @@ table History
 
 	/// Writes the main point in words, from the numbers that are on the page.
 	measure 'Heading, in words (Summary)' =
-			FORMAT([People today], "#,0") & " people. In twelve months " & FORMAT([People who left in 12 months], "#,0") & " left and " & FORMAT([People who joined in 12 months], "#,0") & " joined."
+			FORMAT([People], "#,0") & " people at the end of " & [Month shown] & ". Left in twelve months: " & IF(ISBLANK([People who left in 12 months]), "not known", FORMAT([People who left in 12 months], "#,0")) & ". Joined: " & IF(ISBLANK([People who joined in 12 months]), "not known", FORMAT([People who joined in 12 months], "#,0")) & "."
 		lineageTag: 9c165c74-919d-5176-8b9c-e2ec327d269a
 
 	/// Writes the main point in words, from the numbers that are on the page.
 	measure 'Heading, in words (Joined and left)' =
-			"Turnover is " & FORMAT([Turnover in 12 months], "0.0%") & " in twelve months"
+			"Turnover is " & IF(ISBLANK([Turnover in 12 months]), "not known", FORMAT([Turnover in 12 months], "0.0%")) & " in the twelve months to " & [Month shown]
 		lineageTag: 516a4b2c-ba6f-50bf-8d68-e42fda064103
 
 	/// Employees in the file on the last day of the last month you chose.
@@ -32,12 +32,12 @@ table History
 		lineageTag: d0974318-9c61-5650-acac-08cdf4c71d62
 
 	/// Employees twelve months earlier.
-	measure 'People a year before' = CALCULATE(SUM(History[People]), Months[Month name] = "Oct 2025")
+	measure 'People a year before' = CALCULATE(SUM(History[People]), SAMEPERIODLASTYEAR(LASTDATE(Months[Month])))
 		formatString: "#,0"
 		lineageTag: 79307097-8080-5437-8a3e-b00b550d69a0
 
-	/// People today, minus people a year before.
-	measure 'Change in a year' = [People today] - [People a year before]
+	/// People at the end of the month, minus people a year before.
+	measure 'Change in a year' = IF(ISBLANK([People a year before]), BLANK(), [People] - [People a year before])
 		formatString: "#,0"
 		lineageTag: ece27513-d61a-5c46-a1d0-1b96ab0b2f29
 
@@ -66,18 +66,18 @@ table History
 		formatString: "0.0%"
 		lineageTag: 1c216a1c-4c94-59f7-8dcc-a75caab3e54b
 
-	/// People who left in the last twelve months, divided by the average number of people.
-	measure 'Turnover in 12 months' = CALCULATE(DIVIDE(SUM(History[Left year]), SUM(History[Average year])), Months[Month name] = "Oct 2026")
+	/// People who left in the twelve months up to the last month of your selection, divided by the average number of people.
+	measure 'Turnover in 12 months' = [Turnover]
 		formatString: "0.0%"
 		lineageTag: 0584e4e8-0738-53bd-803a-57945558253a
 
-	/// Joining records of the last twelve months.
-	measure 'People who joined in 12 months' = CALCULATE(SUM(History[Joined year]), Months[Month name] = "Oct 2026")
+	/// Joining records of the twelve months up to the last month of your selection.
+	measure 'People who joined in 12 months' = CALCULATE(SUM(History[Joined year]), LASTDATE(Months[Month]))
 		formatString: "#,0"
 		lineageTag: 0d4a8556-d6ae-51e2-9166-88d5f43a86e2
 
-	/// Leaving records of the last twelve months. Moves to another agency count as leaving.
-	measure 'People who left in 12 months' = CALCULATE(SUM(History[Left year]), Months[Month name] = "Oct 2026")
+	/// Leaving records of the twelve months up to the last month of your selection. Moves to another agency count as leaving.
+	measure 'People who left in 12 months' = CALCULATE(SUM(History[Left year]), LASTDATE(Months[Month]))
 		formatString: "#,0"
 		lineageTag: e12eb7a8-c357-545e-9e9a-be5a1c69b75a
 

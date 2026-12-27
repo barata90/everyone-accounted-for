@@ -48,7 +48,7 @@ def user_guide():
     p.steps(
         [
             "Click your department in any chart, or choose it in the list at the top of the page.",
-            "All charts of the page now show only this department.",
+            "The other charts now show only this department. A line at the bottom of the page says how many of them changed.",
             "Choose Clear selection to see everybody again.",
         ]
     )

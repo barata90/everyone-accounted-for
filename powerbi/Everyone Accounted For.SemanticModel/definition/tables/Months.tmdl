@@ -2,6 +2,40 @@
 table Months
 	lineageTag: 50ee1469-6401-54f7-b261-256a3f93f256
 
+	/// The title of a chart. It follows the month or the reason that is clicked.
+	measure 'Title: The fields, in words (Data quality)' =
+			"The fields in " & [Month shown] & ", in words"
+		lineageTag: c95744a8-70a4-519a-b417-70b557d95bba
+
+	/// The title of a chart. It follows the month or the reason that is clicked.
+	measure 'Title: Wrong records by field (Data quality)' =
+			"Wrong records by field, " & [Month shown]
+		lineageTag: 1bd0dcde-14d0-5e18-b372-29e681bfcd46
+
+	/// The title of a chart. It follows the month or the reason that is clicked.
+	measure 'Title: Years of service (Who works here)' =
+			"Years of service, " & [Month shown]
+		lineageTag: 72ac592d-e69d-5ae8-bf53-10bbb367f942
+
+	/// The title of a chart. It follows the month or the reason that is clicked.
+	measure 'Title: Education (Who works here)' =
+			"Education, " & [Month shown]
+		lineageTag: 48301dba-a281-5434-a568-cabe755a8330
+
+	/// The title of a chart. It follows the month or the reason that is clicked.
+	measure 'Title: The pay table (Pay)' =
+			"The pay table, " & [Month shown]
+		lineageTag: d7f702d2-852b-511f-ab52-c3db484c6ec5
+
+	/// The title of a chart. It follows the month or the reason that is clicked.
+	measure 'Title: Average pay by department, and how many records show it (Pay)' =
+			"Average pay by department, " & [Month shown] & ", and how many records show it"
+		lineageTag: 97bf7c0c-f63d-5eeb-a95b-c6c1acc32040
+
+	/// The last month of your selection, in words.
+	measure 'Month shown' = CALCULATE(SELECTEDVALUE(Months[Month name]), LASTDATE(Months[Month]))
+		lineageTag: 135644a7-494b-59a0-b29d-7665efc646ee
+
 	/// Reported people, plus the ones who were missing and came back within three months, minus the ones counted twice.
 	measure 'Best estimate' = CALCULATE(SUM(Months[Best people]), LASTDATE(Months[Month]))
 		formatString: "#,0"
@@ -18,7 +52,7 @@ table Months
 		lineageTag: 539b7413-5be3-5c94-8d0d-8aa3d4c8089e
 
 	/// People that no record explains, as a share of all reported people.
-	measure 'Difference, in percent of people' = DIVIDE([Not explained by records], [Reported people])
+	measure 'Difference as a share of people' = DIVIDE([Not explained by records], [Reported people])
 		formatString: "0.00%"
 		lineageTag: 39ba3ee0-fd06-5864-b2af-3904402f79e2
 

@@ -37,6 +37,7 @@
     "useStylableVisualContainerHeader": true,
     "exportDataMode": "AllowSummarized",
     "defaultDrillFilterOtherVisuals": true,
+    "defaultFilterActionIsDataFilter": true,
     "useEnhancedTooltips": true
   }
 }

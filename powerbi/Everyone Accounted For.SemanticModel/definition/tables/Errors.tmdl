@@ -17,7 +17,7 @@ table Errors
 		lineageTag: 78ec7e27-0461-5501-ba8c-29297594ead4
 
 	/// Records that the publisher itself marked as wrong.
-	measure 'Wrong records' = SUM(Errors[Wrong records])
+	measure 'Wrong records' = CALCULATE(SUM(Errors[Wrong records]), LASTDATE(Months[Month]))
 		formatString: "#,0"
 		lineageTag: ac57aaac-4a0c-5870-8a6c-97fdaa8d637c
 

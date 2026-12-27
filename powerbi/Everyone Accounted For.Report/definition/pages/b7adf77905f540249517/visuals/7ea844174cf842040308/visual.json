@@ -42,11 +42,11 @@
                       "Entity": "Service"
                     }
                   },
-                  "Property": "People by years of service"
+                  "Property": "People with this service"
                 }
               },
-              "queryRef": "Service.People by years of service",
-              "nativeQueryRef": "People by years of service"
+              "queryRef": "Service.People with this service",
+              "nativeQueryRef": "People with this service"
             }
           ]
         }
@@ -220,8 +220,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Years of service'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Months"
+                    }
+                  },
+                  "Property": "Title: Years of service (Who works here)"
                 }
               }
             },

@@ -2,8 +2,8 @@
 table Service
 	lineageTag: a65af1b2-69ae-5755-9d2d-fd1c70416554
 
-	/// People with this many years of service in the latest month.
-	measure 'People by years of service' = CALCULATE(SUM(Service[People]), Months[Month name] = "Oct 2026")
+	/// People with this many years of service in the last month of your selection.
+	measure 'People with this service' = CALCULATE(SUM(Service[People]), LASTDATE(Months[Month]))
 		formatString: "#,0"
 		lineageTag: 8cc10fed-ed47-5ece-a35e-b9e0e07ea76b
 

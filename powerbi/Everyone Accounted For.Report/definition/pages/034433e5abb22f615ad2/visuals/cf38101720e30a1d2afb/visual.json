@@ -52,11 +52,11 @@
                       "Entity": "Balance"
                     }
                   },
-                  "Property": "Not explained"
+                  "Property": "People for the chosen reason"
                 }
               },
-              "queryRef": "Balance.Not explained",
-              "nativeQueryRef": "Not explained"
+              "queryRef": "Balance.People for the chosen reason",
+              "nativeQueryRef": "People for the chosen reason"
             },
             {
               "field": {
@@ -66,11 +66,11 @@
                       "Entity": "Balance"
                     }
                   },
-                  "Property": "Not explained, in percent"
+                  "Property": "Share of its people at the start"
                 }
               },
-              "queryRef": "Balance.Not explained, in percent",
-              "nativeQueryRef": "Not explained, in percent"
+              "queryRef": "Balance.Share of its people at the start",
+              "nativeQueryRef": "Share of its people at the start"
             },
             {
               "field": {
@@ -155,7 +155,7 @@
                     "Entity": "Balance"
                   }
                 },
-                "Property": "Not explained"
+                "Property": "People for the chosen reason"
               }
             },
             "direction": "Descending"
@@ -231,8 +231,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Units with the most people that no record explains'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reasons"
+                    }
+                  },
+                  "Property": "Title: The units with the most people (Does it add up?)"
                 }
               }
             },
@@ -277,7 +282,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Units with at least 10 people. Smaller ones are put together.'"
+                  "Value": "'Click a reason in the first chart, and this table shows the units behind it. Units with at least 10 people. Smaller ones are put together.'"
                 }
               }
             },
@@ -308,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Units with the most people that no record explains. Units with at least 10 people. Smaller ones are put together.'"
+                  "Value": "'The units with the most people. Click a reason in the first chart, and this table shows the units behind it. Units with at least 10 people. Smaller ones are put together.'"
                 }
               }
             }

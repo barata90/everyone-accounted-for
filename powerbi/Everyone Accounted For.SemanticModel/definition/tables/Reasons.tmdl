@@ -2,6 +2,20 @@
 table Reasons
 	lineageTag: 0fac6be8-3a57-5a16-bca7-87d771735804
 
+	/// The title of a chart. It follows the month or the reason that is clicked.
+	measure 'Title: The units, in words (Does it add up?)' =
+			"The units, in words: " & [Reason shown]
+		lineageTag: e5f03862-3f4a-54cf-af4e-0030bc8bed42
+
+	/// The title of a chart. It follows the month or the reason that is clicked.
+	measure 'Title: The units with the most people (Does it add up?)' =
+			"The units with the most people: " & [Reason shown]
+		lineageTag: 5d70fa0f-81fb-5548-82fe-0869a67449e0
+
+	/// The reason you clicked, in words. Without a click: not explained.
+	measure 'Reason shown' = SELECTEDVALUE(Reasons[Reason], "Not explained")
+		lineageTag: f0b1ff5b-5729-5575-92ff-260a80814ac9
+
 	/// Why a headcount can change.
 	column Reason
 		dataType: string

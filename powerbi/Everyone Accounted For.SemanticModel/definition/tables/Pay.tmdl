@@ -3,7 +3,7 @@ table Pay
 	lineageTag: 62c7815c-9954-5e54-b15f-1da74843971d
 
 	/// Writes the main point in words, from the numbers that are on the page.
-	measure 'The grades, in words (Pay)' =
+	measure 'The grades in Oct 2026, in words (Pay)' =
 			VAR items = FILTER(ADDCOLUMNS(VALUES(Pay[Grade]), "@v", [Typical pay]), [@v] <> BLANK())
 			VAR best = TOPN(1, items, [@v], DESC)
 			VAR name = CONCATENATEX(best, Pay[Grade], " and ")
@@ -11,12 +11,12 @@ table Pay
 		lineageTag: 8f95019b-5ad8-52b6-a96e-fa50be87e13e
 
 	/// Used to hide groups with fewer than ten people.
-	measure 'People with pay shown, by grade' = SUM(Pay[Paid people])
+	measure 'People with pay shown, by grade' = CALCULATE(SUM(Pay[Paid people]), LASTDATE(Months[Month]))
 		formatString: "#,0"
 		lineageTag: 910cd440-fa4b-564d-8b04-5a3ca181cb8c
 
 	/// Half of the people in this grade earn more, half earn less. A year of full-time work, before bonuses.
-	measure 'Typical pay' = IF([People with pay shown, by grade] >= 10, AVERAGE(Pay[Typical amount]))
+	measure 'Typical pay' = IF([People with pay shown, by grade] >= 10, CALCULATE(AVERAGE(Pay[Typical amount]), LASTDATE(Months[Month])))
 		formatString: """$""#,0"
 		lineageTag: d653e2f4-7d34-590d-a1de-0ab51a59c643
 
@@ -26,12 +26,12 @@ table Pay
 		lineageTag: bc635c7e-f919-5d42-aa39-fbf43492de15
 
 	/// The pay that one in ten people of this grade does not reach.
-	measure 'One in ten earns less than' = IF([People with pay shown, by grade] >= 10, AVERAGE(Pay[Low amount]))
+	measure 'One in ten earns less than' = IF([People with pay shown, by grade] >= 10, CALCULATE(AVERAGE(Pay[Low amount]), LASTDATE(Months[Month])))
 		formatString: """$""#,0"
 		lineageTag: 18acfbc4-94fb-5112-add7-08a3fecd93ad
 
 	/// The pay that one in ten people of this grade earns or passes.
-	measure 'One in ten earns more than' = IF([People with pay shown, by grade] >= 10, AVERAGE(Pay[High amount]))
+	measure 'One in ten earns more than' = IF([People with pay shown, by grade] >= 10, CALCULATE(AVERAGE(Pay[High amount]), LASTDATE(Months[Month])))
 		formatString: """$""#,0"
 		lineageTag: a90c4232-4884-55af-9aa1-361701e4d114
 
