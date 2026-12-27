@@ -46,7 +46,7 @@ I had no paid system for this project. The page [Workday, Power Platform, Salesf
 
 ## Small groups stay hidden
 
-No page and no file shows a count between one and nine people. Small numbers are put together, so that the sum stays right and nobody can work out a single group. The rule is one short file, [`people/privacy.py`](people/privacy.py), and tests look for exceptions in every table.
+No page and no file shows a group of fewer than ten people. Small numbers go into one common line, so that the sum stays right and nobody can work out a single group. The rule is one short file, [`people/privacy.py`](people/privacy.py), and tests look for exceptions in every table.
 
 ## How it is made
 

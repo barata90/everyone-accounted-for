@@ -61,7 +61,7 @@ def write():
         months
     } months: start, plus everybody who came, minus everybody who went, gives the end.</li><li>My totals match {o["equal"]} of {
         o["compared"]
-    } figures that the publisher shows with the same definition.</li><li>No file and no page holds a count between one and nine people.</li><li>{
+    } figures that the publisher shows with the same definition.</li><li>No page and no file shows a group of fewer than ten people. Small numbers go into one common line.</li><li>{
         flow_tests()
     } tests follow the flows, and Microsoft's own library reads the Power BI model with its {k["measures"]} measures.</li><li>A program runs all of this again with every change: {
         code(".github/workflows/checks.yml", "the list of checks")
