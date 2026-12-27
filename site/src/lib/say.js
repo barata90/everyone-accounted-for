@@ -6,6 +6,8 @@ export const one = (v) => f1.format(v);
 export const sign = (v) => (v > 0 ? `+${n(v)}` : v < 0 ? `−${n(-v)}` : '0');
 export const pct = (v, d = 0) => (v > 0 && v < 0.005 && d === 0 ? 'less than 1%' : `${(v * 100).toFixed(d)}%`);
 export const many = (v, word, words = `${word}s`) => `${n(v)} ${v === 1 ? word : words}`;
+/** A count that the files keep back, because fewer than ten people stand behind it. */
+export const few = (v) => (v === null || v === undefined ? 'fewer than 10' : n(v));
 export const people = (v) => many(v, 'person', 'people');
 export const usd = (v) => `$${n(v)}`;
 export const hours = (h) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} minutes` : h < 48 ? `${one(h)} hours` : `${one(h / 24)} days`);

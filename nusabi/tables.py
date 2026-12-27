@@ -248,7 +248,7 @@ class Tables:
         f["Waited for the requester"] = f.waited.map({True: "Yes", False: "No"})
         f["In time"] = f.late.map({True: "Late", False: "In time"})
         f["Hours to solve"] = f.took.round(1)
-        return f[["Day", "Team", "Category", "Priority", "Handed over", "Handed over order", "Waited for the requester", "In time", "Hours to solve"]].sort_values(["Day", "Team"])
+        return f[["Day", "Team", "Category", "Priority", "Handed over", "Handed over order", "Waited for the requester", "In time", "Hours to solve"]].sort_values(["Day", "Team", "Category", "Priority", "Hours to solve"])
 
     def errors(self) -> pd.DataFrame:
         f = self.db.execute(

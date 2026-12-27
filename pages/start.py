@@ -11,7 +11,7 @@ def write():
     first = changes["accessions"]
     drops = sorted(1 - r[2] / r[1] for r in first)
     left_by = {ag: dict(rows) for ag, rows in f["left"].items()}
-    army, air = left_by["AR"], left_by["AF"]
+    army, air = ({ym: "fewer than 10" if v is None else v for ym, v in left_by[ag].items()} for ag in ("AR", "AF"))
     big = f["twice"]["units"][0]
     groups = [("left", "Left"), ("last_day", "Left on the last day of August"), ("missing", "Missing here, back in October"), ("gone", "Gone without a record")]
     crowd = "".join(f'<button type="button" data-k="{k}" aria-pressed="false"><b>{n(v)}</b><span>{t}</span></button>' for (k, t), v in zip(groups, s["total"], strict=False))

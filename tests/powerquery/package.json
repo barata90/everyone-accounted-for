@@ -1,0 +1,6 @@
+{
+  "name": "read-the-power-query",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@microsoft/powerquery-parser": "^6.1.0" }
+}

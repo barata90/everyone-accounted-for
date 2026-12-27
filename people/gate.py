@@ -43,7 +43,7 @@ def describe(found: dict, name) -> str:
         case "emptied":
             return f"{n} people are gone from {len(detail)} units without a record: {units(detail, name)}."
         case "records":
-            return "Very few leaving records: " + ", ".join(f"{AGENCY[d[0]]} {d[2]:,} instead of about {d[1]:,}" for d in detail) + "."
+            return "Very few leaving records: " + ", ".join(f"{AGENCY[d[0]]} {'fewer than 10' if d[2] < 10 else f'{d[2]:,}'} instead of about {d[1]:,}" for d in detail) + "."
         case "twice":
             return f"About {n} records are repeated: {units(detail, name)}."
         case "codes":

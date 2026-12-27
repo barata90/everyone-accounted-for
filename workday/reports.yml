@@ -34,6 +34,7 @@ reports:
     drill_down: [Staffing event, Worker]
     domain: "Worker Data: Headcount Reports"
     schedule: Second working day of the month, before anything is sent
+    note: "If the tenant has no field Transfer Out Count, count the staffing events in which a worker leaves the organization of the row with a calculated field."
     here: The page "Headcount check"
   - name: Turnover Rate, 12 Months
     question: How many of every 100 people left, and how many of them chose to?
@@ -107,7 +108,7 @@ reports:
     prompts: [Effective Date, Organization, Currency]
     filters: ["Filter on aggregations: Count is at least 10"]
     drill_down: [Job Family, Location]
-    domain: "Worker Data: Compensation"
+    domain: "Worker Data: Compensation by Organization"
     schedule: Before each pay review
     here: Middle pay by grade, for groups of 10 or more
   - name: Performance Ratings by Unit
@@ -121,7 +122,7 @@ reports:
     prompts: [Review Period, Organization]
     filters: ["Filter on aggregations: Count is at least 10"]
     drill_down: [Management Level, Job Family]
-    domain: "Worker Data: Performance"
+    domain: "Worker Data: Performance Reviews"
     schedule: After each review period
     here: The publisher's rating table for each department
   - name: Records to Correct

@@ -4,7 +4,7 @@ import FOUND from '../public/data/findings.json';
 import CHANGES from '../public/data/changes.json';
 import START from '../public/data/start.json';
 import { bars, C, onResize } from './lib/draw.js';
-import { $, $$, answer, before, calm, month, n, pct, people, short } from './lib/say.js';
+import { $, $$, answer, before, calm, few, month, n, pct, people, short } from './lib/say.js';
 
 const box = $('#crowd');
 const canvas = $('canvas', box);
@@ -100,7 +100,7 @@ const TELL = {
   left: () => [`${people(total[0])} left in ${now}, and a leaving record says so.`, 'This is how it should be: one person less, one record that explains it.'],
   last_day: () => [`${people(total[1])} had their last day on the last day of ${last}.`, `Their leaving record belongs to ${last}, but they were still in that month's file. A report that only compares two files counts them one month late.`],
   missing: () => [`${people(total[2])} are not in the ${now} file, have no leaving record, and are back in ${next}.`, 'They were most likely employees all along. The Army and other defense offices sent an incomplete file, and the publisher confirms that about 10,000 Army records are missing.'],
-  gone: () => [`${people(total[3])} are gone, and no record says why.`, `The Army sent 9 leaving records for the whole month. About 1,900 is normal. So most of these people may have left, but nobody can prove it from the data yet.`],
+  gone: () => [`${people(total[3])} are gone, and no record says why.`, `The Army sent fewer than 10 leaving records for the whole month. About 1,900 is normal. So most of these people may have left, but nobody can prove it from the data yet.`],
 };
 const TODO = {
   left: 'Nothing to do. Publish this part.',
@@ -135,8 +135,8 @@ const usual = { AR: 1862 };
 const CHARTS = [
   { items: () => FOUND.twice.units.flatMap(([u, extra, [may, june, july]]) => [{ label: `${u}, May`, v: may, u, extra, june: false }, { label: `${u}, June`, v: june, u, extra, june: true, color: C.miss }, { label: `${u}, July`, v: july, u, extra, june: false }]),
     say: (d) => (d.june ? `${d.u}: ${n(d.v)} records in June. ${n(d.extra)} of them repeat another record in all ${FOUND.fields} fields.` : `${d.u}: ${people(d.v)}. This is the normal size of the unit.`) },
-  { items: () => FOUND.left.AR.map(([ym, v]) => ({ label: short(ym), v, ym, color: v < 0.3 * usual.AR ? C.miss : C.stay })),
-    say: (d) => (d.v < 0.3 * usual.AR ? `${month(d.ym)}: ${n(d.v)} leaving records for the Army. That is ${pct(d.v / usual.AR)} of a usual month.` : `${month(d.ym)}: ${n(d.v)} leaving records for the Army.${d.ym === '202509' ? ' Many people had agreed to leave on 30 September 2025.' : ''}`) },
+  { items: () => FOUND.left.AR.map(([ym, v]) => ({ label: short(ym), v: v ?? 0, kept: v, ym, color: v < 0.3 * usual.AR ? C.miss : C.stay })),
+    say: (d) => (d.v < 0.3 * usual.AR ? `${month(d.ym)}: ${few(d.kept)} leaving records for the Army. That is ${pct(Math.max(d.v, 9) / usual.AR)} of a usual month.` : `${month(d.ym)}: ${n(d.v)} leaving records for the Army.${d.ym === '202509' ? ' Many people had agreed to leave on 30 September 2025.' : ''}`) },
   { items: () => Object.entries(FOUND.tenure).flatMap(([ym, t]) => [{ label: `${short(ym)}, code 3`, v: t.three, ym, old: true, color: C.stay }, { label: `${short(ym)}, not valid`, v: t.invalid, ym, color: C.miss }]),
     say: (d) => (d.old ? `${month(d.ym)}: ${people(d.v)} with code 3, for limited appointments.` : `${month(d.ym)}: ${people(d.v)} marked as not valid.${d.v > 60000 ? ' Almost exactly the number that had code 3 before.' : ''}`) },
   { items: () => CHANGES.accessions.flatMap(([ym, a, b, v]) => [{ label: `${short(ym)}, first number`, v: a, a, b, ym, v0: v, color: C.stay }, { label: `${short(ym)}, today`, v: b, a, b, ym, v0: v, now: true, color: C.in }]),
@@ -147,7 +147,7 @@ function open(i) {
   const c = CHARTS[i];
   const host = $(`#find${i} .mini`);
   const items = c.items();
-  const paint = () => bars($('.mini-chart', host), items, { picked: drawn[i], fmt: n, labelShare: 0.44, pick: (k) => { drawn[i] = k; $('.mini-said', host).textContent = c.say(items[k]); paint(); } });
+  const paint = () => bars($('.mini-chart', host), items, { picked: drawn[i], fmt: (v, d) => (d.kept === null ? 'under 10' : n(v)), labelShare: 0.44, pick: (k) => { drawn[i] = k; $('.mini-said', host).textContent = c.say(items[k]); paint(); } });
   if (drawn[i] === null) { drawn[i] = i === 1 ? items.length - 3 : i === 3 ? 4 : 1; $('.mini-said', host).textContent = c.say(items[drawn[i]]); }
   paint();
 }

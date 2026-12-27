@@ -3,7 +3,7 @@ __pycache__/
 .venv/
 /raw/
 /work/
-site/node_modules/
+node_modules/
 site/public/js/
 site/public/duckdb/
 .pytest_cache/

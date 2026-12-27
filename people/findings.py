@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import duckdb
 
+from .names import nice
 from .paths import WORK
+from .privacy import or_few
 from .results import save
 from .source import newest
 
@@ -25,8 +27,8 @@ def run(say=print) -> dict:
     out = {
         "date": "2026-12-27",
         "fields": fields,
-        "twice": {"people": sum(n for _, n in twice), "units": [[names[u].title(), n, sizes[u]] for u, n in twice]},
-        "left": {ag: [[ym, n] for ym, a, n in left if a == ag] for ag in ("AR", "AF")},
+        "twice": {"people": sum(n for _, n in twice), "units": [[nice(names[u], u), n, sizes[u]] for u, n in twice]},
+        "left": {ag: [[ym, or_few(n)] for ym, a, n in left if a == ag] for ag in ("AR", "AF")},
         "tenure": {m: {"three": t.get("3", 0), "invalid": t.get("*", 0)} for m, t in tenure.items()},
     }
     save("findings", out)

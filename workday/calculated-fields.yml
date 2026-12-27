@@ -1,17 +1,17 @@
 # Fifteen calculated fields. "test" is a case that must come out as written before the field may be used.
 fields:
-  - { name: Opening Headcount, on: Trended Worker, function: Lookup Prior Value, setup: "Ending Headcount of the period before", test: "Ending 1,020 in August gives Opening 1,020 in September" }
-  - { name: Average Headcount, on: Trended Worker, function: Arithmetic Calculation, setup: "(Opening Headcount + Ending Headcount) / 2", test: "1,000 and 1,020 give 1,010" }
-  - { name: Turnover Rate, on: Trended Worker, function: Arithmetic Calculation, setup: "Termination Count / Average Headcount", test: "12 leavers and 1,000 people give 1.2%" }
-  - { name: Unexplained, on: Trended Worker, function: Arithmetic Calculation, setup: "Ending Headcount - (Opening Headcount + Hire Count + Transfer In Count - Transfer Out Count - Termination Count)", test: "Must be 0. Anything else stops the report" }
-  - { name: Span of Control, on: Trended Worker, function: Arithmetic Calculation, setup: "Ending Headcount / Manager Count", test: "240 people and 30 managers give 8" }
-  - { name: Years of Service, on: Worker, function: Date Difference, setup: "Hire Date to Effective Date, in years", test: "Hired 1 March 2020, seen on 1 March 2026: 6" }
-  - { name: Service Band, on: Worker, function: Lookup Range Band, setup: "Years of Service in bands of 0, 1, 3, 5, 10, 20", test: "4 years give the band 3 to 5" }
-  - { name: First-Year Leaver, on: Worker, function: True/False Condition, setup: "Termination Date is less than 365 days after Hire Date", test: "Hired 1 June, left 15 May of the next year: true" }
-  - { name: Left on the Last Day, on: Worker, function: True/False Condition, setup: "Termination Date equals the last day of its month", test: "30 September: true. 29 September: false" }
-  - { name: Entered Late, on: Worker, function: True/False Condition, setup: "The moment of entry is in a later month than Termination Date", test: "Left 28 August, entered 4 September: true" }
-  - { name: Position in the Range, on: Worker, function: Arithmetic Calculation, setup: "(Total Base Pay - Pay Range Minimum) / (Pay Range Maximum - Pay Range Minimum)", test: "Pay 60,000 in a range of 50,000 to 70,000 gives 50%" }
-  - { name: Missing Cost Center, on: Worker, function: True/False Condition, setup: "Cost Center is empty", test: "A worker without a cost center: true" }
-  - { name: Manager Has Left, on: Worker, function: Lookup Related Value, setup: "Manager, then the field Active", test: "A manager who left yesterday: true today" }
-  - { name: What Is Wrong, on: Worker, function: Evaluate Expression, setup: "The first condition that is true gives its sentence", test: "Two faults: the first sentence in the list is shown" }
-  - { name: Hire month, on: Worker, function: Format Date, setup: "Hire Date as year and month", test: "9 April 2026 gives 2026-04" }
+  - { name: Opening Headcount, object: Trended Worker, function: Lookup Prior Value, setup: "Ending Headcount of the period before", test: "Ending 1,020 in August gives Opening 1,020 in September" }
+  - { name: Average Headcount, object: Trended Worker, function: Arithmetic Calculation, setup: "(Opening Headcount + Ending Headcount) / 2", test: "1,000 and 1,020 give 1,010" }
+  - { name: Turnover Rate, object: Trended Worker, function: Arithmetic Calculation, setup: "Termination Count / Average Headcount", test: "12 leavers and 1,000 people give 1.2%" }
+  - { name: Unexplained, object: Trended Worker, function: Arithmetic Calculation, setup: "Ending Headcount - (Opening Headcount + Hire Count + Transfer In Count - Transfer Out Count - Termination Count)", test: "Must be 0. Anything else stops the report" }
+  - { name: Span of Control, object: Trended Worker, function: Arithmetic Calculation, setup: "Ending Headcount / Manager Count", test: "240 people and 30 managers give 8" }
+  - { name: Years of Service, object: Worker, function: Date Difference, setup: "Hire Date to Effective Date, in years", test: "Hired 1 March 2020, seen on 1 March 2026: 6" }
+  - { name: Service Band, object: Worker, function: Lookup Range Band, setup: "Years of Service in bands of 0, 1, 3, 5, 10, 20", test: "4 years give the band 3 to 5" }
+  - { name: First-Year Leaver, object: Worker, function: True/False Condition, setup: "Termination Date is less than 365 days after Hire Date", test: "Hired 1 June, left 15 May of the next year: true" }
+  - { name: Left on the Last Day, object: Worker, function: True/False Condition, setup: "Termination Date equals the last day of its month", test: "30 September: true. 29 September: false" }
+  - { name: Entered Late, object: Worker, function: True/False Condition, setup: "The moment of entry is in a later month than Termination Date", test: "Left 28 August, entered 4 September: true" }
+  - { name: Position in the Range, object: Worker, function: Arithmetic Calculation, setup: "(Total Base Pay - Pay Range Minimum) / (Pay Range Maximum - Pay Range Minimum)", test: "Pay 60,000 in a range of 50,000 to 70,000 gives 50%" }
+  - { name: Missing Cost Center, object: Worker, function: True/False Condition, setup: "Cost Center is empty", test: "A worker without a cost center: true" }
+  - { name: Manager Has Left, object: Worker, function: Lookup Related Value, setup: "Manager, then the field Active", test: "A manager who left yesterday: true today" }
+  - { name: What Is Wrong, object: Worker, function: Evaluate Expression, setup: "The first condition that is true gives its sentence", test: "Two faults: the first sentence in the list is shown" }
+  - { name: Hire month, object: Worker, function: Format Date, setup: "Hire Date as year and month", test: "9 April 2026 gives 2026-04" }

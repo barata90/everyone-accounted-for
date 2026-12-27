@@ -4,7 +4,7 @@ import MONTHS from '../public/data/months.json';
 import REASONS from '../public/data/reasons.json';
 import UNITS from '../public/data/units.json';
 import { bars, C, lines as chart, onResize, walk } from './lib/draw.js';
-import { $, $$, answer, before, copy, esc, json, list, month, n, pct, people, short, sign } from './lib/say.js';
+import { $, $$, answer, before, copy, esc, json, list, month, n, pct, people, short, sign, few } from './lib/say.js';
 
 const COLOR = { stay: C.stay, in: C.in, out: C.out, move: C.move, miss: C.miss, small: '#8d86a3' };
 const ORDER = ['joined', 'left', 'last_day', 'moved_in', 'moved_out', 'back', 'here', 'twice', 'missing', 'away', 'gone', 'untwice', 'small'];
@@ -42,20 +42,23 @@ async function load() {
 function show() {
   const v = chosen() ? sum(chosen()) : total(s.m);
   const whole = !chosen();
-  steps = [{ key: 'open', label: `End of ${month(before(s.m))}`, v: v.open, level: true, color: C.ink }];
+  // a unit can have fewer than ten people on one side. Then the file keeps the number back
+  const kept = (k) => Boolean(s.u) && chosen()[0]?.[at[k]] === null;
+  const start = kept('open') ? 'Fewer than 10' : n(v.open);
+  steps = [{ key: 'open', label: `End of ${month(before(s.m))}`, v: v.open, few: kept('open'), level: true, color: C.ink }];
   for (const k of ORDER) {
     if (!v[k]) continue;
     if (whole && (k === 'moved_in' || k === 'moved_out')) continue;
     steps.push({ key: k, label: REASONS[k].name, v: v[k], color: COLOR[REASONS[k].color] });
   }
   const end = steps.reduce((a, x) => a + x.v, 0);
-  steps.push({ key: 'close', label: `End of ${month(s.m)}`, v: end, level: true, color: C.ink });
+  steps.push({ key: 'close', label: `End of ${month(s.m)}`, v: end, few: kept('close'), level: true, color: C.ink });
   s.v = v;
   s.end = end;
   const mark = steps.findIndex((x) => x.key === s.step);
   s.pick = mark >= 0 ? mark : null;
   $('#title').textContent = s.u ? label(s.u) : s.d ? s.d : 'Everybody';
-  $('#change').textContent = `${n(v.open)} people at the end of ${month(before(s.m))}, ${n(end)} at the end of ${month(s.m)}. ${end === v.open ? 'No change.' : `That is ${n(Math.abs(end - v.open))} ${end > v.open ? 'more' : 'fewer'}.`}`;
+  $('#change').textContent = `${start} people at the end of ${month(before(s.m))}, ${kept('close') ? 'fewer than 10' : n(end)} at the end of ${month(s.m)}. ${kept('open') || kept('close') ? '' : end === v.open ? 'No change.' : `That is ${n(Math.abs(end - v.open))} ${end > v.open ? 'more' : 'fewer'}.`}`;
   draw();
   if (s.pick === null) summary(); else explain(s.pick);
   decision();
@@ -68,7 +71,7 @@ function show() {
 }
 
 function draw() {
-  const low = walk($('#walk'), steps, { picked: s.pick, pick: (i) => { s.pick = i; s.step = steps[i].key; draw(); explain(i); }, fmt: (x) => (x.level ? n(x.v) : sign(x.v)) });
+  const low = walk($('#walk'), steps, { picked: s.pick, pick: (i) => { s.pick = i; s.step = steps[i].key; draw(); explain(i); }, fmt: (x) => (x.few ? 'under 10' : x.level ? n(x.v) : sign(x.v)) });
   $('#scale').textContent = low > 0 ? `The dark bars are cut on the left: the scale starts at ${n(Math.round(low / 100) * 100)}, so that the changes are visible.` : '';
 }
 
@@ -92,7 +95,7 @@ function explain(i) {
   if (x.level) {
     const first = x.key === 'open';
     const b = MONTHS.best[MONTHS.months.indexOf(s.m)];
-    answer(said, { kind: 'out', title: first ? `${people(x.v)} at the start` : `${people(x.v)} at the end`, lines: [first ? `This is everybody in the file of ${month(before(s.m))} for ${who()}.` : `This is the number in the file of ${month(s.m)} for ${who()}.`, !first && !chosen() && b !== x.v ? `My best estimate is ${n(b)}. It adds the people who were missing and came back within three months, and counts nobody twice.` : ''], todo: first ? '' : 'Before you use this number, look at the six checks below.' });
+    answer(said, { kind: 'out', title: x.few ? `Fewer than 10 people at the ${first ? 'start' : 'end'}` : first ? `${people(x.v)} at the start` : `${people(x.v)} at the end`, lines: [first ? `This is everybody in the file of ${month(before(s.m))} for ${who()}.` : `This is the number in the file of ${month(s.m)} for ${who()}.`, !first && !chosen() && b !== x.v ? `My best estimate is ${n(b)}. It adds the people who were missing and came back within three months, and counts nobody twice.` : ''], todo: first ? '' : 'Before you use this number, look at the six checks below.' });
     return;
   }
   const r = REASONS[x.key];
@@ -112,7 +115,7 @@ function found(f) {
   const names = (rows, k) => list(rows.slice(0, 3).map(k));
   if (f.check === 'adds_up') return `The records and the file differ by ${n(Math.abs(f.n))} people, ${pct(Math.abs(f.n) / total(s.m).open, 2)} of headcount.`;
   if (f.check === 'emptied') return `${n(f.n)} people are gone from ${f.detail.length === 1 ? 'one unit' : `${f.detail.length} units`}: ${names(f.detail, (r) => `${label(r[0])} (${n(r[2])} of ${n(r[1])})`)}.`;
-  if (f.check === 'records') return `Very few leaving records: ${names(f.detail, (r) => `${AGENCY[r[0]]} ${n(r[2])} instead of about ${n(r[1])}`)}.`;
+  if (f.check === 'records') return `Very few leaving records: ${names(f.detail, (r) => `${AGENCY[r[0]]} ${few(r[2])} instead of about ${n(r[1])}`)}.`;
   if (f.check === 'twice') return `About ${n(f.n)} records repeat another record in every field: ${names(f.detail, (r) => `${label(r[0])} (${n(r[2])})`)}.`;
   if (f.check === 'codes') return `${n(f.n)} people sit in a unit code that the list does not have.`;
   return `${n(f.n)} people have no valid ${list(f.detail.map((x) => FIELD[x]))}.`;

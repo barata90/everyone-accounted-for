@@ -11,10 +11,10 @@ function lesson() {
   $$('[data-l]').forEach((b, i) => b.setAttribute('aria-pressed', String(i === at)));
   $('#lesson-real').textContent = l.real;
   const paint = () => {
-    bars($('#lesson-chart'), l.bars.map(([label, v], i) => ({ label, v, color: i === bar ? COLOR[l.color] : C.stay })), { picked: bar, fmt: n, labelMax: 300, pick: (i) => { bar = i; paint(); } });
+    bars($('#lesson-chart'), l.bars.map(([label, v], i) => ({ label, v: v ?? 0, kept: v, color: i === bar ? COLOR[l.color] : C.stay })), { picked: bar, fmt: (v, d) => (d.kept === null ? 'under 10' : n(v)), labelMax: 300, pick: (i) => { bar = i; paint(); } });
     const [name, v] = l.bars[bar];
     const first = l.bars[0];
-    $('#lesson-bar').textContent = bar === 0 ? `${name}: ${n(v)}. Compare it with the next bar.` : `${name}: ${n(v)}. ${v > first[1] ? `${n(v - first[1])} more than "${first[0]}".` : v < first[1] ? `${n(first[1] - v)} fewer than "${first[0]}".` : ''}`;
+    $('#lesson-bar').textContent = bar === 0 ? `${name}: ${n(v)}. Compare it with the next bar.` : v === null ? `${name}: fewer than 10, instead of ${n(first[1])}.` : `${name}: ${n(v)}. ${v > first[1] ? `${n(v - first[1])} more than "${first[0]}".` : v < first[1] ? `${n(first[1] - v)} fewer than "${first[0]}".` : ''}`;
   };
   paint();
   lesson.again = paint;
