@@ -1,0 +1,311 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_sharepoint"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_outlook"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_teams": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_teams"
+        },
+        "api": {
+          "name": "shared_teams"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "eaf_SiteUrl": {
+          "defaultValue": "https://example.sharepoint.com/sites/reporting",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_SiteUrl",
+            "description": "Address of the SharePoint site with the lists"
+          }
+        },
+        "eaf_ReportingLead": {
+          "defaultValue": "reporting.lead@example.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_ReportingLead",
+            "description": "Decides whether the monthly numbers go out"
+          }
+        },
+        "eaf_TeamId": {
+          "defaultValue": "00000000-0000-0000-0000-000000000000",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_TeamId",
+            "description": "The team in Microsoft Teams"
+          }
+        },
+        "eaf_ChannelId": {
+          "defaultValue": "19:reporting-desk@thread.tacv2",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_ChannelId",
+            "description": "The channel of the reporting desk"
+          }
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Week",
+            "interval": 1,
+            "timeZone": "Singapore Standard Time",
+            "schedule": {
+              "weekDays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "hours": [
+                8
+              ],
+              "minutes": [
+                30
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Do_the_work": {
+          "type": "Scope",
+          "actions": {
+            "Open_requests": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@parameters('eaf_SiteUrl')",
+                  "table": "Report requests",
+                  "$filter": "Status eq 'In work'",
+                  "$orderby": "Due asc",
+                  "$top": 200
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Is_there_work": {
+              "type": "If",
+              "expression": {
+                "greater": [
+                  "@length(outputs('Open_requests')?['body/value'])",
+                  0
+                ]
+              },
+              "actions": {
+                "Late": {
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@outputs('Open_requests')?['body/value']",
+                    "where": "@less(item()?['Due'],formatDateTime(utcNow(),'yyyy-MM-dd'))"
+                  },
+                  "runAfter": {}
+                },
+                "Without_an_owner": {
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@outputs('Open_requests')?['body/value']",
+                    "where": "@empty(item()?['Owner'])"
+                  },
+                  "runAfter": {
+                    "Late": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "First_ten": {
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@take(outputs('Open_requests')?['body/value'],10)",
+                    "select": {
+                      "Due": "@item()?['Due']",
+                      "Request": "@item()?['Title']",
+                      "Owner": "@coalesce(item()?['Owner'],'nobody yet')"
+                    }
+                  },
+                  "runAfter": {
+                    "Without_an_owner": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "As_a_table": {
+                  "type": "Table",
+                  "inputs": {
+                    "from": "@body('First_ten')",
+                    "format": "HTML"
+                  },
+                  "runAfter": {
+                    "First_ten": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Post_the_list": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_teams",
+                      "operationId": "PostMessageToConversation",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                    },
+                    "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Channel",
+                      "body/recipient/groupId": "@parameters('eaf_TeamId')",
+                      "body/recipient/channelId": "@parameters('eaf_ChannelId')",
+                      "body/messageBody": "<p><b>@{length(outputs('Open_requests')?['body/value'])} open requests, @{length(body('Late'))} of them late.</b> The oldest date comes first.</p>@{body('As_a_table')}"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {
+                    "As_a_table": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Is_one_without_an_owner": {
+                  "type": "If",
+                  "expression": {
+                    "greater": [
+                      "@length(body('Without_an_owner'))",
+                      0
+                    ]
+                  },
+                  "actions": {
+                    "Ask_the_lead_for_an_owner": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_office365",
+                          "operationId": "SendEmailV2",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                        },
+                        "parameters": {
+                          "emailMessage/To": "@parameters('eaf_ReportingLead')",
+                          "emailMessage/Subject": "@{length(body('Without_an_owner'))} requests have no owner",
+                          "emailMessage/Body": "<p>Please give each of them one name today: @{first(body('Without_an_owner'))?['Title']} is the oldest.</p>",
+                          "emailMessage/Importance": "Normal"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "runAfter": {}
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "runAfter": {
+                    "Post_the_list": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Open_requests": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {}
+        },
+        "Find_what_failed": {
+          "type": "Query",
+          "inputs": {
+            "from": "@result('Do_the_work')",
+            "where": "@or(equals(item()?['status'],'Failed'),equals(item()?['status'],'TimedOut'))"
+          },
+          "runAfter": {
+            "Do_the_work": [
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        "Tell_the_team": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_teams",
+              "operationId": "PostMessageToConversation",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+            },
+            "parameters": {
+              "poster": "Flow bot",
+              "location": "Channel",
+              "body/recipient/groupId": "@parameters('eaf_TeamId')",
+              "body/recipient/channelId": "@parameters('eaf_ChannelId')",
+              "body/messageBody": "<p><b>The morning list has stopped.</b> Step: @{first(body('Find_what_failed'))?['name']}. Please look at the run and finish this one by hand.</p>"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Find_what_failed": [
+              "Succeeded"
+            ]
+          }
+        },
+        "End_as_failed": {
+          "type": "Terminate",
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "code": "Stopped",
+              "message": "@{first(body('Find_what_failed'))?['name']}"
+            }
+          },
+          "runAfter": {
+            "Tell_the_team": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

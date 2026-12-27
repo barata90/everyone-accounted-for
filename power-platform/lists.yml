@@ -1,0 +1,51 @@
+# The SharePoint lists behind the flows and the request form. create-lists.ps1 creates them.
+lists:
+  - name: Report requests
+    about: One line for every request. The form writes it, the flow completes it
+    columns:
+      - { name: Title, type: Text, about: The question in one sentence }
+      - { name: Subject, type: Choice, choices: [Headcount, Joiners and leavers, Pay, Learning, Talent, Hiring, Data correction, Something else], about: Decides who gets the request }
+      - { name: ForWhom, type: Text, about: Who needs the number }
+      - { name: Decision, type: Text, about: Which decision it supports }
+      - { name: AsOf, type: Text, about: For which date or month }
+      - { name: Group, type: Text, about: For which group of people }
+      - { name: NeededBy, type: DateTime, about: By when }
+      - { name: SinglePeople, type: Boolean, about: True when the answer would show single people }
+      - { name: Email, type: Text, about: Where the answer goes }
+      - { name: Owner, type: Text, about: One name. Set by the flow }
+      - { name: Due, type: Text, about: The promised date. Set by the flow }
+      - { name: Status, type: Choice, choices: [New, Waiting for the requester, In work, Offered groups instead, Answered], about: Set by the flow and by the owner }
+  - name: Who knows what
+    about: One line for every subject. This list ends the search for the right colleague
+    columns:
+      - { name: Title, type: Text, about: The subject }
+      - { name: Owner, type: Text, about: The first person to ask }
+      - { name: Deputy, type: Text, about: The second person. Empty means that the team depends on one colleague }
+      - { name: AwayUntil, type: Text, about: "Last day away, such as 2027-01-08. The deputy gets the requests until then" }
+      - { name: Guide, type: URL, about: The written guide }
+  - name: Reporting days
+    about: One line a month, from the calendar page of this project
+    columns:
+      - { name: Title, type: Text, about: "The date, such as 2027-01-06" }
+      - { name: Status, type: Choice, choices: [Planned, Sent, Not sent], about: Set by the flow }
+      - { name: Decision, type: Text, about: What the checks said }
+      - { name: DecidedBy, type: Text, about: Who said yes }
+      - { name: Comment, type: Note, about: Why not, or what was changed }
+  - name: Units
+    about: Who to ask in every unit
+    columns:
+      - { name: Title, type: Text, about: The unit }
+      - { name: Contact, type: Text, about: The e-mail address of the person who sends the file }
+  - name: Questions to units
+    about: What was asked, and what came back
+    columns:
+      - { name: Title, type: Text, about: The unit }
+      - { name: Month, type: Text, about: The month }
+      - { name: People, type: Number, about: People who are missing without a record }
+      - { name: Status, type: Choice, choices: [Asked, Answered, Corrected], about: Changed by the desk }
+      - { name: Answer, type: Note, about: "What the unit said, without names of employees" }
+  - name: Holidays
+    about: Days on which the desk is closed, from the calendar page of this project
+    columns:
+      - { name: Title, type: Text, about: "The date, such as 2027-02-01" }
+      - { name: Name, type: Text, about: The holiday }

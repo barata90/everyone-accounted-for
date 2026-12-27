@@ -1,0 +1,12 @@
+<environmentvariabledefinition schemaname="eaf_Deputy">
+  <description default="Decides when the lead does not answer within a day">
+    <label description="Decides when the lead does not answer within a day" languagecode="1033" />
+  </description>
+  <displayname default="Deputy">
+    <label description="Deputy" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <type>100000000</type>
+</environmentvariabledefinition>

@@ -1,0 +1,12 @@
+<environmentvariabledefinition schemaname="eaf_ReportingLead">
+  <description default="Decides whether the monthly numbers go out">
+    <label description="Decides whether the monthly numbers go out" languagecode="1033" />
+  </description>
+  <displayname default="Reporting lead">
+    <label description="Reporting lead" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <type>100000000</type>
+</environmentvariabledefinition>

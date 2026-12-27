@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faster and simpler: six changes and what they bring</title>
+<meta name="description" content="Where a reporting team loses time, which change comes first, and what it brings. With sliders and real cases.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://everyone-accounted-for.vercel.app/better">
+<meta property="og:title" content="Faster and simpler: six changes and what they bring"><meta property="og:description" content="Where a reporting team loses time, which change comes first, and what it brings. With sliders and real cases."><meta property="og:image" content="https://everyone-accounted-for.vercel.app/img/card.png"><meta property="og:url" content="https://everyone-accounted-for.vercel.app/better"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css"><style>.slide{display:grid;gap:10px;margin-bottom:24px;font-size:18px}.slide b{font-size:24px;font-weight:720}#steps input{width:96px;min-height:42px;padding:6px 10px;border:1.5px solid var(--line-2);border-radius:8px;font-size:17px}#steps td{vertical-align:middle}</style><script type="module" src="/js/better.js"></script><script type="module" src="/js/menu.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 24 30" aria-hidden="true"><rect x="1" y="1" width="22" height="28" rx="4.5" fill="#fff" stroke="#2b1840" stroke-width="2"/><path d="M1 6a5 5 0 0 1 5-5h12a5 5 0 0 1 5 5v4H1z" fill="#dd1b51" stroke="#2b1840" stroke-width="2"/><path d="M7 20l3.6 3.6L17.4 16" fill="none" stroke="#2b1840" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Everyone Accounted For</a><button class="btn small menu" type="button" aria-expanded="false">Menu</button><nav aria-label="Main pages"><ul><li><a href="/">Start</a></li><li><a href="/check">Headcount check</a></li><li><a href="/report">Dashboard</a></li><li><a href="/build">Build a report</a></li><li><a href="/desk">Question desk</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/training">Training</a></li><li><a href="/skills">Skills</a></li></ul></nav></div></header>
+<main id="main">
+<div class="wrap intro"><h1>Six changes, and the one I would start with</h1><p class="lead">I look for the place where people wait, not for the place where a new tool would be nice. Every proposal here has a number behind it, a first step and a way to see whether it worked.</p></div>
+<div class="wrap with-answer"><div><div class="scroll"><table class="folds"><thead><tr><th scope="col">Order</th><th scope="col">Change</th><th scope="col">Work to do</th><th scope="col">Who benefits</th></tr></thead><tbody id="changes"></tbody></table></div><p class="note" style="margin-top:14px">Click a change to read the reason, the effect and the first step.</p></div><div class="answer in" id="change-said" aria-live="polite"><h2>&nbsp;</h2></div></div>
+
+<section class="soft" style="margin-top:56px"><div class="wrap"><h2>What would it bring?</h2><p style="margin:10px 0 24px;max-width:78ch">Move the sliders. The calculation uses the 24,918 real cases of the <a href="/desk">question desk</a>.</p>
+<div class="with-answer"><div><label class="slide"><span>Of the cases that waited for a missing fact, a better form prevents <b id="form-v"></b></span><input type="range" id="form" min="0" max="100" step="5"></label>
+<label class="slide"><span>Of the cases that were handed over twice or more, a clear list of who knows what brings this share to the right person earlier: <b id="route-v"></b></span><input type="range" id="route" min="0" max="100" step="5"></label><div id="desk-chart" style="margin-top:26px"></div></div><div class="answer in" id="desk-said" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
+
+<section><div class="wrap"><h2>The time of one monthly headcount</h2><p style="margin:10px 0 20px;max-width:78ch">The minutes are my estimates for a careful person with a spreadsheet. Change them to yours.</p>
+<div class="scroll"><table class="folds"><thead><tr><th scope="col">Step</th><th scope="col">How it works now</th><th scope="col">Minutes by hand</th><th scope="col">Who decides</th></tr></thead><tbody id="steps"></tbody></table></div><p id="month-said" class="said" aria-live="polite"></p></div></section>
+
+<section class="soft"><div class="wrap two"><div><h2>What runs by itself</h2><p style="margin-top:12px">Every working day a small program looks whether the publisher has a new month. When there is one, it follows every record, runs the six checks and writes a draft with the units to ask. Then it stops and calls a person.</p><p style="margin-top:12px">The draft appears as a task in the repository, with the decision in the title. <a href="https://github.com/barata90/everyone-accounted-for/blob/main/.github/workflows/month.yml">The program</a> and <a href="https://github.com/barata90/everyone-accounted-for/blob/main/gate/202610.md">the draft for October 2026</a> are public.</p></div>
+<div><h2>What I would not automate</h2><p style="margin-top:12px">The talk with the unit. A machine can write the question, but only a person hears that the office moved last week and three people are still on the old list.</p><p style="margin-top:12px">The decision to publish. A check can be wrong, and somebody has to stand behind the number.</p><p style="margin-top:12px">Anything about one single employee.</p></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><p><b>Amrin Barata</b></p><p>Statistician with more than ten years in official statistics, now a master's student in artificial intelligence.</p><p style="margin-top:12px"><a href="https://github.com/barata90/everyone-accounted-for">All code on GitHub</a></p></div>
+<nav aria-label="Main pages again"><ul><li><a href="/">Start</a></li><li><a href="/check">Headcount check</a></li><li><a href="/report">Dashboard</a></li><li><a href="/build">Build a report</a></li><li><a href="/desk">Question desk</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/training">Training</a></li><li><a href="/skills">Skills</a></li></ul></nav>
+<nav aria-label="More pages"><ul><li><a href="/tests">Tests before release</a></li><li><a href="/better">Faster and simpler</a></li><li><a href="/calendar">Dates for every country</a></li><li><a href="/systems">Workday, Power Platform, Salesforce</a></li><li><a href="/nusabi">NusaBI, my own Power BI</a></li><li><a href="/downloads">Downloads</a></li><li><a href="/method">Method and limits</a></li></ul></nav>
+<p class="fine">The people are real, and nobody is named. Data: <a href="https://data.opm.gov">Federal Workforce Data</a>, U.S. Office of Personnel Management, public domain; <a href="https://doi.org/10.24432/C57S4H">Incident management process log</a>, UCI Machine Learning Repository, CC BY 4.0; <a href="https://www.bls.gov/jlt/">Job Openings and Labor Turnover Survey</a>, U.S. Bureau of Labor Statistics. This is an independent study. None of these publishers has reviewed it.</p>
+</div></footer>
+</body>
+</html>

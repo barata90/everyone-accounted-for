@@ -1,0 +1,359 @@
+# The request form as Power Apps source code. In Power Apps Studio: right-click a screen in the tree view and choose Paste.
+# It needs one data source: the SharePoint list Report requests.
+Screens:
+  Ask:
+    Properties:
+      Fill: =RGBA(247, 243, 250, 1)
+    Children:
+    - Heading:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =32
+          Width: =800
+          Height: =56
+          Text: ="Ask for a number"
+          Size: =28
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Bold
+    - Help:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =88
+          Width: =900
+          Height: =34
+          Text: ="Five answers are enough. You get one name and one date back."
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Normal
+    - QuestionLabel:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =142
+          Width: =420
+          Height: =34
+          Text: ="What do you want to know?"
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Semibold
+    - QuestionInput:
+        Control: Classic/TextInput
+        Properties:
+          X: =480
+          Y: =142
+          Width: =700
+          Height: =44
+          HintText: '="One sentence, such as: headcount of engineers"'
+          AccessibleLabel: ="What do you want to know?"
+          BorderColor: =RGBA(43, 24, 64, 1)
+          BorderThickness: =1
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - SubjectLabel:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =200
+          Width: =420
+          Height: =34
+          Text: ="Which subject fits best?"
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Semibold
+    - SubjectChoice:
+        Control: Classic/DropDown
+        Properties:
+          X: =480
+          Y: =200
+          Width: =700
+          Height: =44
+          Items: =["Headcount", "Joiners and leavers", "Pay", "Learning", "Talent", "Hiring", "Data correction", "Something else"]
+          AccessibleLabel: ="Which subject fits best?"
+          Size: =14
+    - ForWhomLabel:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =258
+          Width: =420
+          Height: =34
+          Text: ="Who needs the number?"
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Semibold
+    - ForWhomInput:
+        Control: Classic/TextInput
+        Properties:
+          X: =480
+          Y: =258
+          Width: =700
+          Height: =44
+          HintText: ="Name or role"
+          AccessibleLabel: ="Who needs the number?"
+          BorderColor: =RGBA(43, 24, 64, 1)
+          BorderThickness: =1
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - DecisionLabel:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =316
+          Width: =420
+          Height: =34
+          Text: ="Which decision will it support?"
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Semibold
+    - DecisionInput:
+        Control: Classic/TextInput
+        Properties:
+          X: =480
+          Y: =316
+          Width: =700
+          Height: =44
+          HintText: ="What will you do differently when you know it?"
+          AccessibleLabel: ="Which decision will it support?"
+          BorderColor: =RGBA(43, 24, 64, 1)
+          BorderThickness: =1
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - AsOfLabel:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =374
+          Width: =420
+          Height: =34
+          Text: ="For which date or month?"
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Semibold
+    - AsOfInput:
+        Control: Classic/TextInput
+        Properties:
+          X: =480
+          Y: =374
+          Width: =700
+          Height: =44
+          HintText: '="Such as: end of October 2026"'
+          AccessibleLabel: ="For which date or month?"
+          BorderColor: =RGBA(43, 24, 64, 1)
+          BorderThickness: =1
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - GroupLabel:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =432
+          Width: =420
+          Height: =34
+          Text: ="For which group of people?"
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Semibold
+    - GroupInput:
+        Control: Classic/TextInput
+        Properties:
+          X: =480
+          Y: =432
+          Width: =700
+          Height: =44
+          HintText: '="Such as: all permanent staff in Malaysia"'
+          AccessibleLabel: ="For which group of people?"
+          BorderColor: =RGBA(43, 24, 64, 1)
+          BorderThickness: =1
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+    - NeededByLabel:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =490
+          Width: =420
+          Height: =34
+          Text: ="By when do you need it?"
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Semibold
+    - NeededByInput:
+        Control: Classic/DatePicker
+        Properties:
+          X: =480
+          Y: =490
+          Width: =700
+          Height: =44
+          DefaultDate: =DateAdd(Today(), 7, TimeUnit.Days)
+          AccessibleLabel: ="By when do you need it?"
+          Size: =14
+    - SinglePeopleBox:
+        Control: Classic/CheckBox
+        Properties:
+          X: =480
+          Y: =544
+          Width: =700
+          Height: =40
+          Text: ="I need names or data about single people"
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+    - PrivacyNote:
+        Control: Label
+        Properties:
+          X: =480
+          Y: =582
+          Width: =700
+          Height: =40
+          Text: ="Then the data owner has to agree first. Groups of 10 or more people are possible without that step."
+          Size: =12
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Normal
+          Visible: =SinglePeopleBox.Value
+    - SendButton:
+        Control: Classic/Button
+        Properties:
+          X: =480
+          Y: =630
+          Width: =220
+          Height: =48
+          Text: ="Send"
+          OnSelect: '=If(Or(IsBlank(QuestionInput.Text), IsBlank(ForWhomInput.Text), IsBlank(DecisionInput.Text), IsBlank(AsOfInput.Text), IsBlank(GroupInput.Text)), Notify("Please answer all questions. A missing answer is the most common reason for a late reply.", NotificationType.Warning), Patch(''Report requests'', Defaults(''Report requests''), {Title: QuestionInput.Text, Subject: {Value: SubjectChoice.Selected.Value}, ForWhom: ForWhomInput.Text, Decision: DecisionInput.Text, AsOf: AsOfInput.Text, Group: GroupInput.Text, NeededBy: NeededByInput.SelectedDate, SinglePeople: SinglePeopleBox.Value, Email: User().Email, Status: {Value: "New"}}); Notify("Thank you. You get a name and a date by e-mail in a few minutes.", NotificationType.Success); Navigate(MyRequests))'
+          Fill: =RGBA(43, 24, 64, 1)
+          Color: =RGBA(255, 255, 255, 1)
+          HoverFill: =RGBA(221, 27, 81, 1)
+          Size: =15
+    - MyRequestsButton:
+        Control: Classic/Button
+        Properties:
+          X: =720
+          Y: =630
+          Width: =220
+          Height: =48
+          Text: ="My requests"
+          OnSelect: =Navigate(MyRequests)
+          Fill: =RGBA(255, 255, 255, 1)
+          Color: =RGBA(43, 24, 64, 1)
+          BorderColor: =RGBA(43, 24, 64, 1)
+          BorderThickness: =1
+          Size: =15
+  MyRequests:
+    Properties:
+      Fill: =RGBA(247, 243, 250, 1)
+    Children:
+    - MyHeading:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =32
+          Width: =800
+          Height: =56
+          Text: ="My requests"
+          Size: =28
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Bold
+    - MyHelp:
+        Control: Label
+        Properties:
+          X: =48
+          Y: =88
+          Width: =900
+          Height: =34
+          Text: ="One name for every request, and the promised date."
+          Size: =14
+          Color: =RGBA(43, 24, 64, 1)
+          FontWeight: =FontWeight.Normal
+    - MyList:
+        Control: Gallery
+        Variant: Vertical
+        Children:
+        - RowTitle:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =10
+              Width: =620
+              Height: =34
+              Text: =ThisItem.Title
+              Size: =15
+              Color: =RGBA(43, 24, 64, 1)
+              FontWeight: =FontWeight.Semibold
+        - RowOwner:
+            Control: Label
+            Properties:
+              X: =640
+              Y: =10
+              Width: =260
+              Height: =34
+              Text: =Coalesce(ThisItem.Owner, "Nobody yet")
+              Size: =14
+              Color: =RGBA(43, 24, 64, 1)
+              FontWeight: =FontWeight.Normal
+        - RowDue:
+            Control: Label
+            Properties:
+              X: =910
+              Y: =10
+              Width: =160
+              Height: =34
+              Text: =Coalesce(ThisItem.Due, "No date yet")
+              Size: =14
+              Color: =RGBA(43, 24, 64, 1)
+              FontWeight: =FontWeight.Normal
+        - RowStatus:
+            Control: Label
+            Properties:
+              X: =1080
+              Y: =10
+              Width: =200
+              Height: =34
+              Text: =ThisItem.Status.Value
+              Size: =14
+              Color: =RGBA(43, 24, 64, 1)
+              FontWeight: =FontWeight.Normal
+        Properties:
+          X: =48
+          Y: =150
+          Width: =1270
+          Height: =500
+          Items: =SortByColumns(Filter('Report requests', Email = User().Email), "Created", SortOrder.Descending)
+          TemplateSize: =56
+    - BackButton:
+        Control: Classic/Button
+        Properties:
+          X: =48
+          Y: =676
+          Width: =220
+          Height: =48
+          Text: ="New request"
+          OnSelect: =Navigate(Ask)
+          Fill: =RGBA(43, 24, 64, 1)
+          Color: =RGBA(255, 255, 255, 1)
+          HoverFill: =RGBA(221, 27, 81, 1)
+          Size: =15

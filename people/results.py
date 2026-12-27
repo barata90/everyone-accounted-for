@@ -76,9 +76,9 @@ def units(con, names) -> None:
                 code = f"{CODES[name]}~~"
                 lines.append([code, *g["head"], *(shown.get(c, 0) for c in cols), small + g["small"]])
                 used[code] = name
-        flows = con.execute(f"select ua, ub, n from moves where mi = {mi} and n >= {SMALLEST} order by n desc").fetchall()
+        flows = con.execute(f"select ua, ub, n from moves where mi = {mi} and n >= {SMALLEST} order by n desc, ua, ub").fetchall()
         used.update({x: x[:2] for f in flows for x in f[:2]})
-        save(f"unit/{label(mi)}", {"rows": sorted(lines, key=lambda r: -(r[2] or 0)), "flows": [list(f) for f in flows]})
+        save(f"unit/{label(mi)}", {"rows": sorted(lines, key=lambda r: (-(r[2] or 0), r[0])), "flows": [list(f) for f in flows]})
     look = {}
     for u in sorted(used):
         look[u] = ["Small units and small numbers", used[u]] if u.endswith("~~") else list(names.get(u, (nice("INVALID", u), department(u[:2]))))

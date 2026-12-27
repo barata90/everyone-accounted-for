@@ -1,0 +1,592 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_sharepoint"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_outlook"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_teams": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_teams"
+        },
+        "api": {
+          "name": "shared_teams"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_approvals"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "eaf_SiteUrl": {
+          "defaultValue": "https://example.sharepoint.com/sites/reporting",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_SiteUrl",
+            "description": "Address of the SharePoint site with the lists"
+          }
+        },
+        "eaf_ReportingLead": {
+          "defaultValue": "reporting.lead@example.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_ReportingLead",
+            "description": "Decides whether the monthly numbers go out"
+          }
+        },
+        "eaf_DataOwner": {
+          "defaultValue": "data.owner@example.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_DataOwner",
+            "description": "Decides about requests for single people"
+          }
+        },
+        "eaf_TeamId": {
+          "defaultValue": "00000000-0000-0000-0000-000000000000",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_TeamId",
+            "description": "The team in Microsoft Teams"
+          }
+        },
+        "eaf_ChannelId": {
+          "defaultValue": "19:reporting-desk@thread.tacv2",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_ChannelId",
+            "description": "The channel of the reporting desk"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_request_is_created": {
+          "type": "OpenApiConnection",
+          "recurrence": {
+            "interval": 5,
+            "frequency": "Minute"
+          },
+          "splitOn": "@triggerOutputs()?['body/value']",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetOnNewItems",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "@parameters('eaf_SiteUrl')",
+              "table": "Report requests"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Do_the_work": {
+          "type": "Scope",
+          "actions": {
+            "The_five_facts": {
+              "type": "Compose",
+              "inputs": [
+                {
+                  "question": "Who needs the number?",
+                  "answer": "@triggerBody()?['ForWhom']"
+                },
+                {
+                  "question": "Which decision will it support?",
+                  "answer": "@triggerBody()?['Decision']"
+                },
+                {
+                  "question": "For which date or month?",
+                  "answer": "@triggerBody()?['AsOf']"
+                },
+                {
+                  "question": "For which group of people?",
+                  "answer": "@triggerBody()?['Group']"
+                },
+                {
+                  "question": "By when do you need it?",
+                  "answer": "@triggerBody()?['NeededBy']"
+                }
+              ],
+              "runAfter": {}
+            },
+            "What_is_missing": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('The_five_facts')",
+                "where": "@empty(item()?['answer'])"
+              },
+              "runAfter": {
+                "The_five_facts": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Is_something_missing": {
+              "type": "If",
+              "expression": {
+                "greater": [
+                  "@length(body('What_is_missing'))",
+                  0
+                ]
+              },
+              "actions": {
+                "Only_the_questions": {
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('What_is_missing')",
+                    "select": "@concat('<li>',item()?['question'],'</li>')"
+                  },
+                  "runAfter": {}
+                },
+                "Ask_once_for_everything": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@triggerBody()?['Email']",
+                      "emailMessage/Subject": "One more question about your request: @{triggerBody()?['Title']}",
+                      "emailMessage/Body": "<p>Thank you for your request. We can start as soon as we know this:</p><ul>@{join(body('Only_the_questions'),'')}</ul><p>Reply to this message, and we take it from there.</p>",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {
+                    "Only_the_questions": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Mark_as_waiting": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "PatchItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('eaf_SiteUrl')",
+                      "table": "Report requests",
+                      "id": "@triggerBody()?['ID']",
+                      "item/Title": "@triggerBody()?['Title']",
+                      "item/Status/Value": "Waiting for the requester"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {
+                    "Ask_once_for_everything": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Stop_here": {
+                  "type": "Terminate",
+                  "inputs": {
+                    "runStatus": "Succeeded"
+                  },
+                  "runAfter": {
+                    "Mark_as_waiting": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "What_is_missing": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Is_it_about_single_people": {
+              "type": "If",
+              "expression": {
+                "equals": [
+                  "@triggerBody()?['SinglePeople']",
+                  true
+                ]
+              },
+              "actions": {
+                "Ask_the_data_owner": {
+                  "type": "OpenApiConnectionWebhook",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_approvals",
+                      "operationId": "StartAndWaitForAnApproval",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                    },
+                    "parameters": {
+                      "approvalType": "Basic",
+                      "WebhookApprovalCreationInput/title": "Data about single people: @{triggerBody()?['Title']}",
+                      "WebhookApprovalCreationInput/assignedTo": "@parameters('eaf_DataOwner')",
+                      "WebhookApprovalCreationInput/details": "For: @{triggerBody()?['ForWhom']}. Decision: @{triggerBody()?['Decision']}. Group: @{triggerBody()?['Group']}. Approve only if the decision cannot be made with groups of 10 or more.",
+                      "WebhookApprovalCreationInput/enableNotifications": true
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {},
+                  "limit": {
+                    "timeout": "P2D"
+                  }
+                },
+                "Is_it_allowed": {
+                  "type": "If",
+                  "expression": {
+                    "equals": [
+                      "@outputs('Ask_the_data_owner')?['body/outcome']",
+                      "Approve"
+                    ]
+                  },
+                  "actions": {},
+                  "else": {
+                    "actions": {
+                      "Offer_what_is_possible": {
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_office365",
+                            "operationId": "SendEmailV2",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                          },
+                          "parameters": {
+                            "emailMessage/To": "@triggerBody()?['Email']",
+                            "emailMessage/Subject": "Your request: @{triggerBody()?['Title']}",
+                            "emailMessage/Body": "<p>We cannot give out data about single people for this purpose.</p><p>What we can do: the same question for groups of 10 or more people. Shall we prepare it? Reply with yes, and you get it within five working days.</p>",
+                            "emailMessage/Importance": "Normal"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        },
+                        "runAfter": {}
+                      },
+                      "Mark_as_offered": {
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_sharepointonline",
+                            "operationId": "PatchItem",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                          },
+                          "parameters": {
+                            "dataset": "@parameters('eaf_SiteUrl')",
+                            "table": "Report requests",
+                            "id": "@triggerBody()?['ID']",
+                            "item/Title": "@triggerBody()?['Title']",
+                            "item/Status/Value": "Offered groups instead"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        },
+                        "runAfter": {
+                          "Offer_what_is_possible": [
+                            "Succeeded"
+                          ]
+                        }
+                      },
+                      "End_here": {
+                        "type": "Terminate",
+                        "inputs": {
+                          "runStatus": "Succeeded"
+                        },
+                        "runAfter": {
+                          "Mark_as_offered": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Ask_the_data_owner": [
+                      "Succeeded",
+                      "TimedOut"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Is_something_missing": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Who_knows_this": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@parameters('eaf_SiteUrl')",
+                  "table": "Who knows what",
+                  "$filter": "Title eq '@{triggerBody()?['Subject/Value']}'",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Is_it_about_single_people": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Holidays": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@parameters('eaf_SiteUrl')",
+                  "table": "Holidays",
+                  "$top": 100
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Who_knows_this": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Free_days": {
+              "type": "Select",
+              "inputs": {
+                "from": "@outputs('Holidays')?['body/value']",
+                "select": "@item()?['Title']"
+              },
+              "runAfter": {
+                "Holidays": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Next_days": {
+              "type": "Select",
+              "inputs": {
+                "from": "@range(1,21)",
+                "select": "@formatDateTime(addDays(utcNow(),item()),'yyyy-MM-dd')"
+              },
+              "runAfter": {
+                "Free_days": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Working_days": {
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Next_days')",
+                "where": "@and(greater(dayOfWeek(item()),0),less(dayOfWeek(item()),6),not(contains(body('Free_days'),item())))"
+              },
+              "runAfter": {
+                "Next_days": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Due": {
+              "type": "Compose",
+              "inputs": "@if(less(formatDateTime(triggerBody()?['NeededBy'],'yyyy-MM-dd'),body('Working_days')[0]),body('Working_days')[0],if(less(formatDateTime(triggerBody()?['NeededBy'],'yyyy-MM-dd'),body('Working_days')[4]),formatDateTime(triggerBody()?['NeededBy'],'yyyy-MM-dd'),body('Working_days')[4]))",
+              "runAfter": {
+                "Working_days": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Owner": {
+              "type": "Compose",
+              "inputs": "@if(greaterOrEquals(coalesce(first(outputs('Who_knows_this')?['body/value'])?['AwayUntil'],''),formatDateTime(utcNow(),'yyyy-MM-dd')),first(outputs('Who_knows_this')?['body/value'])?['Deputy'],coalesce(first(outputs('Who_knows_this')?['body/value'])?['Owner'],parameters('eaf_ReportingLead')))",
+              "runAfter": {
+                "Due": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Answered_before": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@parameters('eaf_SiteUrl')",
+                  "table": "Report requests",
+                  "$filter": "Subject eq '@{triggerBody()?['Subject/Value']}' and Status eq 'Answered'",
+                  "$orderby": "Modified desc",
+                  "$top": 3
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Owner": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Links": {
+              "type": "Select",
+              "inputs": {
+                "from": "@outputs('Answered_before')?['body/value']",
+                "select": "@concat('<li>',item()?['Title'],'</li>')"
+              },
+              "runAfter": {
+                "Answered_before": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Give_it_to_one_person": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PatchItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@parameters('eaf_SiteUrl')",
+                  "table": "Report requests",
+                  "id": "@triggerBody()?['ID']",
+                  "item/Title": "@triggerBody()?['Title']",
+                  "item/Status/Value": "In work",
+                  "item/Owner": "@outputs('Owner')",
+                  "item/Due": "@outputs('Due')"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Links": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Confirm": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage/To": "@triggerBody()?['Email']",
+                  "emailMessage/Subject": "We are working on it: @{triggerBody()?['Title']}",
+                  "emailMessage/Body": "<p>@{outputs('Owner')} takes care of your request, and you get an answer by <b>@{outputs('Due')}</b>.</p><p>This is what we understood: @{triggerBody()?['ForWhom']} needs it for this decision: @{triggerBody()?['Decision']}. Group: @{triggerBody()?['Group']}. As of: @{triggerBody()?['AsOf']}.</p>@{if(empty(body('Links')),'',concat('<p>We answered similar questions before:</p><ul>',join(body('Links'),''),'</ul>'))}<p>Something is wrong? Just reply.</p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {
+                "Give_it_to_one_person": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {}
+        },
+        "Find_what_failed": {
+          "type": "Query",
+          "inputs": {
+            "from": "@result('Do_the_work')",
+            "where": "@or(equals(item()?['status'],'Failed'),equals(item()?['status'],'TimedOut'))"
+          },
+          "runAfter": {
+            "Do_the_work": [
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        "Tell_the_team": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_teams",
+              "operationId": "PostMessageToConversation",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+            },
+            "parameters": {
+              "poster": "Flow bot",
+              "location": "Channel",
+              "body/recipient/groupId": "@parameters('eaf_TeamId')",
+              "body/recipient/channelId": "@parameters('eaf_ChannelId')",
+              "body/messageBody": "<p><b>A new request has stopped.</b> Step: @{first(body('Find_what_failed'))?['name']}. Please look at the run and finish this one by hand.</p>"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Find_what_failed": [
+              "Succeeded"
+            ]
+          }
+        },
+        "End_as_failed": {
+          "type": "Terminate",
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "code": "Stopped",
+              "message": "@{first(body('Find_what_failed'))?['name']}"
+            }
+          },
+          "runAfter": {
+            "Tell_the_team": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns><field>CASE_NUMBER</field></columns>
+    <columns><field>SUBJECT</field></columns>
+    <columns><field>OWNER</field></columns>
+    <columns><field>CLOSED_DATEONLY</field></columns>
+    <description>Shows subjects that only one person answers. They need a guide and a second person.</description>
+    <filter><criteriaItems><column>STATUS</column><columnToColumn>false</columnToColumn><isUnlocked>true</isUnlocked><operator>equals</operator><value>Closed</value></criteriaItems><criteriaItems><column>Case.Report_Subject__c</column><columnToColumn>false</columnToColumn><isUnlocked>true</isUnlocked><operator>notEqual</operator><value></value></criteriaItems></filter>
+    <format>Summary</format>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Case.Report_Subject__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <name>Answered requests by subject and person</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>CaseList</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter><dateColumn>CREATED_DATEONLY</dateColumn><interval>INTERVAL_CUSTOM</interval></timeFrameFilter>
+</Report>

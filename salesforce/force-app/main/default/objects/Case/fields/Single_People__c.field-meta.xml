@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Single_People__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Then the data owner has to agree first. Groups of 10 or more people are possible without that step.</inlineHelpText>
+    <label>Data about single people?</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

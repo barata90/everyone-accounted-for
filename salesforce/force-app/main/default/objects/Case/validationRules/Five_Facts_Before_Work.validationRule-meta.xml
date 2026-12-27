@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Five_Facts_Before_Work</fullName>
+    <active>true</active>
+    <description>Nobody starts to work on a request with a missing fact. In a study of 24,918 real cases, 71 percent of the cases that had to wait for the requester were late.</description>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Report_Subject__c, "")),
+    ISPICKVAL(Status, "Working"),
+    OR(
+        ISBLANK(For_Whom__c),
+        ISBLANK(Decision__c),
+        ISBLANK(As_Of__c),
+        ISBLANK(People_Group__c),
+        ISBLANK(Needed_By__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>A fact is missing. Ask the requester once for everything that is still open, then start.</errorMessage>
+</ValidationRule>

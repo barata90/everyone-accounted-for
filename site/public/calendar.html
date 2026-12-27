@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporting days for every country, 2027</title>
+<meta name="description" content="Choose offices in 21 cities and get one reporting day a month on which everybody is at work, with the reason for each date.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://everyone-accounted-for.vercel.app/calendar">
+<meta property="og:title" content="Reporting days for every country, 2027"><meta property="og:description" content="Choose offices in 21 cities and get one reporting day a month on which everybody is at work, with the reason for each date."><meta property="og:image" content="https://everyone-accounted-for.vercel.app/img/card.png"><meta property="og:url" content="https://everyone-accounted-for.vercel.app/calendar"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css"><style>#cities .btn{min-height:42px;padding:7px 14px;font-size:16px}.keys{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:16px;margin-left:auto}.keys span{display:inline-flex;align-items:center;gap:8px}.k{width:18px;height:18px;border-radius:5px;display:inline-block}.k.due{background:var(--in)}.k.part{background:var(--move-soft);box-shadow:inset 0 0 0 1.5px var(--move)}.k.none{background:#ebe5f0}
+.year{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 30px}.mon h3{font-size:18px;margin-bottom:8px}.mon ol{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.mon .w{font-size:13px;color:var(--ink-3);text-align:center}
+.mon button{width:100%;aspect-ratio:1;min-height:24px;border:0;border-radius:7px;background:#fff;font-size:15px;cursor:pointer;padding:0}.mon button:hover{box-shadow:inset 0 0 0 2px var(--ink-3)}.mon .none{background:#ebe5f0;color:var(--ink-3)}.mon .part{background:var(--move-soft)}.mon .due{background:var(--in);color:#fff;font-weight:700}.mon [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}
+#dates td:first-child,#dates b{white-space:nowrap}.hours{display:grid;gap:8px}.hours button{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;width:100%;border:0;background:none;padding:4px 0;text-align:left;cursor:pointer;font-weight:560}.hours .day{position:relative;height:30px;border-radius:7px;background:#f1ecf5;overflow:hidden}.hours .day i{position:absolute;top:0;bottom:0;background:var(--out)}.hours .day i.shut{background:var(--stay)}.hours [aria-pressed=true] .day{box-shadow:0 0 0 2.5px var(--ink)}.hours .both{position:absolute;top:0;bottom:0;background:var(--in)}.scale{display:grid;grid-template-columns:140px 1fr;gap:14px;font-size:14px;color:var(--ink-3)}.scale div{display:flex;justify-content:space-between}
+@media(max-width:1100px){.year{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.year{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding-bottom:10px}.mon{scroll-snap-align:start}.keys{margin-left:0}.hours button,.scale{grid-template-columns:92px 1fr;gap:10px}}</style><script type="module" src="/js/calendar.js"></script><script type="module" src="/js/menu.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 24 30" aria-hidden="true"><rect x="1" y="1" width="22" height="28" rx="4.5" fill="#fff" stroke="#2b1840" stroke-width="2"/><path d="M1 6a5 5 0 0 1 5-5h12a5 5 0 0 1 5 5v4H1z" fill="#dd1b51" stroke="#2b1840" stroke-width="2"/><path d="M7 20l3.6 3.6L17.4 16" fill="none" stroke="#2b1840" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Everyone Accounted For</a><button class="btn small menu" type="button" aria-expanded="false">Menu</button><nav aria-label="Main pages"><ul><li><a href="/">Start</a></li><li><a href="/check">Headcount check</a></li><li><a href="/report">Dashboard</a></li><li><a href="/build">Build a report</a></li><li><a href="/desk">Question desk</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/training">Training</a></li><li><a href="/skills">Skills</a></li></ul></nav></div></header>
+<main id="main">
+<div class="wrap intro"><h1>One date that works for every office</h1><p class="lead">Teams in other countries have other holidays and other weekends. Choose the offices and get a reporting day for each month of 2027 on which everybody is at work.</p></div>
+<div class="wrap"><div class="row" id="cities" role="group" aria-label="Offices"></div>
+<div class="row" style="margin:22px 0 28px"><label for="nth" style="font-weight:600">The numbers are due on working day</label><select id="nth"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option></select><span class="keys"><span><i class="k due"></i>Reporting day</span><span><i class="k part"></i>Some offices are closed</span><span><i class="k none"></i>All offices are closed</span></span></div>
+<div class="with-answer"><div class="year" id="year"></div><div><div class="answer in" id="said" aria-live="polite" style="position:sticky;top:18px"><h2>&nbsp;</h2></div></div></div></div>
+
+<section class="soft" style="margin-top:60px"><div class="wrap"><h2>The reporting days of 2027</h2><p id="sum" style="margin:10px 0 20px;max-width:78ch"></p><div class="scroll"><table class="folds" id="dates"></table></div><div class="row" style="margin-top:18px"><button class="btn small" type="button" id="ics">Save the dates for my calendar</button><button class="btn small" type="button" id="csv">Save as a list</button></div></div></section>
+
+<section><div class="wrap"><h2>When can all of them talk?</h2><p style="margin:10px 0 24px;max-width:78ch">Office hours from 8:00 to 17:00 local time, on the day that you chose above. Click an office to see the day from there.</p><div class="with-answer"><div id="clock"></div><div class="answer move" id="clock-said" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
+
+<section class="soft"><div class="wrap two"><div><h2>What a calendar does not show</h2></div><div>
+<p>In 2027, Ramadan is expected from about 7 February to 8 March. In many offices the working day is shorter in this month, and I would not ask for an answer in the late afternoon.</p>
+<p style="margin-top:12px">In Norway many people are away for most of July. A deadline in July needs a name for every absent colleague.</p>
+<p style="margin-top:12px">Between a holiday and a weekend many people take one more day off. I ask the local colleague before I fix a date, because no list knows this.</p>
+<p class="note" style="margin-top:18px">Holidays: open source package <a href="https://pypi.org/project/holidays/">holidays</a>, version 0.111, nationwide or for the region of the city. Dates that depend on the moon are estimates. <a href="https://github.com/barata90/everyone-accounted-for/blob/main/pages/calendar_page.py">The code</a></p></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><p><b>Amrin Barata</b></p><p>Statistician with more than ten years in official statistics, now a master's student in artificial intelligence.</p><p style="margin-top:12px"><a href="https://github.com/barata90/everyone-accounted-for">All code on GitHub</a></p></div>
+<nav aria-label="Main pages again"><ul><li><a href="/">Start</a></li><li><a href="/check">Headcount check</a></li><li><a href="/report">Dashboard</a></li><li><a href="/build">Build a report</a></li><li><a href="/desk">Question desk</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/training">Training</a></li><li><a href="/skills">Skills</a></li></ul></nav>
+<nav aria-label="More pages"><ul><li><a href="/tests">Tests before release</a></li><li><a href="/better">Faster and simpler</a></li><li><a href="/calendar">Dates for every country</a></li><li><a href="/systems">Workday, Power Platform, Salesforce</a></li><li><a href="/nusabi">NusaBI, my own Power BI</a></li><li><a href="/downloads">Downloads</a></li><li><a href="/method">Method and limits</a></li></ul></nav>
+<p class="fine">The people are real, and nobody is named. Data: <a href="https://data.opm.gov">Federal Workforce Data</a>, U.S. Office of Personnel Management, public domain; <a href="https://doi.org/10.24432/C57S4H">Incident management process log</a>, UCI Machine Learning Repository, CC BY 4.0; <a href="https://www.bls.gov/jlt/">Job Openings and Labor Turnover Survey</a>, U.S. Bureau of Labor Statistics. This is an independent study. None of these publishers has reviewed it.</p>
+</div></footer>
+</body>
+</html>

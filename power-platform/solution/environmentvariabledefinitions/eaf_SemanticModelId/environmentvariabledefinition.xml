@@ -1,0 +1,12 @@
+<environmentvariabledefinition schemaname="eaf_SemanticModelId">
+  <description default="Power BI model with the checks">
+    <label description="Power BI model with the checks" languagecode="1033" />
+  </description>
+  <displayname default="Semantic model id">
+    <label description="Semantic model id" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <type>100000000</type>
+</environmentvariabledefinition>

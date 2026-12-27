@@ -1,0 +1,12 @@
+<environmentvariabledefinition schemaname="eaf_ChannelId">
+  <description default="The channel of the reporting desk">
+    <label description="The channel of the reporting desk" languagecode="1033" />
+  </description>
+  <displayname default="Channel id">
+    <label description="Channel id" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <type>100000000</type>
+</environmentvariabledefinition>

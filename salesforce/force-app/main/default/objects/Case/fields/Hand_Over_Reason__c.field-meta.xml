@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hand_Over_Reason__c</fullName>
+    <inlineHelpText>One sentence. It shows where the list of who knows what is wrong.</inlineHelpText>
+    <label>Why was it handed over again?</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

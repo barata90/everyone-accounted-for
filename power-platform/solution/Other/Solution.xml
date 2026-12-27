@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.1.0.643" SolutionPackageVersion="9.1" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SolutionManifest>
+    <UniqueName>RequestsAndRelease</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="Requests and release" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.0.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>EveryoneAccountedFor</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="Everyone Accounted For" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>eaf</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>52740</CustomizationOptionValuePrefix>
+      <Addresses />
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="29" id="{877d5ad3-389e-5e77-b37e-bf49d837467f}" behavior="0" />
+      <RootComponent type="29" id="{04be3373-f777-5889-b84d-c847704fd13d}" behavior="0" />
+      <RootComponent type="29" id="{0882779d-e856-5efc-ba30-b652ea27420f}" behavior="0" />
+      <RootComponent type="380" schemaName="eaf_SiteUrl" behavior="0" />
+      <RootComponent type="380" schemaName="eaf_WorkspaceId" behavior="0" />
+      <RootComponent type="380" schemaName="eaf_SemanticModelId" behavior="0" />
+      <RootComponent type="380" schemaName="eaf_ReportingLead" behavior="0" />
+      <RootComponent type="380" schemaName="eaf_Deputy" behavior="0" />
+      <RootComponent type="380" schemaName="eaf_DataOwner" behavior="0" />
+      <RootComponent type="380" schemaName="eaf_Readers" behavior="0" />
+      <RootComponent type="380" schemaName="eaf_TeamId" behavior="0" />
+      <RootComponent type="380" schemaName="eaf_ChannelId" behavior="0" />
+    </RootComponents>
+    <MissingDependencies />
+  </SolutionManifest>
+</ImportExportXml>

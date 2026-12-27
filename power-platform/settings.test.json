@@ -1,0 +1,67 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "eaf_SiteUrl",
+      "Value": "https://example.sharepoint.com/sites/reporting"
+    },
+    {
+      "SchemaName": "eaf_WorkspaceId",
+      "Value": ""
+    },
+    {
+      "SchemaName": "eaf_SemanticModelId",
+      "Value": ""
+    },
+    {
+      "SchemaName": "eaf_ReportingLead",
+      "Value": "reporting.lead@example.com"
+    },
+    {
+      "SchemaName": "eaf_Deputy",
+      "Value": "reporting.deputy@example.com"
+    },
+    {
+      "SchemaName": "eaf_DataOwner",
+      "Value": "data.owner@example.com"
+    },
+    {
+      "SchemaName": "eaf_Readers",
+      "Value": "people.report.readers@example.com"
+    },
+    {
+      "SchemaName": "eaf_TeamId",
+      "Value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "SchemaName": "eaf_ChannelId",
+      "Value": "19:reporting-desk@thread.tacv2"
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "eaf_sharepoint",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    },
+    {
+      "LogicalName": "eaf_outlook",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+    },
+    {
+      "LogicalName": "eaf_teams",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+    },
+    {
+      "LogicalName": "eaf_approvals",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+    },
+    {
+      "LogicalName": "eaf_powerbi",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_powerbi"
+    }
+  ]
+}

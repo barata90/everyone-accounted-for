@@ -1,0 +1,12 @@
+<environmentvariabledefinition schemaname="eaf_TeamId">
+  <description default="The team in Microsoft Teams">
+    <label description="The team in Microsoft Teams" languagecode="1033" />
+  </description>
+  <displayname default="Team id">
+    <label description="Team id" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <type>100000000</type>
+</environmentvariabledefinition>

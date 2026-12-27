@@ -1,0 +1,745 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_sharepoint"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_outlook"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_teams": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_teams"
+        },
+        "api": {
+          "name": "shared_teams"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_approvals"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      },
+      "shared_powerbi": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "eaf_powerbi"
+        },
+        "api": {
+          "name": "shared_powerbi"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "eaf_SiteUrl": {
+          "defaultValue": "https://example.sharepoint.com/sites/reporting",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_SiteUrl",
+            "description": "Address of the SharePoint site with the lists"
+          }
+        },
+        "eaf_WorkspaceId": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_WorkspaceId",
+            "description": "Power BI workspace"
+          }
+        },
+        "eaf_SemanticModelId": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_SemanticModelId",
+            "description": "Power BI model with the checks"
+          }
+        },
+        "eaf_ReportingLead": {
+          "defaultValue": "reporting.lead@example.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_ReportingLead",
+            "description": "Decides whether the monthly numbers go out"
+          }
+        },
+        "eaf_Deputy": {
+          "defaultValue": "reporting.deputy@example.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_Deputy",
+            "description": "Decides when the lead does not answer within a day"
+          }
+        },
+        "eaf_Readers": {
+          "defaultValue": "people.report.readers@example.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_Readers",
+            "description": "Everybody who gets the monthly numbers"
+          }
+        },
+        "eaf_TeamId": {
+          "defaultValue": "00000000-0000-0000-0000-000000000000",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_TeamId",
+            "description": "The team in Microsoft Teams"
+          }
+        },
+        "eaf_ChannelId": {
+          "defaultValue": "19:reporting-desk@thread.tacv2",
+          "type": "String",
+          "metadata": {
+            "schemaName": "eaf_ChannelId",
+            "description": "The channel of the reporting desk"
+          }
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Week",
+            "interval": 1,
+            "timeZone": "Singapore Standard Time",
+            "schedule": {
+              "weekDays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "hours": [
+                8
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Do_the_work": {
+          "type": "Scope",
+          "actions": {
+            "Reporting_day": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@parameters('eaf_SiteUrl')",
+                  "table": "Reporting days",
+                  "$filter": "Title eq '@{formatDateTime(utcNow(),'yyyy-MM-dd')}' and Status eq 'Planned'",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Is_it_a_reporting_day": {
+              "type": "If",
+              "expression": {
+                "greater": [
+                  "@length(outputs('Reporting_day')?['body/value'])",
+                  0
+                ]
+              },
+              "actions": {
+                "Read_the_checks": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_powerbi",
+                      "operationId": "ExecuteDatasetQuery",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi"
+                    },
+                    "parameters": {
+                      "groupid": "@parameters('eaf_WorkspaceId')",
+                      "datasetid": "@parameters('eaf_SemanticModelId')",
+                      "query/query": "EVALUATE\nVAR Newest = MAX ( Months[Month] )\nVAR Now = FILTER ( Months, Months[Month] = Newest )\nRETURN ROW (\n    \"Month\", FORMAT ( Newest, \"yyyy-mm\" ),\n    \"MonthName\", FORMAT ( Newest, \"mmmm yyyy\" ),\n    \"Decision\", MAXX ( Now, Months[Decision] ),\n    \"People\", FORMAT ( SUMX ( Now, Months[Reported people] ), \"#,0\" ),\n    \"Best\", FORMAT ( SUMX ( Now, Months[Best people] ), \"#,0\" ),\n    \"Difference\", FORMAT ( ABS ( SUMX ( Now, Months[Difference people] ) ), \"#,0\" )\n)"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                },
+                "Newest_month": {
+                  "type": "Compose",
+                  "inputs": "@first(outputs('Read_the_checks')?['body/firstTableRows'])",
+                  "runAfter": {
+                    "Read_the_checks": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Is_last_month_there": {
+                  "type": "If",
+                  "expression": {
+                    "equals": [
+                      "@outputs('Newest_month')?['[Month]']",
+                      "@formatDateTime(addToTime(startOfMonth(utcNow()),-1,'Month'),'yyyy-MM')"
+                    ]
+                  },
+                  "actions": {
+                    "What_do_the_checks_say": {
+                      "type": "Switch",
+                      "expression": "@outputs('Newest_month')?['[Decision]']",
+                      "runAfter": {},
+                      "cases": {
+                        "Hold": {
+                          "case": "Hold",
+                          "actions": {
+                            "Units_to_ask": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_powerbi",
+                                  "operationId": "ExecuteDatasetQuery",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi"
+                                },
+                                "parameters": {
+                                  "groupid": "@parameters('eaf_WorkspaceId')",
+                                  "datasetid": "@parameters('eaf_SemanticModelId')",
+                                  "query/query": "EVALUATE\nTOPN ( 5,\n    ADDCOLUMNS ( VALUES ( Units[Unit] ), \"Open\", CALCULATE ( [Not explained], LASTDATE ( Months[Month] ) ) ),\n    [Open], DESC\n)"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              },
+                              "runAfter": {}
+                            },
+                            "For_each_unit": {
+                              "type": "Foreach",
+                              "foreach": "@outputs('Units_to_ask')?['body/firstTableRows']",
+                              "runAfter": {
+                                "Units_to_ask": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "actions": {
+                                "Contact_of_the_unit": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_sharepointonline",
+                                      "operationId": "GetItems",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                    },
+                                    "parameters": {
+                                      "dataset": "@parameters('eaf_SiteUrl')",
+                                      "table": "Units",
+                                      "$filter": "Title eq '@{items('For_each_unit')?['Units[Unit]']}'",
+                                      "$top": 1
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  },
+                                  "runAfter": {}
+                                },
+                                "Ask_the_unit": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_office365",
+                                      "operationId": "SendEmailV2",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                                    },
+                                    "parameters": {
+                                      "emailMessage/To": "@coalesce(first(outputs('Contact_of_the_unit')?['body/value'])?['Contact'],parameters('eaf_ReportingLead'))",
+                                      "emailMessage/Subject": "A question about your people in @{outputs('Newest_month')?['[MonthName]']}",
+                                      "emailMessage/Body": "<p>In the file of @{outputs('Newest_month')?['[MonthName]']}, @{items('For_each_unit')?['[Open]']} people of @{items('For_each_unit')?['Units[Unit]']} are missing, and we have no leaving record for them.</p><p>Did your file arrive complete? Did a group move to another unit? A short answer is enough. Please do not send names.</p>",
+                                      "emailMessage/Importance": "Normal"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  },
+                                  "runAfter": {
+                                    "Contact_of_the_unit": [
+                                      "Succeeded"
+                                    ]
+                                  }
+                                },
+                                "Keep_the_question": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_sharepointonline",
+                                      "operationId": "PostItem",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                    },
+                                    "parameters": {
+                                      "dataset": "@parameters('eaf_SiteUrl')",
+                                      "table": "Questions to units",
+                                      "item/Title": "@{items('For_each_unit')?['Units[Unit]']}",
+                                      "item/Month": "@outputs('Newest_month')?['[Month]']",
+                                      "item/People": "@items('For_each_unit')?['[Open]']",
+                                      "item/Status/Value": "Asked"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  },
+                                  "runAfter": {
+                                    "Ask_the_unit": [
+                                      "Succeeded"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            "Tell_the_readers_it_is_late": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_office365",
+                                  "operationId": "SendEmailV2",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                                },
+                                "parameters": {
+                                  "emailMessage/To": "@parameters('eaf_Readers')",
+                                  "emailMessage/Subject": "The headcount of @{outputs('Newest_month')?['[MonthName]']} comes later",
+                                  "emailMessage/Body": "<p>The numbers of @{outputs('Newest_month')?['[MonthName]']} do not add up yet: @{outputs('Newest_month')?['[Difference]']} people are not explained. We have asked the units, and we will write again tomorrow.</p><p>Please keep using the number of the month before.</p>",
+                                  "emailMessage/Importance": "Normal"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              },
+                              "runAfter": {
+                                "For_each_unit": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "Try_again_tomorrow": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_sharepointonline",
+                                  "operationId": "PatchItem",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                },
+                                "parameters": {
+                                  "dataset": "@parameters('eaf_SiteUrl')",
+                                  "table": "Reporting days",
+                                  "id": "@first(outputs('Reporting_day')?['body/value'])?['ID']",
+                                  "item/Title": "@{formatDateTime(addDays(utcNow(),1),'yyyy-MM-dd')}",
+                                  "item/Comment": "The checks said: do not publish yet"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              },
+                              "runAfter": {
+                                "Tell_the_readers_it_is_late": [
+                                  "Succeeded"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "default": {
+                        "actions": {
+                          "Ask_the_lead": {
+                            "type": "OpenApiConnectionWebhook",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_approvals",
+                                "operationId": "StartAndWaitForAnApproval",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                              },
+                              "parameters": {
+                                "approvalType": "Basic",
+                                "WebhookApprovalCreationInput/title": "Can the headcount of @{outputs('Newest_month')?['[MonthName]']} go out?",
+                                "WebhookApprovalCreationInput/assignedTo": "@parameters('eaf_ReportingLead')",
+                                "WebhookApprovalCreationInput/details": "The checks say: @{outputs('Newest_month')?['[Decision]']}. People: @{outputs('Newest_month')?['[People]']}. Not explained: @{outputs('Newest_month')?['[Difference]']}. Best estimate: @{outputs('Newest_month')?['[Best]']}.",
+                                "WebhookApprovalCreationInput/enableNotifications": true
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            },
+                            "runAfter": {},
+                            "limit": {
+                              "timeout": "P1D"
+                            }
+                          },
+                          "Did_the_lead_say_yes": {
+                            "type": "If",
+                            "expression": {
+                              "equals": [
+                                "@outputs('Ask_the_lead')?['body/outcome']",
+                                "Approve"
+                              ]
+                            },
+                            "actions": {
+                              "Send_to_the_readers": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_office365",
+                                    "operationId": "SendEmailV2",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                                  },
+                                  "parameters": {
+                                    "emailMessage/To": "@parameters('eaf_Readers')",
+                                    "emailMessage/Subject": "Headcount of @{outputs('Newest_month')?['[MonthName]']}",
+                                    "emailMessage/Body": "<p>At the end of @{outputs('Newest_month')?['[MonthName]']} we were <b>@{outputs('Newest_month')?['[People]']}</b> people.</p>@{if(equals(outputs('Newest_month')?['[Decision]'],'Publish'),'',concat('<p>Please note: joining and leaving records do not explain ',outputs('Newest_month')?['[Difference]'],' of the change. Our best estimate is ',outputs('Newest_month')?['[Best]'],' people. We are asking the units and will correct the number if needed.</p>'))}<p>Questions? Reply to this message.</p>",
+                                    "emailMessage/Importance": "Normal"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                },
+                                "runAfter": {}
+                              },
+                              "Write_down_who_decided": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_sharepointonline",
+                                    "operationId": "PatchItem",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                  },
+                                  "parameters": {
+                                    "dataset": "@parameters('eaf_SiteUrl')",
+                                    "table": "Reporting days",
+                                    "id": "@first(outputs('Reporting_day')?['body/value'])?['ID']",
+                                    "item/Title": "@first(outputs('Reporting_day')?['body/value'])?['Title']",
+                                    "item/Status/Value": "Sent",
+                                    "item/Decision": "@outputs('Newest_month')?['[Decision]']",
+                                    "item/DecidedBy": "@first(outputs('Ask_the_lead')?['body/responses'])?['responder/displayName']"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                },
+                                "runAfter": {
+                                  "Send_to_the_readers": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              }
+                            },
+                            "else": {
+                              "actions": {
+                                "Write_down_the_reason": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_sharepointonline",
+                                      "operationId": "PatchItem",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                    },
+                                    "parameters": {
+                                      "dataset": "@parameters('eaf_SiteUrl')",
+                                      "table": "Reporting days",
+                                      "id": "@first(outputs('Reporting_day')?['body/value'])?['ID']",
+                                      "item/Title": "@first(outputs('Reporting_day')?['body/value'])?['Title']",
+                                      "item/Status/Value": "Not sent",
+                                      "item/Comment": "@coalesce(first(outputs('Ask_the_lead')?['body/responses'])?['comments'],'Nobody answered')"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  },
+                                  "runAfter": {}
+                                },
+                                "Tell_the_desk": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_teams",
+                                      "operationId": "PostMessageToConversation",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                                    },
+                                    "parameters": {
+                                      "poster": "Flow bot",
+                                      "location": "Channel",
+                                      "body/recipient/groupId": "@parameters('eaf_TeamId')",
+                                      "body/recipient/channelId": "@parameters('eaf_ChannelId')",
+                                      "body/messageBody": "<p>The numbers of @{outputs('Newest_month')?['[MonthName]']} did <b>not</b> go out. The reason is in the list Reporting days.</p>"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  },
+                                  "runAfter": {
+                                    "Write_down_the_reason": [
+                                      "Succeeded"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "Ask_the_lead": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "Ask_the_deputy": {
+                            "type": "OpenApiConnectionWebhook",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_approvals",
+                                "operationId": "StartAndWaitForAnApproval",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                              },
+                              "parameters": {
+                                "approvalType": "Basic",
+                                "WebhookApprovalCreationInput/title": "No answer yet: can the headcount of @{outputs('Newest_month')?['[MonthName]']} go out?",
+                                "WebhookApprovalCreationInput/assignedTo": "@parameters('eaf_Deputy')",
+                                "WebhookApprovalCreationInput/details": "The lead did not answer within a day. The checks say: @{outputs('Newest_month')?['[Decision]']}. People: @{outputs('Newest_month')?['[People]']}. Not explained: @{outputs('Newest_month')?['[Difference]']}.",
+                                "WebhookApprovalCreationInput/enableNotifications": true
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            },
+                            "runAfter": {
+                              "Ask_the_lead": [
+                                "TimedOut"
+                              ]
+                            },
+                            "limit": {
+                              "timeout": "P1D"
+                            }
+                          },
+                          "Did_the_deputy_say_yes": {
+                            "type": "If",
+                            "expression": {
+                              "equals": [
+                                "@outputs('Ask_the_deputy')?['body/outcome']",
+                                "Approve"
+                              ]
+                            },
+                            "actions": {
+                              "Send_to_the_readers_2": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_office365",
+                                    "operationId": "SendEmailV2",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                                  },
+                                  "parameters": {
+                                    "emailMessage/To": "@parameters('eaf_Readers')",
+                                    "emailMessage/Subject": "Headcount of @{outputs('Newest_month')?['[MonthName]']}",
+                                    "emailMessage/Body": "<p>At the end of @{outputs('Newest_month')?['[MonthName]']} we were <b>@{outputs('Newest_month')?['[People]']}</b> people.</p>@{if(equals(outputs('Newest_month')?['[Decision]'],'Publish'),'',concat('<p>Please note: joining and leaving records do not explain ',outputs('Newest_month')?['[Difference]'],' of the change. Our best estimate is ',outputs('Newest_month')?['[Best]'],' people. We are asking the units and will correct the number if needed.</p>'))}<p>Questions? Reply to this message.</p>",
+                                    "emailMessage/Importance": "Normal"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                },
+                                "runAfter": {}
+                              },
+                              "Write_down_who_decided_2": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_sharepointonline",
+                                    "operationId": "PatchItem",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                  },
+                                  "parameters": {
+                                    "dataset": "@parameters('eaf_SiteUrl')",
+                                    "table": "Reporting days",
+                                    "id": "@first(outputs('Reporting_day')?['body/value'])?['ID']",
+                                    "item/Title": "@first(outputs('Reporting_day')?['body/value'])?['Title']",
+                                    "item/Status/Value": "Sent",
+                                    "item/Decision": "@outputs('Newest_month')?['[Decision]']",
+                                    "item/DecidedBy": "@first(outputs('Ask_the_deputy')?['body/responses'])?['responder/displayName']"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                },
+                                "runAfter": {
+                                  "Send_to_the_readers_2": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              }
+                            },
+                            "else": {
+                              "actions": {
+                                "Write_down_the_reason_2": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_sharepointonline",
+                                      "operationId": "PatchItem",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                    },
+                                    "parameters": {
+                                      "dataset": "@parameters('eaf_SiteUrl')",
+                                      "table": "Reporting days",
+                                      "id": "@first(outputs('Reporting_day')?['body/value'])?['ID']",
+                                      "item/Title": "@first(outputs('Reporting_day')?['body/value'])?['Title']",
+                                      "item/Status/Value": "Not sent",
+                                      "item/Comment": "@coalesce(first(outputs('Ask_the_deputy')?['body/responses'])?['comments'],'Nobody answered')"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  },
+                                  "runAfter": {}
+                                },
+                                "Tell_the_desk_2": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_teams",
+                                      "operationId": "PostMessageToConversation",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                                    },
+                                    "parameters": {
+                                      "poster": "Flow bot",
+                                      "location": "Channel",
+                                      "body/recipient/groupId": "@parameters('eaf_TeamId')",
+                                      "body/recipient/channelId": "@parameters('eaf_ChannelId')",
+                                      "body/messageBody": "<p>The numbers of @{outputs('Newest_month')?['[MonthName]']} did <b>not</b> go out. The reason is in the list Reporting days.</p>"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  },
+                                  "runAfter": {
+                                    "Write_down_the_reason_2": [
+                                      "Succeeded"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            "runAfter": {
+                              "Ask_the_deputy": [
+                                "Succeeded",
+                                "TimedOut"
+                              ]
+                            }
+                          },
+                          "Decided": {
+                            "type": "Compose",
+                            "inputs": "Decided",
+                            "runAfter": {
+                              "Did_the_lead_say_yes": [
+                                "Succeeded",
+                                "Skipped"
+                              ],
+                              "Did_the_deputy_say_yes": [
+                                "Succeeded",
+                                "Skipped"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Say_that_the_file_is_missing": {
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_teams",
+                            "operationId": "PostMessageToConversation",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                          },
+                          "parameters": {
+                            "poster": "Flow bot",
+                            "location": "Channel",
+                            "body/recipient/groupId": "@parameters('eaf_TeamId')",
+                            "body/recipient/channelId": "@parameters('eaf_ChannelId')",
+                            "body/messageBody": "<p>Today is a reporting day, but the file of last month has not arrived. The newest month is @{outputs('Newest_month')?['[MonthName]']}. Nothing was sent.</p>"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        },
+                        "runAfter": {}
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Newest_month": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Reporting_day": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {}
+        },
+        "Find_what_failed": {
+          "type": "Query",
+          "inputs": {
+            "from": "@result('Do_the_work')",
+            "where": "@or(equals(item()?['status'],'Failed'),equals(item()?['status'],'TimedOut'))"
+          },
+          "runAfter": {
+            "Do_the_work": [
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        "Tell_the_team": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_teams",
+              "operationId": "PostMessageToConversation",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+            },
+            "parameters": {
+              "poster": "Flow bot",
+              "location": "Channel",
+              "body/recipient/groupId": "@parameters('eaf_TeamId')",
+              "body/recipient/channelId": "@parameters('eaf_ChannelId')",
+              "body/messageBody": "<p><b>Release of the monthly numbers has stopped.</b> Step: @{first(body('Find_what_failed'))?['name']}. Please look at the run and finish this one by hand.</p>"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "Find_what_failed": [
+              "Succeeded"
+            ]
+          }
+        },
+        "End_as_failed": {
+          "type": "Terminate",
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "code": "Stopped",
+              "message": "@{first(body('Find_what_failed'))?['name']}"
+            }
+          },
+          "runAfter": {
+            "Tell_the_team": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

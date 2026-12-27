@@ -1,0 +1,12 @@
+<environmentvariabledefinition schemaname="eaf_Readers">
+  <description default="Everybody who gets the monthly numbers">
+    <label description="Everybody who gets the monthly numbers" languagecode="1033" />
+  </description>
+  <displayname default="Readers">
+    <label description="Readers" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>1</isrequired>
+  <type>100000000</type>
+</environmentvariabledefinition>

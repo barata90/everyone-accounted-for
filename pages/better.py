@@ -16,7 +16,7 @@ STEPS = [
 CHANGES = [
     {"name": "One request form with five questions", "effort": "One week", "who": "Everybody who asks, and the desk", "why": "The desk had to ask back in 22% of all cases, and these cases were late almost twice as often as similar ones.",
      "effect": "fewer cases that wait, and a first answer on the same day.", "measure": "share of cases in which the desk has to ask back, before and after.", "first": "Read the last 50 requests and mark the fact that was missing in each."},
-    {"name": "Six checks before any headcount goes out", "effort": "Two weeks", "who": "Leaders, and the team that answers their questions", "why": "Two of the last fourteen months would have shown a fall in headcount that did not happen.",
+    {"name": "Six checks before any headcount goes out", "effort": "Two weeks", "who": "Leaders, and the team that answers their questions", "why": "In June 2026 the first number showed a fall of 72,693 people. The corrected file shows a rise of 9,540. The checks stop the first number.",
      "effect": "no correction after publication, and a note that explains the number.", "measure": "number of corrections after publication in a year.", "first": "Run the checks on the last twelve months and show the team what they would have found."},
     {"name": "One owner for every case", "effort": "One meeting", "who": "The person who waits for the answer", "why": "43% of cases with one hand-over were late, and 86% of cases with five or more.",
      "effect": "fewer hand-overs, and one name to call.", "measure": "average number of hand-overs.", "first": "Agree on the rule in the team meeting, and try it for four weeks."},
