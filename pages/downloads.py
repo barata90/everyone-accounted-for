@@ -32,7 +32,17 @@ def size(name: str) -> str:
 
 
 def write():
-    parts = "".join(f'<h2 style="margin:{44 if i else 8}px 0 14px">{title}</h2>' + table(["File", "What it is for", "Size"], [[f'<a href="/files/{f}" download><b>{name}</b></a>', what, size(f)] for f, name, what in files], right=(2,)) for i, (title, files) in enumerate(FILES))
+    parts = "".join(
+        f'<h2 style="margin:{44 if i else 8}px 0 14px">{title}</h2>'
+        + table(["File", "What it is for", "Size"], [[f'<a href="/files/{f}" download><b>{name}</b></a>', what, size(f)] for f, name, what in files], right=(2,))
+        for i, (title, files) in enumerate(FILES)
+    )
     body = f"""<div class="wrap intro"><h1>Take it with you</h1><p class="lead">All files are free to use and to change. None of them contains a name, a macro or a link to another file.</p></div>
 <div class="wrap" style="padding-bottom:70px">{parts}<p style="margin-top:34px;max-width:78ch">Privacy note, message templates and the plan for 90 days are {folder("docs", "text files in the repository")}. The whole project, with all data that the pages use, is {folder("", "on GitHub")}.</p></div>"""
-    page("downloads", "Downloads", "Excel files, guides, training slides, a Power BI project, a Power Platform solution and a Salesforce package. Free to use and to change.", body, "/downloads")
+    page(
+        "downloads",
+        "Downloads",
+        "Excel files, guides, training slides, a Power BI project, a Power Platform solution and a Salesforce package. Free to use and to change.",
+        body,
+        "/downloads",
+    )

@@ -59,7 +59,14 @@ class Paper:
         self.foot(title)
 
     def fonts(self):
-        for name, size, before, after in (("Normal", 11, 0, 7), ("Title", 26, 0, 4), ("Heading 1", 18, 20, 8), ("Heading 2", 13.5, 14, 5), ("List Number", 11, 0, 4), ("List Bullet", 11, 0, 4)):
+        for name, size, before, after in (
+            ("Normal", 11, 0, 7),
+            ("Title", 26, 0, 4),
+            ("Heading 1", 18, 20, 8),
+            ("Heading 2", 13.5, 14, 5),
+            ("List Number", 11, 0, 4),
+            ("List Bullet", 11, 0, 4),
+        ):
             st = self.d.styles[name]
             st.font.name, st.font.size, st.font.color.rgb = "Arial", Pt(size), INK
             st.font.bold = name.startswith(("Title", "Heading"))

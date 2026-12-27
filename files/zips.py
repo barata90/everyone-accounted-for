@@ -35,7 +35,11 @@ def solution() -> None:
         return print("power-platform-solution.zip stays as it is, because the tool pac is not here")
     with tempfile.TemporaryDirectory() as box:
         file = Path(box) / "solution.zip"
-        subprocess.run(["pac", "solution", "pack", "--folder", str(ROOT / "power-platform" / "solution"), "--zipfile", str(file), "--packagetype", "Unmanaged"], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(
+            ["pac", "solution", "pack", "--folder", str(ROOT / "power-platform" / "solution"), "--zipfile", str(file), "--packagetype", "Unmanaged"],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
         with zipfile.ZipFile(file) as old, zipfile.ZipFile(OUT / "power-platform-solution.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as new:
             for name in sorted(old.namelist()):
                 info = zipfile.ZipInfo(name, DAY)

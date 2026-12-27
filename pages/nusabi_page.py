@@ -29,34 +29,76 @@ def write():
     formulas = []
     for id_ in SHOW:
         m, rule = by[id_], by[id_].get("smallest")
-        formulas.append({"name": m["name"], "why": m.get("description", ""), "nusabi": m["expression"], "bi": f"IF([{by[rule['of']]['name']}] >= {rule['min']}, {m['expression']})" if rule else m["expression"], "rule": bool(rule)})
+        formulas.append(
+            {
+                "name": m["name"],
+                "why": m.get("description", ""),
+                "nusabi": m["expression"],
+                "bi": f"IF([{by[rule['of']]['name']}] >= {rule['min']}, {m['expression']})" if rule else m["expression"],
+                "rule": bool(rule),
+            }
+        )
     (DATA / "nusabi.json").write_text(json.dumps({"questions": QUESTIONS, "formulas": formulas}, ensure_ascii=False))
     buttons = "".join(f'<li><button type="button" data-q="{i}" aria-pressed="{str(i == 0).lower()}">{q["q"]}</button></li>' for i, q in enumerate(QUESTIONS))
     options = "".join(f'<option value="{i}"{" selected" if f["name"] == "Turnover" else ""}>{f["name"]}</option>' for i, f in enumerate(formulas))
     body = f"""<section class="peach" style="padding-top:clamp(36px,5vw,66px)"><div class="wrap"><h1 style="max-width:17ch">NusaBI, my own version of Power BI</h1><p class="lead">I built it alone, from the calculations to the charts, and I am still developing it. It runs in the browser, needs no licence, and your data stays on your computer.</p>
-<p class="row" style="margin-top:28px"><a class="btn main" href="/report">Open the dashboard</a><a class="btn" href="/report?edit">Change it in the editor</a><a class="btn" href="{NUSABI}">Try NusaBI with your own file</a></p>
-<a href="/report" style="display:block;margin-top:40px">{pic("report.webp", "The dashboard of this site, made with NusaBI: 30,232 people disappeared from the report in September 2026", lazy=False)}</a></div></section>
+<p class="row" style="margin-top:28px"><a class="btn main" href="/report">Open the dashboard</a><a class="btn" href="/report?edit">Change it in the editor</a><a class="btn" href="{
+        NUSABI
+    }">Try NusaBI with your own file</a></p>
+<a href="/report" style="display:block;margin-top:40px">{
+        pic("report.webp", "The dashboard of this site, made with NusaBI: 30,232 people disappeared from the report in September 2026", lazy=False)
+    }</a></div></section>
 
 <section><div class="wrap"><h2>New charts for people data</h2><p style="margin:10px 0 22px;max-width:78ch">I added these for this project, because standard charts did not answer the questions that HR teams ask. Choose a question.</p>
-<ol class="picks" id="questions">{buttons}</ol><div class="with-answer" style="margin-top:28px"><figure><img class="shot" id="q-pic" src="/img/{QUESTIONS[0]["pic"]}" alt="{QUESTIONS[0]["alt"]}" width="1200" height="569"></figure><div class="answer miss" id="q-said" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
+<ol class="picks" id="questions">{buttons}</ol><div class="with-answer" style="margin-top:28px"><figure><img class="shot" id="q-pic" src="/img/{QUESTIONS[0]["pic"]}" alt="{
+        QUESTIONS[0]["alt"]
+    }" width="1200" height="569"></figure><div class="answer miss" id="q-said" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
 
-<section class="soft" id="formulas"><div class="wrap"><h2>One formula, two tools</h2><p style="margin:10px 0 22px;max-width:78ch">The dashboard exists twice: in NusaBI and as a Power BI project. Both are written from the same {k["tables"]} tables, the same formulas and the same {k["pages"]} pages, so a change reaches both. NusaBI understands {about["functions"]} functions of the formula language that Power BI uses.</p>
+<section class="soft" id="formulas"><div class="wrap"><h2>One formula, two tools</h2><p style="margin:10px 0 22px;max-width:78ch">The dashboard exists twice: in NusaBI and as a Power BI project. Both are written from the same {
+        k["tables"]
+    } tables, the same formulas and the same {k["pages"]} pages, so a change reaches both. NusaBI understands {
+        about["functions"]
+    } functions of the formula language that Power BI uses.</p>
 <label class="field" style="max-width:420px">Number<select id="m-pick">{options}</select></label><p id="m-why" class="said" aria-live="polite" style="margin-top:20px"></p>
 <div class="two" style="margin-top:18px"><div><h3>In NusaBI</h3><pre class="wrapped" id="m-nusabi"></pre></div><div><h3>In Power BI</h3><pre class="wrapped" id="m-bi"></pre></div></div>
 <p style="margin-top:18px"><a href="/files/power-bi-project.zip">Download the Power BI project</a>. It opens in Power BI Desktop and reads its data from this site.</p></div></section>
 
-<section><div class="wrap"><h2>When I would use which</h2><p style="margin:10px 0 20px;max-width:78ch">NusaBI helps readers who have no licence, and files that must stay on one computer. In a large company it does not replace Power BI.</p>{table(["You need", "Power BI", "NusaBI"], [
-        ["<b>Rights for every reader, inside a company</b>", "Yes, with the accounts that people already have", "No. A published report is open to everybody who has the address"],
-        ["<b>New data every morning by itself</b>", "Yes, planned in the service", "Only if another program renews the files, as on this site"],
-        ["<b>A report for people without a licence</b>", "Only with a paid capacity, or as a public page", "Yes. One link, any modern browser"],
-        ["<b>A sensitive file that must not be uploaded</b>", "Power BI Desktop, on a Windows computer", "Yes. The file never leaves the browser"],
-        ["<b>A sentence for every click</b>", "Possible with measures and tooltips, one by one", "Built in, for every chart"],
-        ["<b>Help from a company when something breaks</b>", "Yes", "Only me"],
-    ])}</div></section>
+<section><div class="wrap"><h2>When I would use which</h2><p style="margin:10px 0 20px;max-width:78ch">NusaBI helps readers who have no licence, and files that must stay on one computer. In a large company it does not replace Power BI.</p>{
+        table(
+            ["You need", "Power BI", "NusaBI"],
+            [
+                [
+                    "<b>Rights for every reader, inside a company</b>",
+                    "Yes, with the accounts that people already have",
+                    "No. A published report is open to everybody who has the address",
+                ],
+                ["<b>New data every morning by itself</b>", "Yes, planned in the service", "Only if another program renews the files, as on this site"],
+                ["<b>A report for people without a licence</b>", "Only with a paid capacity, or as a public page", "Yes. One link, any modern browser"],
+                ["<b>A sensitive file that must not be uploaded</b>", "Power BI Desktop, on a Windows computer", "Yes. The file never leaves the browser"],
+                ["<b>A sentence for every click</b>", "Possible with measures and tooltips, one by one", "Built in, for every chart"],
+                ["<b>Help from a company when something breaks</b>", "Yes", "Only me"],
+            ],
+        )
+    }</div></section>
 
-<section class="soft"><div class="wrap two"><div><h2>How it is made</h2><p style="margin-top:12px">TypeScript and React for the screens. My own translator turns each formula into database language, and DuckDB calculates it inside the browser.</p><p style="margin-top:12px">Today it has {about["visuals"]} kinds of charts, tables and filters, a step-by-step editor for cleaning data, and an interface in Indonesian and English. {n(about["tests"])} automatic tests compare its results with sums made by hand.</p><p style="margin-top:12px"><a href="{SOURCE}">The code of NusaBI</a>, and {code("nusabi/additions.patch", "the additions that this dashboard uses")}.</p></div>
+<section class="soft"><div class="wrap two"><div><h2>How it is made</h2><p style="margin-top:12px">TypeScript and React for the screens. My own translator turns each formula into database language, and DuckDB calculates it inside the browser.</p><p style="margin-top:12px">Today it has {
+        about["visuals"]
+    } kinds of charts, tables and filters, a step-by-step editor for cleaning data, and an interface in Indonesian and English. {
+        n(about["tests"])
+    } automatic tests compare its results with sums made by hand.</p><p style="margin-top:12px"><a href="{SOURCE}">The code of NusaBI</a>, and {
+        code("nusabi/additions.patch", "the additions that this dashboard uses")
+    }.</p></div>
 <div><h2>Still in development</h2><p style="margin-top:12px">I use it in every project, and every project adds something. This one added four charts, the explanations after a click, and the rule that hides small groups.</p><p style="margin-top:12px">Next on my list:</p><ul style="margin:8px 0 0 20px"><li>Sign-in for readers, so that a report can be shared with some people only</li><li>Reports that open from one link, with the data inside</li><li>Relationships in both directions between tables</li></ul></div></div></section>"""
     style = """.picks{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.picks button{padding:9px 14px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-weight:560;font-size:16px;text-align:left;cursor:pointer}.picks button:hover{border-color:var(--ink)}.picks [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 pre.wrapped{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1.5px solid var(--line-2);min-height:120px}pre.wrapped mark{background:var(--move-soft);color:inherit;border-radius:3px}
 #q-pic{transition:opacity .18s}"""
-    page("nusabi", "NusaBI, my own version of Power BI", "A business intelligence tool that I built alone and still develop. It runs in the browser, and the dashboard of this site is made with it.", body, "/nusabi", ["nusabi"], peach=True, style=style)
+    page(
+        "nusabi",
+        "NusaBI, my own version of Power BI",
+        "A business intelligence tool that I built alone and still develop. It runs in the browser, and the dashboard of this site is made with it.",
+        body,
+        "/nusabi",
+        ["nusabi"],
+        peach=True,
+        style=style,
+    )

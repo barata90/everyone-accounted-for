@@ -86,10 +86,19 @@ def write():
             for c in cs:
                 ws[f"{c}{r}"].font, ws[f"{c}{r}"].alignment = font(), Alignment(horizontal="left", indent=1)
     for ws in (last, this):
-        ws.conditional_formatting.add(f"E{FIRST}:F{LAST}", FormulaRule(formula=[f'OR($E{FIRST}="Gone without a record",$E{FIRST}="Here without a record",$E{FIRST}="Twice in the list")'], fill=fill(ROSE_SOFT), font=font(color=ROSE, bold=True)))
+        ws.conditional_formatting.add(
+            f"E{FIRST}:F{LAST}",
+            FormulaRule(
+                formula=[f'OR($E{FIRST}="Gone without a record",$E{FIRST}="Here without a record",$E{FIRST}="Twice in the list")'],
+                fill=fill(ROSE_SOFT),
+                font=font(color=ROSE, bold=True),
+            ),
+        )
         ws.conditional_formatting.add(f"E{FIRST}:F{LAST}", FormulaRule(formula=[f'LEFT($E{FIRST},5)="Moved"'], fill=fill(PALE)))
         widths(ws, 20, 22, 18, 16, 36, 22)
-    left.conditional_formatting.add(f"D{FIRST}:D{LAST}", FormulaRule(formula=[f'OR($D{FIRST}="No",$D{FIRST}="Has a record, but is still here")'], fill=fill(ROSE_SOFT), font=font(color=ROSE, bold=True)))
+    left.conditional_formatting.add(
+        f"D{FIRST}:D{LAST}", FormulaRule(formula=[f'OR($D{FIRST}="No",$D{FIRST}="Has a record, but is still here")'], fill=fill(ROSE_SOFT), font=font(color=ROSE, bold=True))
+    )
     joined.conditional_formatting.add(f"C{FIRST}:C{LAST}", FormulaRule(formula=[f'$C{FIRST}="No"'], fill=fill(ROSE_SOFT), font=font(color=ROSE, bold=True)))
     widths(left, 20, 16, 24, 36)
     widths(joined, 20, 16, 34)
@@ -126,7 +135,15 @@ def write():
     out.conditional_formatting.add("C17:K17", FormulaRule(formula=["$C$17=0"], fill=fill(TEAL_SOFT)))
     put(out, "B19", "In one sentence", bold=True)
     out.merge_cells("C19:K19")
-    put(out, "C19", '="The list went from "&C8&" to "&C16&" people. "&(C13-C9-C10)&" people joined or left with a record, "&COUNTIF(' + rng(A, "E") + ',"Moved to another unit")&" moved to another unit, and "&(C14-C11)&" need a question to the unit. The real number of people is "&(C16-C15)&"."', wrap=True, size=11)
+    put(
+        out,
+        "C19",
+        '="The list went from "&C8&" to "&C16&" people. "&(C13-C9-C10)&" people joined or left with a record, "&COUNTIF('
+        + rng(A, "E")
+        + ',"Moved to another unit")&" moved to another unit, and "&(C14-C11)&" need a question to the unit. The real number of people is "&(C16-C15)&"."',
+        wrap=True,
+        size=11,
+    )
     out["C19"].fill = fill(PALE)
     out.row_dimensions[19].height = 50
 
@@ -151,7 +168,7 @@ def write():
     row = f"ROW({rng(A, 'A')})"
     for i in range(1, 11):
         r = 36 + i
-        k = f"SUMPRODUCT(SMALL(({rng(A, 'E')}<>\"Gone without a record\")*100000+{row},{i}))"
+        k = f'SUMPRODUCT(SMALL(({rng(A, "E")}<>"Gone without a record")*100000+{row},{i}))'
         put(out, f"B{r}", f'=IF({i}>-$C$11,"",INDEX({A}!$A:$A,{k}))', bold=True)
         put(out, f"C{r}", f'=IF(B{r}="","",INDEX({rng(A, "B")},MATCH(B{r},{rng(A, "A")},0)))')
         put(out, f"D{r}", f'=IF(B{r}="","","Did this person leave, and on which day? If not: why is the person not in the list?")')

@@ -45,4 +45,12 @@ def write():
 <section class="soft"><div class="wrap two"><div><h2>What runs by itself</h2><p style="margin-top:12px">Every working day a small program looks whether the publisher has a new month. When there is one, it follows every record, runs the six checks and writes a draft with the units to ask. Then it stops and calls a person.</p><p style="margin-top:12px">The draft appears as a task in the repository, with the decision in the title. {code(".github/workflows/month.yml", "The program")} and {code("gate/202610.md", "the draft for October 2026")} are public.</p></div>
 <div><h2>What I would not automate</h2><p style="margin-top:12px">The talk with the unit. A machine can write the question, but only a person hears that the office moved last week and three people are still on the old list.</p><p style="margin-top:12px">The decision to publish. A check can be wrong, and somebody has to stand behind the number.</p><p style="margin-top:12px">Anything about one single employee.</p></div></div></section>"""
     style = """.slide{display:grid;gap:10px;margin-bottom:24px;font-size:18px}.slide b{font-size:24px;font-weight:720}#steps input{width:96px;min-height:42px;padding:6px 10px;border:1.5px solid var(--line-2);border-radius:8px;font-size:17px}#steps td{vertical-align:middle}"""
-    page("better", "Faster and simpler: six changes and what they bring", "Where a reporting team loses time, which change comes first, and what it brings. With sliders and real cases.", body, "/better", ["better"], style=style)
+    page(
+        "better",
+        "Faster and simpler: six changes and what they bring",
+        "Where a reporting team loses time, which change comes first, and what it brings. With sliders and real cases.",
+        body,
+        "/better",
+        ["better"],
+        style=style,
+    )

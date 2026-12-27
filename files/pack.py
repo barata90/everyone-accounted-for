@@ -30,12 +30,25 @@ def load(name):
 
 def write():
     reasons, units, months = load("reasons"), load("units"), load("months")
-    reasons["close"] = {"name": "At the end", "kind": "Headcount", "order": 99, "meaning": "Everybody in the file of this month.", "todo": "Compare it with the start, and read the reasons in between."}
+    reasons["close"] = {
+        "name": "At the end",
+        "kind": "Headcount",
+        "order": 99,
+        "meaning": "Everybody in the file of this month.",
+        "todo": "Compare it with the start, and read the reasons in between.",
+    }
     cols = units["cols"]
     parts = sorted((k for k in reasons if k not in ("open", "close") and k in cols), key=lambda k: reasons[k]["order"])
     shown = months["months"][-MONTHS:]
     wb = Workbook()
-    walk, ask, deps, past, data, words = wb.active, wb.create_sheet("Units to ask"), wb.create_sheet("Departments"), wb.create_sheet("Months"), wb.create_sheet("Data"), wb.create_sheet("Definitions")
+    walk, ask, deps, past, data, words = (
+        wb.active,
+        wb.create_sheet("Units to ask"),
+        wb.create_sheet("Departments"),
+        wb.create_sheet("Months"),
+        wb.create_sheet("Data"),
+        wb.create_sheet("Definitions"),
+    )
     walk.title = "Headcount walk"
 
     # ---- data: one line for every unit and month
@@ -53,11 +66,29 @@ def write():
     label = lambda code: (lambda n, d: f"{n}, {d}" if code.endswith("~~") else f"{n} ({code})" if len(twice_named.get(n, ())) > 1 else n)(*units["names"][code])  # noqa: E731
     unexplained = [p for p in parts if reasons[p]["kind"] == "Not explained"]
     last_col = 5 + len(parts) + 5
-    col = {"Start": 5, **{p: 6 + i for i, p in enumerate(parts)}, "End": 6 + len(parts), "joins": 7 + len(parts), "leaves": 8 + len(parts), "open": 9 + len(parts), "order": last_col}
+    col = {
+        "Start": 5,
+        **{p: 6 + i for i, p in enumerate(parts)},
+        "End": 6 + len(parts),
+        "joins": 7 + len(parts),
+        "leaves": 8 + len(parts),
+        "open": 9 + len(parts),
+        "order": last_col,
+    }
     for ym in shown:
         for r in load(f"unit/{ym}")["rows"]:
             name = label(r[0])
-            values = [f"{name}|{long(ym)}", name, units["names"][r[0]][1], long(ym), r[where["open"]], *(r[where[p]] for p in parts), r[where["close"]], r[where["sent_joined"]], r[where["sent_left"]]]
+            values = [
+                f"{name}|{long(ym)}",
+                name,
+                units["names"][r[0]][1],
+                long(ym),
+                r[where["open"]],
+                *(r[where[p]] for p in parts),
+                r[where["close"]],
+                r[where["sent_joined"]],
+                r[where["sent_left"]],
+            ]
             for i, v in enumerate(values, 1):
                 c = data.cell(row, i, "under 10" if v is None else v)
                 c.font = font(9)
@@ -65,7 +96,9 @@ def write():
                     c.number_format = COUNT if i in (5, col["End"], col["joins"], col["leaves"]) else CHANGE
             data.cell(row, col["open"], "=" + "+".join(f"{L(col[p])}{row}" for p in unexplained)).number_format = CHANGE
             # the row number makes equal values different, so that every unit gets its own place in the list
-            data.cell(row, col["order"], f"=IF(AND(D{row}='Headcount walk'!$C$5,COUNT({L(col['open'])}{row})=1),ABS({L(col['open'])}{row})+ROW()/1000000,0)").number_format = "0.000000"
+            data.cell(
+                row, col["order"], f"=IF(AND(D{row}='Headcount walk'!$C$5,COUNT({L(col['open'])}{row})=1),ABS({L(col['open'])}{row})+ROW()/1000000,0)"
+            ).number_format = "0.000000"
             for k in ("open", "order"):
                 data.cell(row, col[k]).font = font(9)
             row += 1
@@ -109,14 +142,17 @@ def write():
     put(walk, "B5", "Month", bold=True)
     entry(walk, "C4", "All units")
     entry(walk, "C5", "September 2026")
-    for ref, source, text in (("C4", f"Definitions!$G${first_month}:$G${first_month + len(every)}", "a unit"), ("C5", f"Definitions!$F${first_month}:$F${first_month + MONTHS - 1}", "a month")):
+    for ref, source, text in (
+        ("C4", f"Definitions!$G${first_month}:$G${first_month + len(every)}", "a unit"),
+        ("C5", f"Definitions!$F${first_month}:$F${first_month + MONTHS - 1}", "a month"),
+    ):
         v = DataValidation(type="list", formula1=f"={source}", allow_blank=False, showErrorMessage=True, errorTitle="Not in the list", error=f"Please choose {text} from the list.")
         walk.add_data_validation(v)
         v.add(ref)
     put(walk, "G3", "Line of the data sheet", color="72657F", size=9)
     put(walk, "G4", f'=IF($C$4="All units",0,IFERROR(MATCH($C$4&"|"&$C$5,{KEY},0),-1))', color="72657F", size=9)
     head(walk, 8, ["", "Reason", "People", "Size", "What it means"], right="CD")
-    value = lambda k: f'=IF($G$4=0,SUMIFS({span(k)},{MONTH},$C$5),IF($G$4<0,0,N(INDEX({span(k)},$G$4))))'  # noqa: E731
+    value = lambda k: f"=IF($G$4=0,SUMIFS({span(k)},{MONTH},$C$5),IF($G$4<0,0,N(INDEX({span(k)},$G$4))))"  # noqa: E731
     first = 9
     order = ["open", *parts, "close"]
     kinds = {"Joined": TEAL, "Left": VIOLET, "Moved": "CE7C11", "Not explained": ROSE, "Small numbers": "CFC5DA", "Headcount": INK}
@@ -137,18 +173,30 @@ def write():
         walk[f"{c}{first}"].fill = walk[f"{c}{total}"].fill = fill(MIST)
     put(walk, f"B{total + 1}", "Start plus all reasons minus end", color="564569")
     put(walk, f"C{total + 1}", f"=C{first}+SUM(C{a}:C{z})-C{total}", COUNT, side="right")
-    put(walk, f"E{total + 1}", f'=IF($G$4<0,"This unit is not in the file of this month.",IF(C{total + 1}=0,"It adds up to the person.","Something is wrong. Do not use this page."))', bold=True, size=9)
+    put(
+        walk,
+        f"E{total + 1}",
+        f'=IF($G$4<0,"This unit is not in the file of this month.",IF(C{total + 1}=0,"It adds up to the person.","Something is wrong. Do not use this page."))',
+        bold=True,
+        size=9,
+    )
     walk.conditional_formatting.add(f"C{total + 1}:E{total + 1}", FormulaRule(formula=[f"$C${total + 1}<>0"], fill=fill(ROSE_SOFT), font=font(color=ROSE, bold=True)))
     walk.conditional_formatting.add(f"D{a}:D{z}", DataBarRule(start_type="num", start_value=0, end_type="max", color=VIOLET, showValue=True))
     big = f"MATCH(MAX($D${a}:$D${z}),$D${a}:$D${z},0)"
     opened = "+".join(f"C{first + order.index(p)}" for p in unexplained)
     put(walk, "B6", "In one sentence", bold=True)
     walk.merge_cells("C6:E6")
-    put(walk, "C6", f'=IF($G$4<0,$C$4&" is not in the file of "&$C$5&".","In "&$C$5&", "&IF($G$4=0,"everybody together",$C$4)&" went from "&TEXT(C{first},"#,##0")&" to "&TEXT(C{total},"#,##0")&" people. The largest reason is: "&INDEX($B${a}:$B${z},{big})&" ("&TEXT(INDEX($C${a}:$C${z},{big}),"+#,##0;-#,##0")&"). Not explained by any record: "&TEXT(ABS({opened}),"#,##0")&".")', wrap=True, size=11)
+    put(
+        walk,
+        "C6",
+        f'=IF($G$4<0,$C$4&" is not in the file of "&$C$5&".","In "&$C$5&", "&IF($G$4=0,"everybody together",$C$4)&" went from "&TEXT(C{first},"#,##0")&" to "&TEXT(C{total},"#,##0")&" people. The largest reason is: "&INDEX($B${a}:$B${z},{big})&" ("&TEXT(INDEX($C${a}:$C${z},{big}),"+#,##0;-#,##0")&"). Not explained by any record: "&TEXT(ABS({opened}),"#,##0")&".")',
+        wrap=True,
+        size=11,
+    )
     walk["C6"].fill = fill(PALE)
     walk.row_dimensions[6].height = 50
     put(walk, "B7", "What the checks say about the whole month", color="564569")
-    put(walk, "C7", "=IFERROR(INDEX(Months!$I$5:$I$28,MATCH($C$5,Months!$A$5:$A$28,0)),\"\")", bold=True)
+    put(walk, "C7", '=IFERROR(INDEX(Months!$I$5:$I$28,MATCH($C$5,Months!$A$5:$A$28,0)),"")', bold=True)
     chart = BarChart()
     chart.type, chart.style, chart.gapWidth = "bar", 10, 45
     chart.title = "Reasons for the change, in people"
@@ -175,7 +223,9 @@ def write():
     # ---- units to ask
     title(ask, "Which units should we ask first?", "The 20 units with the most people that no record explains, in the month of the first sheet.")
     put(ask, "A3", "=\"Month: \"&'Headcount walk'!$C$5", bold=True)
-    head(ask, 5, ["Place", "Unit", "Department", "People at the start", "People at the end", "Not explained", "Share of the unit", "Leaving records", "The question"], right="DEFGH")
+    head(
+        ask, 5, ["Place", "Unit", "Department", "People at the start", "People at the end", "Not explained", "Share of the unit", "Leaving records", "The question"], right="DEFGH"
+    )
     for i in range(1, 21):
         r = 5 + i
         at = f"MATCH(LARGE({span('order')},$A{r}),{span('order')},0)"
@@ -186,7 +236,11 @@ def write():
             put(ask, f"{c}{r}", f"=INDEX({span(k)},{at})", fmt, side="right")
         put(ask, f"G{r}", f"=IF(N(D{r})=0,0,ABS(F{r})/D{r})", SHARE, side="right")
         twice = f"N(INDEX({span('twice')},{at}))"
-        put(ask, f"I{r}", f'=IF({twice}>=10,"Are people in your file twice?",IF(F{r}>=0,"Can you send the missing joining records?",IF(G{r}>=0.2,"Did your file arrive complete?","Can you send the missing leaving records?")))')
+        put(
+            ask,
+            f"I{r}",
+            f'=IF({twice}>=10,"Are people in your file twice?",IF(F{r}>=0,"Can you send the missing joining records?",IF(G{r}>=0.2,"Did your file arrive complete?","Can you send the missing leaving records?")))',
+        )
     lines(ask, 6, 25, 9)
     ask.conditional_formatting.add("G6:G25", FormulaRule(formula=["$G6>=0.2"], fill=fill(ROSE_SOFT), font=font(color=ROSE, bold=True)))
     widths(ask, 8, 48, 24, 15, 15, 15, 14, 14, 48)
@@ -196,7 +250,13 @@ def write():
     # ---- departments
     title(deps, "The same month for every department", "Moves inside a department add up to zero and are not shown.")
     put(deps, "A3", "=\"Month: \"&'Headcount walk'!$C$5", bold=True)
-    head(deps, 5, ["Department", "People at the start", "Joined", "Left", "Moved, net", "Not explained, with small numbers", "People at the end", "Change", "Change in percent", "Check"], right="BCDEFGHI", height=48)
+    head(
+        deps,
+        5,
+        ["Department", "People at the start", "Joined", "Left", "Moved, net", "Not explained, with small numbers", "People at the end", "Change", "Change in percent", "Check"],
+        right="BCDEFGHI",
+        height=48,
+    )
     present = [d for d in ORDER if any(units["names"][r[0]][1] == d for ym in shown for r in load(f"unit/{ym}")["rows"])]
     group = {kind: [p for p in parts if reasons[p]["kind"] == kind] for kind in ("Joined", "Left", "Moved", "Not explained")}
     one = lambda k, r: f"SUMIFS({span(k)},{DEP},$A{r},{MONTH},'Headcount walk'!$C$5)"  # noqa: E731
@@ -229,7 +289,12 @@ def write():
 
     # ---- months
     title(past, "Two years at a glance", "Best estimate: the file, plus people who were missing and came back within three months, minus people who were counted twice.")
-    head(past, 4, ["Month", "In the file", "Best estimate", "Joining records", "Leaving records", "Records say", "Difference", "Difference in percent", "What the checks say"], right="BCDEFGH")
+    head(
+        past,
+        4,
+        ["Month", "In the file", "Best estimate", "Joining records", "Leaving records", "Records say", "Difference", "Difference in percent", "What the checks say"],
+        right="BCDEFGH",
+    )
     at = [months["months"].index(m) for m in months["months"][-24:]]
     for i, k in enumerate(at):
         r = 5 + i

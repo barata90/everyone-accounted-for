@@ -219,7 +219,12 @@ def test_the_solution_is_complete():
 
 def names_inside(action: dict) -> set[str]:
     out = set()
-    for block in (action.get("actions", {}), action.get("else", {}).get("actions", {}), action.get("default", {}).get("actions", {}), *(c["actions"] for c in action.get("cases", {}).values())):
+    for block in (
+        action.get("actions", {}),
+        action.get("else", {}).get("actions", {}),
+        action.get("default", {}).get("actions", {}),
+        *(c["actions"] for c in action.get("cases", {}).values()),
+    ):
         for name, inner in block.items():
             out |= {name} | names_inside(inner)
     return out
@@ -240,7 +245,12 @@ def wrong_references(actions: dict, known: set[str], loops: set[str]) -> list[st
             if step not in (loops if kind == "items" else known | before):
                 wrong.append(f"{name} reads {step}")
         inside = loops | ({name} if action["type"] == "Foreach" else set())
-        for block in (action.get("actions", {}), action.get("else", {}).get("actions", {}), action.get("default", {}).get("actions", {}), *(c["actions"] for c in action.get("cases", {}).values())):
+        for block in (
+            action.get("actions", {}),
+            action.get("else", {}).get("actions", {}),
+            action.get("default", {}).get("actions", {}),
+            *(c["actions"] for c in action.get("cases", {}).values()),
+        ):
             wrong += wrong_references(block, known | before, inside)
     return wrong
 
@@ -258,7 +268,12 @@ def test_step_names_are_unique():
         def walk(block, seen=seen):
             for name, action in block.items():
                 seen.append(name)
-                for inner in (action.get("actions", {}), action.get("else", {}).get("actions", {}), action.get("default", {}).get("actions", {}), *(c["actions"] for c in action.get("cases", {}).values())):
+                for inner in (
+                    action.get("actions", {}),
+                    action.get("else", {}).get("actions", {}),
+                    action.get("default", {}).get("actions", {}),
+                    *(c["actions"] for c in action.get("cases", {}).values()),
+                ):
                     walk(inner)
 
         walk(text)

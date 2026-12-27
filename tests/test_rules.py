@@ -57,7 +57,10 @@ def test_small_units_share_one_line_and_the_department_stays_exact():
             assert visible + pool["head"][side] == sum(head[side] for _, head, _ in group)
 
 
-@pytest.mark.parametrize(("code", "text", "wanted"), [("", "BUREAU OF LAND MANAGEMENT", "Bureau of Land Management"), ("XX**", "INVALID", "Code that is not on the list"), ("", "U.S. ARMY WAR COLLEGE", "U.S. Army War College")])
+@pytest.mark.parametrize(
+    ("code", "text", "wanted"),
+    [("", "BUREAU OF LAND MANAGEMENT", "Bureau of Land Management"), ("XX**", "INVALID", "Code that is not on the list"), ("", "U.S. ARMY WAR COLLEGE", "U.S. Army War College")],
+)
 def test_names_are_written_like_names(code, text, wanted):
     assert nice(text, code) == wanted
 
@@ -85,7 +88,19 @@ def follow(before: list[dict], after: list[dict]) -> dict:
     return {a: (b, r) for a, b, r in con.execute("select ida, idb, round from pairs").fetchall()}
 
 
-@pytest.mark.parametrize(("change", "round_"), [({}, 1), ({"age": "40-44"}, 2), ({"gr": "12"}, 3), ({"occ": "0343"}, 4), ({"u": "HR02"}, 5), ({"u": "HR02", "age": "40-44"}, 6), ({"u": "HR02", "gr": "12"}, 7), ({"edu": "17", "gr": "12"}, 8)])
+@pytest.mark.parametrize(
+    ("change", "round_"),
+    [
+        ({}, 1),
+        ({"age": "40-44"}, 2),
+        ({"gr": "12"}, 3),
+        ({"occ": "0343"}, 4),
+        ({"u": "HR02"}, 5),
+        ({"u": "HR02", "age": "40-44"}, 6),
+        ({"u": "HR02", "gr": "12"}, 7),
+        ({"edu": "17", "gr": "12"}, 8),
+    ],
+)
 def test_a_person_is_found_again_after_a_change(change, round_):
     assert follow([person()], [person(**change)]) == {0: (0, round_)}
 

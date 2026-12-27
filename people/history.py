@@ -32,7 +32,10 @@ def units_of(where: str) -> str:
 
 def records_of(where: str) -> str:
     """How many joining and leaving records every large department sent. All others share one line, and so does every small number."""
-    part = lambda kind, table: f"select '{kind}' kind, mi, case when ag in {tuple(LARGE)} then ag else '{REST}' end ag, sum(n)::int n from {table} where newest and {where} group by all"  # noqa: E731
+
+    def part(kind: str, table: str) -> str:
+        return f"select '{kind}' kind, mi, case when ag in {tuple(LARGE)} then ag else '{REST}' end ag, sum(n)::int n from {table} where newest and {where} group by all"
+
     return f"""with a as ({part("separations", "left_sent")} union all {part("accessions", "joined_sent")})
         select kind, mi, case when n < {SMALLEST} then '{REST}' else ag end ag, sum(n)::int n from a group by all"""
 

@@ -38,7 +38,18 @@ def tests() -> list[tuple]:
     out = re.findall(rf"\{{ id: '(T\d\d)', area: '{word}', t: '{word}', why: '{word}', if: '{word}'", text)
     hand = re.findall(rf"\['(H\d\d)', '{word}', '{word}'\]", text)
     assert len(out) == len(STEPS) == 17 and len(hand) == 4
-    return [(i, a, t, STEPS[i][0], STEPS[i][1], w, f) for i, a, t, w, f in out] + [(i, "People", t, "A person does this, best of all somebody who has never seen the report.", w, "A report can be correct and still be useless.", "Agree on a date for the correction.") for i, t, w in hand]
+    return [(i, a, t, STEPS[i][0], STEPS[i][1], w, f) for i, a, t, w, f in out] + [
+        (
+            i,
+            "People",
+            t,
+            "A person does this, best of all somebody who has never seen the report.",
+            w,
+            "A report can be correct and still be useless.",
+            "Agree on a date for the correction.",
+        )
+        for i, t, w in hand
+    ]
 
 
 def script(ws, rows, first=6):
@@ -53,7 +64,9 @@ def script(ws, rows, first=6):
         ws.row_dimensions[r].height = 46
     last = first + len(rows) - 1
     lines(ws, first, last, 11, height=None)
-    choice = DataValidation(type="list", formula1='"Passed,Failed,Not run"', allow_blank=False, showErrorMessage=True, errorTitle="One of three", error="Please choose Passed, Failed or Not run.")
+    choice = DataValidation(
+        type="list", formula1='"Passed,Failed,Not run"', allow_blank=False, showErrorMessage=True, errorTitle="One of three", error="Please choose Passed, Failed or Not run."
+    )
     ws.add_data_validation(choice)
     choice.add(f"G{first}:G{last}")
     ws.conditional_formatting.add(f"G{first}:G{last}", FormulaRule(formula=[f'$G{first}="Passed"'], fill=fill(TEAL_SOFT)))
@@ -73,7 +86,17 @@ def write():
     title(ws, "Test script for a new or changed report", "Fill in the yellow cells. The sheet Decision counts the results.")
     last = script(ws, rows)
     title(own, "An empty script for your next report", "One example line shows how to fill it in. Write what must be true, not what to click.")
-    empty = [("N01", "Numbers", "The number of open positions is the number in the hiring system", "Open both lists on the same day and compare the totals.", "Both totals are equal.", "Managers plan with this number.", "Look for closed positions that are still in the report.")]
+    empty = [
+        (
+            "N01",
+            "Numbers",
+            "The number of open positions is the number in the hiring system",
+            "Open both lists on the same day and compare the totals.",
+            "Both totals are equal.",
+            "Managers plan with this number.",
+            "Look for closed positions that are still in the report.",
+        )
+    ]
     script(own, empty + [(f"N{i:02}", None, None, None, None, None, None) for i in range(2, 13)])
     for row in own.iter_rows(min_row=6, max_row=17, max_col=11):
         for c in row:
@@ -96,7 +119,9 @@ def write():
 
     # ---- the decision
     title(out, "Can the report go out?", "This page counts the results of the sheet Tests. Only the yellow cells need an entry.")
-    for r, (name, value) in enumerate((("Report", "Headcount by unit, version 2"), ("What changed", "New columns for people who moved"), ("Test leader", None), ("Date of release", None)), 4):
+    for r, (name, value) in enumerate(
+        (("Report", "Headcount by unit, version 2"), ("What changed", "New columns for people who moved"), ("Test leader", None), ("Date of release", None)), 4
+    ):
         put(out, f"B{r}", name, bold=True)
         entry(out, f"C{r}", value, "d mmm yyyy" if name.startswith("Date") else None)
     head(out, 9, ["", "Area", "Tests", "Passed", "Failed", "Not run", "Share passed"], right="CDEFG")
@@ -120,7 +145,13 @@ def write():
     put(out, f"C{t + 2}", '=COUNTIFS(Problems!$D$6:$D$25,"Stops the release",Problems!$G$6:$G$25,"<>Closed")', COUNT, side="right", bold=True)
     numbers = f"(E{t}-E{t - 1})"
     out.merge_cells(f"B{t + 4}:G{t + 4}")
-    put(out, f"B{t + 4}", f'=IF(F{t}>0,"Not ready: "&F{t}&" tests are still open.",IF(OR({numbers}>0,C{t + 2}>0),"Do not release. "&{numbers}&" tests on the numbers failed, and "&C{t + 2}&" serious problems are open.",IF(E{t - 1}>0,"Release with a list of open points and a date for each.","Release.")))', size=16, bold=True)
+    put(
+        out,
+        f"B{t + 4}",
+        f'=IF(F{t}>0,"Not ready: "&F{t}&" tests are still open.",IF(OR({numbers}>0,C{t + 2}>0),"Do not release. "&{numbers}&" tests on the numbers failed, and "&C{t + 2}&" serious problems are open.",IF(E{t - 1}>0,"Release with a list of open points and a date for each.","Release.")))',
+        size=16,
+        bold=True,
+    )
     out[f"B{t + 4}"].fill = fill(PALE)
     out.row_dimensions[t + 4].height = 46
     out.conditional_formatting.add(f"B{t + 4}:G{t + 4}", FormulaRule(formula=[f'LEFT($B${t + 4},6)="Do not"'], fill=fill(ROSE_SOFT), font=font(16, ROSE, bold=True)))

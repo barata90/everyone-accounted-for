@@ -25,17 +25,45 @@ def user_guide():
 
     p.h1("2. Five things to try", new_page=True)
     p.h2("Find the headcount of last month")
-    p.steps(["Open the dashboard. The first page is called Summary.", "Read the first line. It names the number of people and how many joined and left.", "Look for a note under the number. If there is one, read it before you use the number."])
+    p.steps(
+        [
+            "Open the dashboard. The first page is called Summary.",
+            "Read the first line. It names the number of people and how many joined and left.",
+            "Look for a note under the number. If there is one, read it before you use the number.",
+        ]
+    )
     p.h2("See why the number changed")
-    p.steps(["Open the page Does it add up?", "Choose the month, and your department if you want.", "Read the bars from top to bottom. The first bar is the start of the month. Every following bar adds or takes away people.", "Click a bar. A box opens and says what the reason means and what to do."])
+    p.steps(
+        [
+            "Open the page Does it add up?",
+            "Choose the month, and your department if you want.",
+            "Read the bars from top to bottom. The first bar is the start of the month. Every following bar adds or takes away people.",
+            "Click a bar. A box opens and says what the reason means and what to do.",
+        ]
+    )
     p.pic("nusabi-click.webp", "The page Does it add up? after a click on Left. The box at the bottom explains the bar in words.", 15.2)
     p.h2("Look at your own department only")
-    p.steps(["Click your department in any chart, or choose it in the list at the top of the page.", "All charts of the page now show only this department.", "Choose Clear selection to see everybody again."])
+    p.steps(
+        [
+            "Click your department in any chart, or choose it in the list at the top of the page.",
+            "All charts of the page now show only this department.",
+            "Choose Clear selection to see everybody again.",
+        ]
+    )
     p.h2("Build your own table")
-    p.steps(["Open the page Build a report.", "Type your question, such as: average pay of nurses by state. Or choose the fields yourself.", "Read the sentence under the title. It says who is counted.", "Click a row to read what it means, or choose Download for Excel."])
+    p.steps(
+        [
+            "Open the page Build a report.",
+            "Type your question, such as: average pay of nurses by state. Or choose the fields yourself.",
+            "Read the sentence under the title. It says who is counted.",
+            "Click a row to read what it means, or choose Download for Excel.",
+        ]
+    )
     p.pic("page-build.webp", "The report builder. A typed question fills in the fields, and you can change each of them.", 13.6)
     p.h2("Take a number with you")
-    p.p("Every chart has a small table symbol in its upper right corner. It opens the numbers behind the picture. When you copy a number into a slide, copy the month and the note as well. A headcount without a date starts a discussion.")
+    p.p(
+        "Every chart has a small table symbol in its upper right corner. It opens the numbers behind the picture. When you copy a number into a slide, copy the month and the note as well. A headcount without a date starts a discussion."
+    )
 
     p.h1("3. The words you need")
     p.table(["Word", "What it means here"], [
@@ -53,21 +81,38 @@ def user_guide():
     ], [5.4, WIDTH - 5.4], first_bold=True)  # fmt: skip
 
     p.h1("5. What you will not see")
-    p.bullets(["**No names and no employee numbers.** The reports are about groups.", "**No group with fewer than ten people.** The report shows a note instead of the number, because colleagues could recognise a person.", "**No pay without permission.** Pay is shown for groups only, and only to people who need it for their work."])
-    p.p("Please do not try to work out a hidden number, and do not put two reports together to find one person. If you can see something that you should not see, tell the desk on the same day.")
+    p.bullets(
+        [
+            "**No names and no employee numbers.** The reports are about groups.",
+            "**No group with fewer than ten people.** The report shows a note instead of the number, because colleagues could recognise a person.",
+            "**No pay without permission.** Pay is shown for groups only, and only to people who need it for their work.",
+        ]
+    )
+    p.p(
+        "Please do not try to work out a hidden number, and do not put two reports together to find one person. If you can see something that you should not see, tell the desk on the same day."
+    )
 
     p.h1("6. Ask for a number")
-    p.p("If the dashboard does not answer your question, use the request form. It asks for five facts. With all five we can start at once, and you get one name and one date on the same day.")
+    p.p(
+        "If the dashboard does not answer your question, use the request form. It asks for five facts. With all five we can start at once, and you get one name and one date on the same day."
+    )
     p.table(["The five facts", "A good answer", "An answer that causes a delay"], [
         ("Who needs the number?", "The head of engineering", "Management"), ("Which decision will it support?", "How many people to hire in 2027", "For information"), ("For which date or month?", "End of October 2026", "The latest"),
         ("For which group of people?", "All permanent engineers in Malaysia and Indonesia", "Engineers"), ("By when do you need it?", "Thursday, 14 January, for the budget meeting", "As soon as possible"),
     ], [5, 6.2, WIDTH - 11.2], first_bold=True)  # fmt: skip
-    p.note(["**An example**", "Please send me the number of permanent engineers in Malaysia and Indonesia at the end of October 2026, for each unit. The head of engineering decides on Thursday, 14 January, how many people to hire in 2027."])
+    p.note(
+        [
+            "**An example**",
+            "Please send me the number of permanent engineers in Malaysia and Indonesia at the end of October 2026, for each unit. The head of engineering decides on Thursday, 14 January, how many people to hire in 2027.",
+        ]
+    )
     p.p("Do you need data about single people? Say so. The data owner has to agree first, and this takes up to two days more.")
 
     p.h1("7. Something looks wrong?")
     p.p("Tell us. A question from a reader is the best check of a report. Send us four things:", keep=True)
-    p.steps(["The page and the month.", "The number that you see.", "The number that you expected, and where it comes from.", "A picture of the page, without names of colleagues."])
+    p.steps(
+        ["The page and the month.", "The number that you see.", "The number that you expected, and where it comes from.", "A picture of the page, without names of colleagues."]
+    )
     p.p("You get an answer on the same working day, even if the correction takes longer. When the number was wrong, we tell everybody who received it, and we say what changed.")
     p.save("user-guide.docx")
 
@@ -87,14 +132,26 @@ def runbook():
     p.p("Reporting days for teams in several countries are on the page Dates for every country. Use them instead of counting working days by hand.", soft=True)
 
     p.h1("2. Day 1: is everything there?")
-    p.steps(["Open the list of files. There must be one file for employees, one for people who joined and one for people who left.", "Compare the size of each file with last month. A file that is 10% smaller needs a question before anything else.", "Wait for the task with the name of the month in its title. The check needs about one minute.", "No task after one hour? Start the check by hand: python -m people.gate"])
+    p.steps(
+        [
+            "Open the list of files. There must be one file for employees, one for people who joined and one for people who left.",
+            "Compare the size of each file with last month. A file that is 10% smaller needs a question before anything else.",
+            "Wait for the task with the name of the month in its title. The check needs about one minute.",
+            "No task after one hour? Start the check by hand: python -m people.gate",
+        ]
+    )
     p.h1("3. Day 2: read the six checks")
     fine = {"adds_up": ("up to 0.5%", "above 0.5%", "above 1%"), "emptied": ("no unit", "one unit or more", "above 1% of all people"), "records": ("all large departments sent theirs", "one department sent under 30% of the usual number", "never"),
             "twice": ("no unit", "one unit or more", "above 0.5% of all people"), "codes": ("under 500 people", "above 500 people", "never"), "fields": ("under 1% of all people", "above 1% of all people", "never")}  # fmt: skip
     p.table(["Check", "Fine", "Needs a note", "Stops the number"], [(c["rules"][k]["ask"], *v) for k, v in fine.items()], [6.2, 3.3, 3.9, WIDTH - 13.4], first_bold=True)
     p.h2("What to ask first")
     p.table(["Check", "First step"], [(c["rules"][k]["ask"], c["rules"][k]["do"]) for k in fine], [6.2, WIDTH - 6.2], first_bold=True)
-    p.note(["**A question to a unit**", "In the file of October, 563 people of your unit are missing, and we have no leaving record for them. Did your file arrive complete? Did a group move to another unit? A short answer is enough. Please do not send names."])
+    p.note(
+        [
+            "**A question to a unit**",
+            "In the file of October, 563 people of your unit are missing, and we have no leaving record for them. Did your file arrive complete? Did a group move to another unit? A short answer is enough. Please do not send names.",
+        ]
+    )
 
     p.h1("4. Day 3: decide and send")
     p.table(["Decision", "When", "What the readers get"], [
@@ -103,15 +160,44 @@ def runbook():
     ], [4, 5.6, WIDTH - 9.6], first_bold=True)  # fmt: skip
     p.p("The checks make a proposal. The reporting lead decides. If the lead does not answer within one day, the deputy decides. Nobody else can release a number.")
     p.h2("Three texts to copy")
-    p.note(["**Publish with a note:** At the end of October 2026 we were 2,020,602 people. Joining and leaving records do not explain 3,013 of the change. We are asking the units and will correct the number if needed."])
-    p.note(["**Do not publish yet:** The number for June does not add up yet. About 13,000 people are counted twice in four units. Please keep using the number of May. We write again tomorrow at 10:00."])
-    p.note(["**Correction:** On Tuesday we sent you a headcount of 1,953,300 for June. One file had not arrived. The correct number is 2,035,533. Please replace the old number in your slides."])
+    p.note(
+        [
+            "**Publish with a note:** At the end of October 2026 we were 2,020,602 people. Joining and leaving records do not explain 3,013 of the change. We are asking the units and will correct the number if needed."
+        ]
+    )
+    p.note(
+        [
+            "**Do not publish yet:** The number for June does not add up yet. About 13,000 people are counted twice in four units. Please keep using the number of May. We write again tomorrow at 10:00."
+        ]
+    )
+    p.note(
+        [
+            "**Correction:** On Tuesday we sent you a headcount of 1,953,300 for June. One file had not arrived. The correct number is 2,035,533. Please replace the old number in your slides."
+        ]
+    )
 
     p.h1("5. Day 5: the monthly pack")
-    p.steps(["Open headcount-pack.xlsx and choose the new month in the yellow cell.", "Read the sentence at the top aloud. If it sounds strange, the number is strange.", "Look at the sheet Departments. Every line must say Adds up.", "Compare the total with the dashboard. They must be equal to the person.", "Write two sentences of your own: what changed, and what the reader should decide.", "Ask a colleague to open the pack before it goes out."])
+    p.steps(
+        [
+            "Open headcount-pack.xlsx and choose the new month in the yellow cell.",
+            "Read the sentence at the top aloud. If it sounds strange, the number is strange.",
+            "Look at the sheet Departments. Every line must say Adds up.",
+            "Compare the total with the dashboard. They must be equal to the person.",
+            "Write two sentences of your own: what changed, and what the reader should decide.",
+            "Ask a colleague to open the pack before it goes out.",
+        ]
+    )
 
     p.h1("6. Every morning: the question desk")
-    p.steps(["Open the list of requests. The oldest date comes first, not the newest request.", "Look at the first ten together, for ten minutes. Who is stuck says so, and somebody helps at once.", "Every request without an owner gets one name.", "A request that waits for the requester gets one friendly reminder, with the missing question in the first line.", "The same question for the third time becomes one page in the user guide."])
+    p.steps(
+        [
+            "Open the list of requests. The oldest date comes first, not the newest request.",
+            "Look at the first ten together, for ten minutes. Who is stuck says so, and somebody helps at once.",
+            "Every request without an owner gets one name.",
+            "A request that waits for the requester gets one friendly reminder, with the missing question in the first line.",
+            "The same question for the third time becomes one page in the user guide.",
+        ]
+    )
 
     p.h1("7. When something breaks")
     p.table(["What you see", "Likely cause", "What to do"], [
@@ -123,11 +209,30 @@ def runbook():
 
     p.h1("8. Before you go on holiday")
     p.p("One week before, spend an hour with your deputy. The deputy does the work, you watch.")
-    p.table(["Task", "Deputy", "Guide is current", "Done together"], [(t, "", "", "") for t in ("Monthly check and decision", "Questions to the units", "Monthly pack for leaders", "Morning list of requests", "Changes to the dashboard")], [6, 3.8, 3.4, WIDTH - 13.2], first_bold=True)
-    p.bullets(["Write the name of the deputy into the list Who knows what, with your last day away.", "Every open request gets a sentence: what is done, what is missing, who waits for it.", "Say goodbye to the units that you talk to every month, and introduce the deputy."])
+    p.table(
+        ["Task", "Deputy", "Guide is current", "Done together"],
+        [(t, "", "", "") for t in ("Monthly check and decision", "Questions to the units", "Monthly pack for leaders", "Morning list of requests", "Changes to the dashboard")],
+        [6, 3.8, 3.4, WIDTH - 13.2],
+        first_bold=True,
+    )
+    p.bullets(
+        [
+            "Write the name of the deputy into the list Who knows what, with your last day away.",
+            "Every open request gets a sentence: what is done, what is missing, who waits for it.",
+            "Say goodbye to the units that you talk to every month, and introduce the deputy.",
+        ]
+    )
 
     p.h1("9. Rules for data about people")
-    p.bullets(["Use only the fields that the question needs.", "No names in messages, in file names or in pictures of the screen.", "Send employee numbers through the protected folder only, and delete them afterwards.", "Groups with fewer than ten people stay hidden, also when a director asks.", "Every new report has an owner and a date on which we ask whether it is still needed."])
+    p.bullets(
+        [
+            "Use only the fields that the question needs.",
+            "No names in messages, in file names or in pictures of the screen.",
+            "Send employee numbers through the protected folder only, and delete them afterwards.",
+            "Groups with fewer than ten people stay hidden, also when a director asks.",
+            "Every new report has an owner and a date on which we ask whether it is still needed.",
+        ]
+    )
     p.save("runbook.docx")
 
 
@@ -170,7 +275,15 @@ def word_list():
     p.h1(f"{len(WORDS)} words, from A to Z")
     p.table(["Word", "What we mean", "Not the same as"], WORDS, [3.9, 7.6, WIDTH - 11.5], first_bold=True)
     p.h1("Before you write a new definition")
-    p.steps(["Ask two people who use the number what they expect to be counted.", "Write one sentence that a new colleague understands.", "Name one case that is counted, and one that is not.", "Calculate last month with it, and compare the result with the old number.", "Put the sentence under the report, and archive the old one with a date."])
+    p.steps(
+        [
+            "Ask two people who use the number what they expect to be counted.",
+            "Write one sentence that a new colleague understands.",
+            "Name one case that is counted, and one that is not.",
+            "Calculate last month with it, and compare the result with the old number.",
+            "Put the sentence under the report, and archive the old one with a date.",
+        ]
+    )
     p.save("word-list.docx")
 
 

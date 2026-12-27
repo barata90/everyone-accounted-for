@@ -54,7 +54,11 @@ def call(connector: str, operation: str, parameters: dict, run_after: dict | Non
     api = CONNECTORS[connector][0]
     out = {
         "type": "OpenApiConnectionWebhook" if waits else "OpenApiConnection",
-        "inputs": {"host": {"connectionName": api, "operationId": operation, "apiId": f"/providers/Microsoft.PowerApps/apis/{api}"}, "parameters": parameters, "authentication": "@parameters('$authentication')"},
+        "inputs": {
+            "host": {"connectionName": api, "operationId": operation, "apiId": f"/providers/Microsoft.PowerApps/apis/{api}"},
+            "parameters": parameters,
+            "authentication": "@parameters('$authentication')",
+        },
         "runAfter": run_after or {},
     }
     return out | ({"limit": {"timeout": waits}} if waits else {})
@@ -70,7 +74,12 @@ CHOICES = {"Status": "Status/Value", "Subject": "Subject/Value"}  # SharePoint k
 
 def change(table: str, id_: str, title: str, fields: dict, run_after=None) -> dict:
     """An update has to repeat the title, because SharePoint asks for every required column again."""
-    return call("sharepoint", "PatchItem", {"dataset": f"@{setting('SiteUrl')}", "table": table, "id": id_, "item/Title": title} | {f"item/{CHOICES.get(k, k)}": v for k, v in fields.items()}, run_after)
+    return call(
+        "sharepoint",
+        "PatchItem",
+        {"dataset": f"@{setting('SiteUrl')}", "table": table, "id": id_, "item/Title": title} | {f"item/{CHOICES.get(k, k)}": v for k, v in fields.items()},
+        run_after,
+    )
 
 
 def add(table: str, fields: dict, run_after=None) -> dict:
@@ -265,8 +274,16 @@ def used(actions: dict) -> tuple[set[str], set[str]]:
 def flow(actions: dict, trigger: dict) -> dict:
     connectors, settings = used(actions | trigger)
     parameters = {"$connections": {"defaultValue": {}, "type": "Object"}, "$authentication": {"defaultValue": {}, "type": "SecureObject"}}
-    parameters |= {f"{PREFIX}_{s}": {"defaultValue": SETTINGS[s][1], "type": "String", "metadata": {"schemaName": f"{PREFIX}_{s}", "description": SETTINGS[s][0]}} for s in SETTINGS if s in settings}
-    references = {CONNECTORS[c][0]: {"runtimeSource": "embedded", "connection": {"connectionReferenceLogicalName": f"{PREFIX}_{c}"}, "api": {"name": CONNECTORS[c][0]}} for c in CONNECTORS if c in connectors}
+    parameters |= {
+        f"{PREFIX}_{s}": {"defaultValue": SETTINGS[s][1], "type": "String", "metadata": {"schemaName": f"{PREFIX}_{s}", "description": SETTINGS[s][0]}}
+        for s in SETTINGS
+        if s in settings
+    }
+    references = {
+        CONNECTORS[c][0]: {"runtimeSource": "embedded", "connection": {"connectionReferenceLogicalName": f"{PREFIX}_{c}"}, "api": {"name": CONNECTORS[c][0]}}
+        for c in CONNECTORS
+        if c in connectors
+    }
     schema = "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#"
     return {"properties": {"connectionReferences": references, "definition": {"$schema": schema, "contentVersion": "1.0.0.0", "parameters": parameters, "triggers": trigger, "actions": actions}, "templateName": ""}, "schemaVersion": "1.0.0.0"}  # fmt: skip
 
@@ -285,7 +302,9 @@ def write_solution() -> None:
     for s, (about, _) in SETTINGS.items():
         folder = OUT / "environmentvariabledefinitions" / f"{PREFIX}_{s}"
         folder.mkdir(parents=True)
-        (folder / "environmentvariabledefinition.xml").write_text(VARIABLE.format(name=f"{PREFIX}_{s}", about=escape(about), show=escape("".join(f" {c.lower()}" if c.isupper() and i else c for i, c in enumerate(s)))))
+        (folder / "environmentvariabledefinition.xml").write_text(
+            VARIABLE.format(name=f"{PREFIX}_{s}", about=escape(about), show=escape("".join(f" {c.lower()}" if c.isupper() and i else c for i, c in enumerate(s))))
+        )
         roots.append(f'      <RootComponent type="380" schemaName="{PREFIX}_{s}" behavior="0" />')
     links = "\n".join(LINK.format(name=f"{PREFIX}_{c}", show=show, api=api) for c, (api, show) in CONNECTORS.items())
     (OUT / "Other" / "Solution.xml").write_text(SOLUTION_XML.replace("ROOTS", "\n".join(roots)))
@@ -410,27 +429,89 @@ def words(name: str, text: str, x: int, y: int, w: int, h: int = 34, size: int =
 
 
 def form() -> dict:
-    box = {"BorderColor": INK, "BorderThickness": 1, "Size": 14, "Color": INK, "Fill": WHITE, "RadiusTopLeft": 6, "RadiusTopRight": 6, "RadiusBottomLeft": 6, "RadiusBottomRight": 6}
+    box = {
+        "BorderColor": INK,
+        "BorderThickness": 1,
+        "Size": 14,
+        "Color": INK,
+        "Fill": WHITE,
+        "RadiusTopLeft": 6,
+        "RadiusTopRight": 6,
+        "RadiusBottomLeft": 6,
+        "RadiusBottomRight": 6,
+    }
     lists = yaml.safe_load((HERE / "lists.yml").read_text())["lists"]
     subjects = next(c["choices"] for c in lists[0]["columns"] if c["name"] == "Subject")
     ask, y = [words("Heading", "Ask for a number", 48, 32, 800, 56, 28, "Bold"), words("Help", "Five answers are enough. You get one name and one date back.", 48, 88, 900)], 142
-    ask += [words("QuestionLabel", "What do you want to know?", 48, y, 420, weight="Semibold"), control("QuestionInput", "Classic/TextInput", 480, y, 700, 44, HintText='"One sentence, such as: headcount of engineers"', AccessibleLabel='"What do you want to know?"', **box)]
-    ask += [words("SubjectLabel", "Which subject fits best?", 48, y + 58, 420, weight="Semibold"), control("SubjectChoice", "Classic/DropDown", 480, y + 58, 700, 44, Items=json.dumps(subjects), AccessibleLabel='"Which subject fits best?"', Size=14)]
-    hints = {"ForWhom": "Name or role", "Decision": "What will you do differently when you know it?", "AsOf": "Such as: end of October 2026", "Group": "Such as: all permanent staff in Malaysia"}
+    ask += [
+        words("QuestionLabel", "What do you want to know?", 48, y, 420, weight="Semibold"),
+        control(
+            "QuestionInput", "Classic/TextInput", 480, y, 700, 44, HintText='"One sentence, such as: headcount of engineers"', AccessibleLabel='"What do you want to know?"', **box
+        ),
+    ]
+    ask += [
+        words("SubjectLabel", "Which subject fits best?", 48, y + 58, 420, weight="Semibold"),
+        control("SubjectChoice", "Classic/DropDown", 480, y + 58, 700, 44, Items=json.dumps(subjects), AccessibleLabel='"Which subject fits best?"', Size=14),
+    ]
+    hints = {
+        "ForWhom": "Name or role",
+        "Decision": "What will you do differently when you know it?",
+        "AsOf": "Such as: end of October 2026",
+        "Group": "Such as: all permanent staff in Malaysia",
+    }
     y += 116
     for field, question in QUESTIONS[:-1]:
-        ask += [words(f"{field}Label", question, 48, y, 420, weight="Semibold"), control(f"{field}Input", "Classic/TextInput", 480, y, 700, 44, HintText=f'"{hints[field]}"', AccessibleLabel=f'"{question}"', **box)]
+        ask += [
+            words(f"{field}Label", question, 48, y, 420, weight="Semibold"),
+            control(f"{field}Input", "Classic/TextInput", 480, y, 700, 44, HintText=f'"{hints[field]}"', AccessibleLabel=f'"{question}"', **box),
+        ]
         y += 58
-    ask += [words("NeededByLabel", QUESTIONS[-1][1], 48, y, 420, weight="Semibold"), control("NeededByInput", "Classic/DatePicker", 480, y, 700, 44, DefaultDate="DateAdd(Today(), 7, TimeUnit.Days)", AccessibleLabel=f'"{QUESTIONS[-1][1]}"', Size=14)]
+    ask += [
+        words("NeededByLabel", QUESTIONS[-1][1], 48, y, 420, weight="Semibold"),
+        control("NeededByInput", "Classic/DatePicker", 480, y, 700, 44, DefaultDate="DateAdd(Today(), 7, TimeUnit.Days)", AccessibleLabel=f'"{QUESTIONS[-1][1]}"', Size=14),
+    ]
     ask += [control("SinglePeopleBox", "Classic/CheckBox", 480, y + 54, 700, 40, Text='"I need names or data about single people"', Size=14, Color=INK)]
-    ask += [words("PrivacyNote", "Then the data owner has to agree first. Groups of 10 or more people are possible without that step.", 480, y + 92, 700, 40, 12, Visible="SinglePeopleBox.Value")]
+    ask += [
+        words(
+            "PrivacyNote",
+            "Then the data owner has to agree first. Groups of 10 or more people are possible without that step.",
+            480,
+            y + 92,
+            700,
+            40,
+            12,
+            Visible="SinglePeopleBox.Value",
+        )
+    ]
     empty = ", ".join(f"IsBlank({n}.Text)" for n in ("QuestionInput", *(f"{f}Input" for f, _ in QUESTIONS[:-1])))
     record = ", ".join(["Title: QuestionInput.Text", "Subject: {Value: SubjectChoice.Selected.Value}", *(f"{f}: {f}Input.Text" for f, _ in QUESTIONS[:-1]),
                         "NeededBy: NeededByInput.SelectedDate", "SinglePeople: SinglePeopleBox.Value", "Email: User().Email", 'Status: {Value: "New"}'])  # fmt: skip
-    send = f'If(Or({empty}), Notify("Please answer all questions. A missing answer is the most common reason for a late reply.", NotificationType.Warning), Patch(\'Report requests\', Defaults(\'Report requests\'), {{{record}}}); Notify("Thank you. You get a name and a date by e-mail in a few minutes.", NotificationType.Success); Navigate(MyRequests))'
+    send = f"If(Or({empty}), Notify(\"Please answer all questions. A missing answer is the most common reason for a late reply.\", NotificationType.Warning), Patch('Report requests', Defaults('Report requests'), {{{record}}}); Notify(\"Thank you. You get a name and a date by e-mail in a few minutes.\", NotificationType.Success); Navigate(MyRequests))"
     button = {"Fill": INK, "Color": WHITE, "HoverFill": ROSE, "Size": 15}
-    ask += [control("SendButton", "Classic/Button", 480, y + 140, 220, 48, Text='"Send"', OnSelect=send, **button), control("MyRequestsButton", "Classic/Button", 720, y + 140, 220, 48, Text='"My requests"', OnSelect="Navigate(MyRequests)", Fill=WHITE, Color=INK, BorderColor=INK, BorderThickness=1, Size=15)]
-    line = [words("RowTitle", "=ThisItem.Title", 0, 10, 620, 34, 15, "Semibold"), words("RowOwner", '=Coalesce(ThisItem.Owner, "Nobody yet")', 640, 10, 260), words("RowDue", '=Coalesce(ThisItem.Due, "No date yet")', 910, 10, 160), words("RowStatus", "=ThisItem.Status.Value", 1080, 10, 200)]
+    ask += [
+        control("SendButton", "Classic/Button", 480, y + 140, 220, 48, Text='"Send"', OnSelect=send, **button),
+        control(
+            "MyRequestsButton",
+            "Classic/Button",
+            720,
+            y + 140,
+            220,
+            48,
+            Text='"My requests"',
+            OnSelect="Navigate(MyRequests)",
+            Fill=WHITE,
+            Color=INK,
+            BorderColor=INK,
+            BorderThickness=1,
+            Size=15,
+        ),
+    ]
+    line = [
+        words("RowTitle", "=ThisItem.Title", 0, 10, 620, 34, 15, "Semibold"),
+        words("RowOwner", '=Coalesce(ThisItem.Owner, "Nobody yet")', 640, 10, 260),
+        words("RowDue", '=Coalesce(ThisItem.Due, "No date yet")', 910, 10, 160),
+        words("RowStatus", "=ThisItem.Status.Value", 1080, 10, 200),
+    ]
     mine = [words("MyHeading", "My requests", 48, 32, 800, 56, 28, "Bold"), words("MyHelp", "One name for every request, and the promised date.", 48, 88, 900),
             control("MyList", "Gallery", 48, 150, 1270, 500, {"Variant": "Vertical", "Children": line}, Items="SortByColumns(Filter('Report requests', Email = User().Email), \"Created\", SortOrder.Descending)", TemplateSize=56),
             control("BackButton", "Classic/Button", 48, 676, 220, 48, Text='"New request"', OnSelect="Navigate(Ask)", **button)]  # fmt: skip
@@ -450,12 +531,17 @@ def write_lists() -> None:
              "param([Parameter(Mandatory)][string]$SiteUrl, [Parameter(Mandatory)][string]$ClientId)", "Connect-PnPOnline -Url $SiteUrl -ClientId $ClientId -Interactive", ""]  # fmt: skip
     for entry in yaml.safe_load((HERE / "lists.yml").read_text())["lists"]:
         name = entry["name"]
-        lines += [f"# {entry['about']}", f'if (-not (Get-PnPList -Identity "{name}" -ErrorAction SilentlyContinue)) {{ New-PnPList -Title "{name}" -Template GenericList | Out-Null }}']
+        lines += [
+            f"# {entry['about']}",
+            f'if (-not (Get-PnPList -Identity "{name}" -ErrorAction SilentlyContinue)) {{ New-PnPList -Title "{name}" -Template GenericList | Out-Null }}',
+        ]
         for c in entry["columns"]:
             if c["name"] == "Title":
                 continue
             choices = f" -Choices {', '.join(json.dumps(x) for x in c['choices'])}" if "choices" in c else ""
-            lines.append(f'Add-PnPField -List "{name}" -DisplayName "{c["name"]}" -InternalName "{c["name"]}" -Type {c["type"]}{choices} -AddToDefaultView -ErrorAction SilentlyContinue | Out-Null')
+            lines.append(
+                f'Add-PnPField -List "{name}" -DisplayName "{c["name"]}" -InternalName "{c["name"]}" -Type {c["type"]}{choices} -AddToDefaultView -ErrorAction SilentlyContinue | Out-Null'
+            )
         lines.append("")
     (HERE / "create-lists.ps1").write_text("\n".join(lines))
 

@@ -10,7 +10,9 @@ from playwright.sync_api import sync_playwright
 from tests.serve import server
 
 # Counts how long the page could not answer a click or a scroll. The browser reports every pause of more than 50 thousandths of a second.
-WATCH = "window.pauses = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.pauses.push(Math.round(e.duration)))).observe({ type: 'longtask', buffered: true });"
+WATCH = (
+    "window.pauses = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.pauses.push(Math.round(e.duration)))).observe({ type: 'longtask', buffered: true });"
+)
 
 
 @pytest.fixture(scope="session")
@@ -41,7 +43,9 @@ def visit(chrome, base):
 
     def go(path, width=1440, height=1000, **more):
         phone = width < 600
-        context = chrome.new_context(viewport={"width": width, "height": height}, device_scale_factor=2 if phone else 1, is_mobile=phone, has_touch=phone, accept_downloads=True, **more)
+        context = chrome.new_context(
+            viewport={"width": width, "height": height}, device_scale_factor=2 if phone else 1, is_mobile=phone, has_touch=phone, accept_downloads=True, **more
+        )
         context.add_init_script(WATCH)
         page = context.new_page()
         page.trouble = []

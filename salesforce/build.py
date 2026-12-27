@@ -64,8 +64,13 @@ def field(name, kind, label, help_, extra) -> str:
         lines.append(tag("scale", 0))
     lines += [tag("trackTrending", "false"), tag("type", kind)]
     if kind == "Picklist":
-        values = "".join(f"\n            <value>\n                {tag('fullName', v)}\n                <default>false</default>\n                {tag('label', v)}\n            </value>" for v in extra)
-        lines.append(f"<valueSet>\n        <restricted>true</restricted>\n        <valueSetDefinition>\n            <sorted>false</sorted>{values}\n        </valueSetDefinition>\n    </valueSet>")
+        values = "".join(
+            f"\n            <value>\n                {tag('fullName', v)}\n                <default>false</default>\n                {tag('label', v)}\n            </value>"
+            for v in extra
+        )
+        lines.append(
+            f"<valueSet>\n        <restricted>true</restricted>\n        <valueSetDefinition>\n            <sorted>false</sorted>{values}\n        </valueSetDefinition>\n    </valueSet>"
+        )
     return xml("CustomField", *lines)
 
 
@@ -75,7 +80,15 @@ def report(name: str, about: str, columns: list[str], filters: list[tuple[str, s
               tag("format", "Summary" if group else "Tabular")]  # fmt: skip
     if group:
         lines.append(f"<groupingsDown><dateGranularity>Day</dateGranularity><field>{group}</field><sortOrder>Asc</sortOrder></groupingsDown>")
-    lines += [tag("name", name), "<params><name>co</name><value>1</value></params>", tag("reportType", "CaseList"), tag("scope", "organization"), tag("showDetails", "true"), tag("showGrandTotal", "true"), tag("showSubTotals", "true")]
+    lines += [
+        tag("name", name),
+        "<params><name>co</name><value>1</value></params>",
+        tag("reportType", "CaseList"),
+        tag("scope", "organization"),
+        tag("showDetails", "true"),
+        tag("showGrandTotal", "true"),
+        tag("showSubTotals", "true"),
+    ]
     if sort:
         lines += [tag("sortColumn", sort), tag("sortOrder", "Asc")]
     lines.append("<timeFrameFilter><dateColumn>CREATED_DATEONLY</dateColumn><interval>INTERVAL_CUSTOM</interval></timeFrameFilter>")
@@ -84,7 +97,9 @@ def report(name: str, about: str, columns: list[str], filters: list[tuple[str, s
 
 def write() -> None:
     shutil.rmtree(HERE / "force-app", ignore_errors=True)
-    (HERE / "sfdx-project.json").write_text(json.dumps({"packageDirectories": [{"path": "force-app", "default": True}], "name": "reporting-desk", "namespace": "", "sourceApiVersion": API}, indent=2) + "\n")
+    (HERE / "sfdx-project.json").write_text(
+        json.dumps({"packageDirectories": [{"path": "force-app", "default": True}], "name": "reporting-desk", "namespace": "", "sourceApiVersion": API}, indent=2) + "\n"
+    )
     for f in FIELDS:
         put(f"objects/Case/fields/{f[0]}.field-meta.xml", field(*f))
     empty = ",\n        ".join(f"ISBLANK({f})" for f in FACTS)
@@ -98,11 +113,35 @@ def write() -> None:
         tag("errorDisplayField", "Hand_Over_Reason__c"), tag("errorMessage", "This request changes hands for the second time. Please write one sentence why.")))  # fmt: skip
     put("objects/Case/listViews/Take_These_First.listView-meta.xml", xml("ListView", tag("fullName", "Take_These_First"), *(tag("columns", c) for c in ("CASES.CASE_NUMBER", "CASES.SUBJECT", "Report_Subject__c", "Due_Date__c", "CORE.USERS.ALIAS", "CASES.STATUS", "Hand_Overs__c")),
         tag("filterScope", "Everything"), "<filters><field>CASES.STATUS</field><operation>notEqual</operation><value>Closed</value></filters>", "<filters><field>Report_Subject__c</field><operation>notEqual</operation></filters>", tag("label", "Take these first")))  # fmt: skip
-    put("queues/Reporting_Desk.queue-meta.xml", xml("Queue", tag("doesSendEmailToMembers", "false"), tag("name", "Reporting Desk"), "<queueSobject><sobjectType>Case</sobjectType></queueSobject>"))
+    put(
+        "queues/Reporting_Desk.queue-meta.xml",
+        xml("Queue", tag("doesSendEmailToMembers", "false"), tag("name", "Reporting Desk"), "<queueSobject><sobjectType>Case</sobjectType></queueSobject>"),
+    )
     put("reports/Reporting_Desk.reportFolder-meta.xml", xml("ReportFolder", tag("accessType", "Public"), tag("name", "Reporting Desk"), tag("publicFolderAccess", "ReadOnly")))
-    put("reports/Reporting_Desk/Open_Oldest_Date_First.report-meta.xml", report("Open requests, oldest date first", "The morning list. The oldest promised date comes first, not the newest request.", ["CASE_NUMBER", "SUBJECT", "Case.Due_Date__c", "OWNER", "STATUS", "Case.Hand_Overs__c"], [("STATUS", "notEqual", "Closed"), ("Case.Report_Subject__c", "notEqual", "")], sort="Case.Due_Date__c"))
-    put("reports/Reporting_Desk/One_Person_Only.report-meta.xml", report("Answered requests by subject and person", "Shows subjects that only one person answers. They need a guide and a second person.", ["CASE_NUMBER", "SUBJECT", "OWNER", "CLOSED_DATEONLY"], [("STATUS", "equals", "Closed"), ("Case.Report_Subject__c", "notEqual", "")], group="Case.Report_Subject__c"))
-    rights = [f"<fieldPermissions><editable>{str(n not in SEEN).lower()}</editable><field>Case.{n}</field><readable>true</readable></fieldPermissions>" for n in sorted(f[0] for f in FIELDS)]
+    put(
+        "reports/Reporting_Desk/Open_Oldest_Date_First.report-meta.xml",
+        report(
+            "Open requests, oldest date first",
+            "The morning list. The oldest promised date comes first, not the newest request.",
+            ["CASE_NUMBER", "SUBJECT", "Case.Due_Date__c", "OWNER", "STATUS", "Case.Hand_Overs__c"],
+            [("STATUS", "notEqual", "Closed"), ("Case.Report_Subject__c", "notEqual", "")],
+            sort="Case.Due_Date__c",
+        ),
+    )
+    put(
+        "reports/Reporting_Desk/One_Person_Only.report-meta.xml",
+        report(
+            "Answered requests by subject and person",
+            "Shows subjects that only one person answers. They need a guide and a second person.",
+            ["CASE_NUMBER", "SUBJECT", "OWNER", "CLOSED_DATEONLY"],
+            [("STATUS", "equals", "Closed"), ("Case.Report_Subject__c", "notEqual", "")],
+            group="Case.Report_Subject__c",
+        ),
+    )
+    rights = [
+        f"<fieldPermissions><editable>{str(n not in SEEN).lower()}</editable><field>Case.{n}</field><readable>true</readable></fieldPermissions>"
+        for n in sorted(f[0] for f in FIELDS)
+    ]
     put("permissionsets/Reporting_Desk.permissionset-meta.xml", xml("PermissionSet", *(f"<classAccesses><apexClass>{c}</apexClass><enabled>true</enabled></classAccesses>" for c in ("ReportRequests", "WorkingDays")), tag("description", "For the colleagues of the reporting desk. The two counted fields can be read, not changed."), *rights,
         tag("hasActivationRequired", "false"), tag("label", "Reporting Desk"),
         "<objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Case</object><viewAllRecords>false</viewAllRecords></objectPermissions>"))  # fmt: skip

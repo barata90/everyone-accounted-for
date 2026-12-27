@@ -54,4 +54,12 @@ def write():
 .mon button{width:100%;aspect-ratio:1;min-height:24px;border:0;border-radius:7px;background:#fff;font-size:15px;cursor:pointer;padding:0}.mon button:hover{box-shadow:inset 0 0 0 2px var(--ink-3)}.mon .none{background:#ebe5f0;color:var(--ink-2)}.mon .part{background:var(--move-soft)}.mon .due{background:#067a73;color:#fff;font-weight:700}.mon [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}
 #dates td:first-child,#dates b{white-space:nowrap}.hours{display:grid;gap:8px}.hours button{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;width:100%;border:0;background:none;padding:4px 0;text-align:left;cursor:pointer;font-weight:560}.hours .day{position:relative;height:30px;border-radius:7px;background:#f1ecf5;overflow:hidden}.hours .day i{position:absolute;top:0;bottom:0;background:var(--out)}.hours .day i.shut{background:var(--stay)}.hours [aria-pressed=true] .day{box-shadow:0 0 0 2.5px var(--ink)}.hours .both{position:absolute;top:0;bottom:0;background:var(--in)}.scale{display:grid;grid-template-columns:140px 1fr;gap:14px;font-size:14px;color:var(--ink-3)}.scale div{display:flex;justify-content:space-between}
 @media(max-width:1100px){.year{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.year{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding-bottom:10px}.mon{scroll-snap-align:start}.keys{margin-left:0}.hours button,.scale{grid-template-columns:92px 1fr;gap:10px}}"""
-    page("calendar", f"Reporting days for every country, {YEAR}", "Choose offices in 21 cities and get one reporting day a month on which everybody is at work, with the reason for each date.", body, "/calendar", ["calendar"], style=style)
+    page(
+        "calendar",
+        f"Reporting days for every country, {YEAR}",
+        "Choose offices in 21 cities and get one reporting day a month on which everybody is at work, with the reason for each date.",
+        body,
+        "/calendar",
+        ["calendar"],
+        style=style,
+    )

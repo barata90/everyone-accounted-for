@@ -1,4 +1,4 @@
-from .shell import code, folder, page
+from .shell import code, page
 
 ROLES = ["Leader", "Line manager", "HR partner", "Payroll", "Reporting team", "Outside the company"]
 DATA = [

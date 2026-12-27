@@ -79,7 +79,14 @@ def write():
     ws = wb.create_sheet("Why two numbers differ")
     title(ws, "Six reasons, and the setting that decides", "Look here first when two reports show different headcounts.")
     head(ws, 4, ["Reason", "Setting or prompt in Workday", "Why it matters"])
-    names = {"moved": "People moved to another unit", "late": "A file arrived incomplete or late", "unsent": "Leaving records were not entered", "lastday": "They left on the last day of the month", "corrected": "The number was corrected later", "definition": "Two definitions of who counts"}
+    names = {
+        "moved": "People moved to another unit",
+        "late": "A file arrived incomplete or late",
+        "unsent": "Leaving records were not entered",
+        "lastday": "They left on the last day of the month",
+        "corrected": "The number was corrected later",
+        "definition": "Two definitions of who counts",
+    }
     for r, (k, x) in enumerate(settings.items(), 5):
         for c, v in zip("ABC", (names[k], x["setting"], x["why"]), strict=True):
             put(ws, f"{c}{r}", v, wrap=True, bold=c == "A")

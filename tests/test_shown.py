@@ -48,7 +48,9 @@ def test_no_file_of_the_dashboard_shows_a_small_group():
     for f in [*(SITE / "bi").glob("*.parquet"), *(ROOT / "sources" / "history").glob("*.parquet")]:
         kept = f.parent.name == "history"
         for name, kind, *_ in con.execute(f"describe select * from '{f}'").fetchall():
-            counts = kind in ("INTEGER", "BIGINT") and (name not in ("mi",) if kept else "people" in name.lower() and "order" not in name.lower() and "difference" not in name.lower())
+            counts = kind in ("INTEGER", "BIGINT") and (
+                name not in ("mi",) if kept else "people" in name.lower() and "order" not in name.lower() and "difference" not in name.lower()
+            )
             if counts:
                 seen += 1
                 # the common line holds what is left of several small numbers with different signs. It is not the size of a group
@@ -59,7 +61,9 @@ def test_no_file_of_the_dashboard_shows_a_small_group():
 
 def test_the_dashboard_adds_up_like_the_check():
     """People, joiners and leavers of all departments together, for every month, and for the twelve months before it."""
-    rows = duckdb.sql(f"""select strftime(Month, '%Y%m'), sum(People)::int, sum("Joined people")::int, sum("Left people")::int, sum("Joined year")::int, sum("Left year")::int from '{SITE / "bi" / "history.parquet"}' group by 1 order by 1""").fetchall()
+    rows = duckdb.sql(
+        f"""select strftime(Month, '%Y%m'), sum(People)::int, sum("Joined people")::int, sum("Left people")::int, sum("Joined year")::int, sum("Left year")::int from '{SITE / "bi" / "history.parquet"}' group by 1 order by 1"""
+    ).fetchall()
     assert len(rows) == 184
     for i, (month, people, joined, left, joined_year, left_year) in enumerate(rows):
         assert (month, people, joined, left) == tuple(MONTHS[k][i] for k in ("months", "close", "sent_joined", "sent_left"))

@@ -59,7 +59,9 @@ def test_nothing_shuts_a_reader_out(visit, path, width):
     page.wait_for_load_state("networkidle")
     page.wait_for_timeout(6000 if path in ("/report", "/build") else 800)
     page.evaluate(axe.read_text())
-    found = page.evaluate("axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }).then((r) => r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 4).join(', ')}`))")
+    found = page.evaluate(
+        "axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }).then((r) => r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 4).join(', ')}`))"
+    )
     assert found == []
 
 
@@ -125,7 +127,14 @@ def test_the_report_builder_counts_explains_and_hides(visit):
     assert "hidden" in page.inner_text("#said")
 
 
-@pytest.mark.parametrize(("question", "title"), [("how many people work in each department", "People by department"), ("average pay of nurses by state", "Average pay by state"), ("people who joined by month", "People who joined by month")])
+@pytest.mark.parametrize(
+    ("question", "title"),
+    [
+        ("how many people work in each department", "People by department"),
+        ("average pay of nurses by state", "Average pay by state"),
+        ("people who joined by month", "People who joined by month"),
+    ],
+)
 def test_a_question_in_plain_english_becomes_a_report(visit, question, title):
     page = visit("/build")
     page.fill("#question", question)

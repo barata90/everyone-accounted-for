@@ -4,13 +4,15 @@ It reads the same JSON that is imported into Power Automate and follows the rule
 Language that these flows use: run-after conditions, scopes, conditions, switches, loops, terminate, timeouts and
 expressions. What it is for: testing the paths nobody clicks through by hand, such as "the approver never answers".
 """
+
 from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, timedelta, timezone
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 
 class ConnectorError(Exception):
@@ -39,14 +41,14 @@ class Expression:
             m = TOKEN.match(text, at)
             if not m:
                 if text[at:].strip():
-                    raise SyntaxError(f"cannot read {text[at:at + 40]!r}")
+                    raise SyntaxError(f"cannot read {text[at : at + 40]!r}")
                 break
             self.tokens.append((m.lastgroup, m[m.lastgroup]))
             at = m.end()
         self.at = 0
         self.tree = self.parse()
         if self.at != len(self.tokens):
-            raise SyntaxError(f"left over: {self.tokens[self.at:]}")
+            raise SyntaxError(f"left over: {self.tokens[self.at :]}")
 
     def peek(self):
         return self.tokens[self.at] if self.at < len(self.tokens) else (None, None)
@@ -98,9 +100,9 @@ def braces(text: str) -> list[tuple[bool, str]]:
             quoted ^= c == "'"
             depth += (c == "{") - (c == "}") if not quoted else 0
             i += 1
-        parts += [(False, text[at:start]), (True, text[start + 2:i - 1])]
+        parts += [(False, text[at:start]), (True, text[start + 2 : i - 1])]
         at = i
-    return parts + [(False, text[at:])]
+    return [*parts, (False, text[at:])]
 
 
 def as_text(value) -> str:
@@ -113,6 +115,7 @@ def as_text(value) -> str:
 
 # ---- the run -----------------------------------------------------------------------------------------------
 
+
 class Run:
     def __init__(self, definition: dict, connectors: dict[str, Callable], parameters: dict, now: datetime, trigger: dict | None):
         self.definition, self.connectors, self.now, self.trigger = definition["properties"]["definition"], connectors, now, trigger or {}
@@ -124,7 +127,7 @@ class Run:
         self.response: int | None = None
         self.status, self.message = "Succeeded", ""
 
-    def execute(self) -> "Run":
+    def execute(self) -> Run:
         try:
             self.status = self.block(self.definition["actions"])
         except Terminated as end:
@@ -242,7 +245,7 @@ class Run:
             self.items.pop()
 
     def holds(self, c) -> bool:
-        (op, args), = c.items()
+        ((op, args),) = c.items()
         if op == "and":
             return all(self.holds(a) for a in args)
         if op == "or":
@@ -283,8 +286,12 @@ class Run:
         return self.call(node[1], [self.compute(a) for a in node[2]])
 
     def call(self, f: str, a: list):
-        stamp = lambda t: t if isinstance(t, datetime) else datetime.fromisoformat(t.replace("Z", "+00:00"))
-        iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
+        def stamp(t):
+            return t if isinstance(t, datetime) else datetime.fromisoformat(t.replace("Z", "+00:00"))
+
+        def iso(t):
+            return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
         if f == "parameters":
             return self.parameters[a[0]]
         if f == "triggerBody":
@@ -321,10 +328,23 @@ class Run:
         if f == "if":
             return a[1] if a[0] else a[2]
         simple = {
-            "equals": lambda x, y: x == y, "greater": lambda x, y: x > y, "greaterOrEquals": lambda x, y: x >= y, "less": lambda x, y: x < y,
-            "or": lambda *x: any(x), "and": lambda *x: all(x), "not": lambda x: not x, "length": len, "int": int, "string": as_text, "empty": lambda x: x is None or len(x) == 0,
-            "contains": lambda x, y: y in x, "first": lambda x: x[0] if x else None, "take": lambda x, n: x[:n], "join": lambda x, y: y.join(map(as_text, x)),
-            "coalesce": lambda *x: next((v for v in x if v is not None), None), "concat": lambda *x: "".join(map(as_text, x)),
+            "equals": lambda x, y: x == y,
+            "greater": lambda x, y: x > y,
+            "greaterOrEquals": lambda x, y: x >= y,
+            "less": lambda x, y: x < y,
+            "or": lambda *x: any(x),
+            "and": lambda *x: all(x),
+            "not": lambda x: not x,
+            "length": len,
+            "int": int,
+            "string": as_text,
+            "empty": lambda x: x is None or len(x) == 0,
+            "contains": lambda x, y: y in x,
+            "first": lambda x: x[0] if x else None,
+            "take": lambda x, n: x[:n],
+            "join": lambda x, y: y.join(map(as_text, x)),
+            "coalesce": lambda *x: next((v for v in x if v is not None), None),
+            "concat": lambda *x: "".join(map(as_text, x)),
         }
         return simple[f](*a)
 
@@ -332,4 +352,4 @@ class Run:
 def run(flow: str, connectors: dict[str, Callable], parameters: dict | None = None, now: str = "2026-12-24T03:00:00+00:00", trigger: dict | None = None) -> Run:
     folder = Path(__file__).resolve().parents[1] / "solution" / "Workflows"
     definition = json.loads(next(folder.glob(f"{flow}-*.json")).read_text())
-    return Run(definition, connectors, parameters or {}, datetime.fromisoformat(now).astimezone(timezone.utc), trigger).execute()
+    return Run(definition, connectors, parameters or {}, datetime.fromisoformat(now).astimezone(UTC), trigger).execute()

@@ -49,13 +49,28 @@ MEASURES = [
 
 def notes() -> None:
     """The same plan as a text file, for people who want to copy it into their own tool."""
-    out = ["# The first 90 days", "", "How the monthly check comes into a team that already has its reports, without stopping the daily work. The page <https://everyone-accounted-for.vercel.app/plan> shows the same plan.", ""]
+    out = [
+        "# The first 90 days",
+        "",
+        "How the monthly check comes into a team that already has its reports, without stopping the daily work. The page <https://everyone-accounted-for.vercel.app/plan> shows the same plan.",
+        "",
+    ]
     for i, t in enumerate(TRACKS):
         out += [f"## {t}", "", "| Step | Weeks | My hours | Hours of others | It worked when |", "| --- | --- | ---: | ---: | --- |"]
         out += [f"| {s[1]} | {s[2]} to {s[3]} | {s[5]} | {s[6]} | {s[8]} |" for s in STEPS if s[0] == i] + [""]
-    out += [f"In total {sum(s[5] for s in STEPS)} hours of mine and {sum(s[6] for s in STEPS)} hours of others.", "", "## What we measure", "", "| Measure | How we know the start | Aim |", "| --- | --- | --- |"]
+    out += [
+        f"In total {sum(s[5] for s in STEPS)} hours of mine and {sum(s[6] for s in STEPS)} hours of others.",
+        "",
+        "## What we measure",
+        "",
+        "| Measure | How we know the start | Aim |",
+        "| --- | --- | --- |",
+    ]
     out += [f"| {' | '.join(m)} |" for m in MEASURES] + ["", "## Partners", ""]
-    out += [f"- **{p['name']}** cares about: {p['cares'][0].lower() + p['cares'][1:]} My first question: \"{p['start']}\" I offer: {p['offer'][0].lower() + p['offer'][1:]} I need: {p['ask'][0].lower() + p['ask'][1:]}" for p in PARTNERS]
+    out += [
+        f'- **{p["name"]}** cares about: {p["cares"][0].lower() + p["cares"][1:]} My first question: "{p["start"]}" I offer: {p["offer"][0].lower() + p["offer"][1:]} I need: {p["ask"][0].lower() + p["ask"][1:]}'
+        for p in PARTNERS
+    ]
     out += ["", "## What employees and their representatives hear", ""] + [f"- **{q}** {a}" for q, a in EMPLOYEES] + [""]
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "first-90-days.md").write_text("\n".join(out))
@@ -73,7 +88,7 @@ def write():
             if s[0] != t:
                 continue
             line = next((k for k, end in enumerate(lines) if end < s[2]), len(lines))
-            lines[line:line + 1] = [s[3]]
+            lines[line : line + 1] = [s[3]]
             bars += f'<li style="grid-column:{s[2]}/{s[3] + 1};grid-row:{line + 1}"><button type="button" data-s="{i}" aria-pressed="false">{s[1]}<span>, week {s[2]}{f" to {s[3]}" if s[3] > s[2] else ""}</span></button></li>'
         rows += f'<div class="track t{t}"><h3>{track}</h3><ol>{bars}</ol></div>'
     weeks = "".join(f"<span>{w}</span>" for w in range(1, 14))
@@ -100,4 +115,12 @@ def write():
 .facts{border-top:2px solid var(--ink)}.facts div{display:grid;grid-template-columns:190px 1fr;gap:4px 22px;padding:14px 0;border-bottom:1px solid var(--line-2)}.facts dt{font-weight:640}.facts dd{font-size:19px}
 .asked details{border-bottom:1px solid var(--line-2)}.asked summary{padding:13px 0;font-weight:620;cursor:pointer}.asked p{padding:0 0 16px;max-width:66ch}
 @media(max-width:760px){.weeks{display:none}.track{grid-template-columns:1fr;gap:8px}.track ol{grid-template-columns:1fr}.track li{grid-column:1!important;grid-row:auto!important}.track button span{position:static;width:auto;height:auto;clip-path:none;font-weight:460}.facts div{grid-template-columns:1fr}}"""
-    page("plan", "My first 90 days in your team", "A plan that brings a monthly data check into an HR reporting team: steps, hours, partners, risks and measures.", body, "/plan", ["plan"], style=style)
+    page(
+        "plan",
+        "My first 90 days in your team",
+        "A plan that brings a monthly data check into an HR reporting team: steps, hours, partners, risks and measures.",
+        body,
+        "/plan",
+        ["plan"],
+        style=style,
+    )

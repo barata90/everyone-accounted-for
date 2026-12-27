@@ -44,7 +44,29 @@ def flow_tests() -> int:
     return sum("::" in line for line in out.splitlines())
 
 
-WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
+WORDS = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+    "twenty",
+]
 word = lambda k: WORDS[k] if k < len(WORDS) else f"{k:,}"  # noqa: E731
 
 if __name__ == "__main__":

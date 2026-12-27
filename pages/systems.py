@@ -40,9 +40,16 @@ def paths() -> dict:
             for deputy in ("Approve", "Reject", None):
                 office, run = release(month={"[Decision]": decision}, answers=(lead, deputy))
                 done = [r["name"] for r in run.results.values() if r["status"] in ("Succeeded", "TimedOut") and r["name"] in STEP]
-                mails = [{"to": m["emailMessage/To"].split("@")[0].replace(".", " ").capitalize(), "subject": m["emailMessage/Subject"], "body": m["emailMessage/Body"]} for m in office.mails]
+                mails = [
+                    {"to": m["emailMessage/To"].split("@")[0].replace(".", " ").capitalize(), "subject": m["emailMessage/Subject"], "body": m["emailMessage/Body"]}
+                    for m in office.mails
+                ]
                 key = f"{decision}|{lead or 'silent'}|{deputy or 'silent'}"
-                out[key] = {"steps": [{"t": STEP[x], "human": x in HUMAN, "silent": run.results[x]["status"] == "TimedOut"} for x in dict.fromkeys(done)], "mails": mails[:2] + mails[-1:] if len(mails) > 3 else mails, "sent": any("comes later" not in m["subject"] and m["to"].startswith("People report") for m in mails)}
+                out[key] = {
+                    "steps": [{"t": STEP[x], "human": x in HUMAN, "silent": run.results[x]["status"] == "TimedOut"} for x in dict.fromkeys(done)],
+                    "mails": mails[:2] + mails[-1:] if len(mails) > 3 else mails,
+                    "sent": any("comes later" not in m["subject"] and m["to"].startswith("People report") for m in mails),
+                }
     return out
 
 
@@ -79,7 +86,16 @@ def write():
     book = lambda name: yaml.safe_load((ROOT / "workday" / f"{name}.yml").read_text())  # noqa: E731
     reports, fields, boards = book("reports"), book("calculated-fields")["fields"], book("boards")
     lists = yaml.safe_load((ROOT / "power-platform" / "lists.yml").read_text())["lists"]
-    knows = [["Headcount", "Ben", "Chitra", 0], ["Joiners and leavers", "Ben", "Aisha", 0], ["Pay", "Aisha", "Ben", 1], ["Learning", "Dewi", "Chitra", 0], ["Talent", "Chitra", "Dewi", 0], ["Hiring", "Dewi", "Ben", 0], ["Data correction", "Ben", "Dewi", 0], ["Something else", "Aisha", "Dewi", 1]]
+    knows = [
+        ["Headcount", "Ben", "Chitra", 0],
+        ["Joiners and leavers", "Ben", "Aisha", 0],
+        ["Pay", "Aisha", "Ben", 1],
+        ["Learning", "Dewi", "Chitra", 0],
+        ["Talent", "Chitra", "Dewi", 0],
+        ["Hiring", "Dewi", "Ben", 0],
+        ["Data correction", "Ben", "Dewi", 0],
+        ["Something else", "Aisha", "Dewi", 1],
+    ]
     free = next(c for c in load("calendar")["cities"] if c["city"] == "Kuala Lumpur")["free"]
     lines = feed()
     (DATA / "systems.json").write_text(json.dumps({
@@ -98,11 +114,25 @@ def write():
     ])  # fmt: skip
     body = f"""<div class="wrap intro"><h1>The same work in the systems you already use</h1><p class="lead">Report designs for Workday, flows and a form for the Power Platform, a package for Salesforce, and tools for Excel. Try the parts here, or take the files.</p></div>
 
-<section class="tight" id="workday"><div class="wrap"><h2>{word(k["reports"]).capitalize()} report designs for Workday</h2><p style="margin:10px 0 22px;max-width:78ch">Each design starts with a question from a reader, not with a data source. Choose one.</p>
-<ol class="picks" id="reports">{names}</ol><div class="with-answer" style="margin-top:26px"><div><h3 id="r-name"></h3><p id="r-question" class="lead" style="margin-top:6px;font-size:20px"></p><dl class="facts" id="r-facts"></dl></div><div class="answer out" id="r-said" aria-live="polite"><h2>&nbsp;</h2></div></div>
-<div class="two" style="margin-top:44px"><div><h3>{word(k["fields"]).capitalize()} calculated fields, each with a test</h3><p style="margin:8px 0 14px">A field may be used only after its test came out as written.</p><label class="field">Field<select id="f-pick">{options}</select></label><div id="f-said" class="paper" style="margin-top:14px" aria-live="polite"></div></div>
-<div><h3>{word(k["boards"]).capitalize()} boards and {word(k["metrics"])} metrics</h3><p style="margin:8px 0 14px">A metric without an action is only a number. Each of these has a target and a next step.</p>{table(["Metric", "Good", "If it is not"], [[f"<b>{m['name']}</b>", m["good"], m["act"]] for m in boards["metrics"]])}</div></div>
-<p style="margin-top:22px"><a href="/files/report-designs.xlsx">All designs as an Excel file</a>, or {folder("workday", "as text files")}. Power BI reads the last design as a web service: <a href="/feed">this address answers in the same shape</a>, with {n(lines)} units.</p></div></section>
+<section class="tight" id="workday"><div class="wrap"><h2>{
+        word(k["reports"]).capitalize()
+    } report designs for Workday</h2><p style="margin:10px 0 22px;max-width:78ch">Each design starts with a question from a reader, not with a data source. Choose one.</p>
+<ol class="picks" id="reports">{
+        names
+    }</ol><div class="with-answer" style="margin-top:26px"><div><h3 id="r-name"></h3><p id="r-question" class="lead" style="margin-top:6px;font-size:20px"></p><dl class="facts" id="r-facts"></dl></div><div class="answer out" id="r-said" aria-live="polite"><h2>&nbsp;</h2></div></div>
+<div class="two" style="margin-top:44px"><div><h3>{
+        word(k["fields"]).capitalize()
+    } calculated fields, each with a test</h3><p style="margin:8px 0 14px">A field may be used only after its test came out as written.</p><label class="field">Field<select id="f-pick">{
+        options
+    }</select></label><div id="f-said" class="paper" style="margin-top:14px" aria-live="polite"></div></div>
+<div><h3>{word(k["boards"]).capitalize()} boards and {
+        word(k["metrics"])
+    } metrics</h3><p style="margin:8px 0 14px">A metric without an action is only a number. Each of these has a target and a next step.</p>{
+        table(["Metric", "Good", "If it is not"], [[f"<b>{m['name']}</b>", m["good"], m["act"]] for m in boards["metrics"]])
+    }</div></div>
+<p style="margin-top:22px"><a href="/files/report-designs.xlsx">All designs as an Excel file</a>, or {
+        folder("workday", "as text files")
+    }. Power BI reads the last design as a web service: <a href="/feed">this address answers in the same shape</a>, with {n(lines)} units.</p></div></section>
 
 <section class="soft" id="form"><div class="wrap"><h2>A request form that asks everything at once</h2><p style="margin:10px 0 24px;max-width:78ch">Fill in the form and send it. Nothing leaves your browser. On the right you see what the flow does with your request, step by step. The names are invented.</p>
 <div class="two"><form id="ask" class="paper form" novalidate><label class="field">What do you want to know?<input name="Title" autocomplete="off" value="Headcount of engineers"></label><label class="field">Which subject fits best?<select name="Subject"></select></label>
@@ -114,22 +144,60 @@ def write():
 <section id="release"><div class="wrap"><h2>No number goes out without a person</h2><p style="margin:10px 0 22px;max-width:78ch">This flow runs on every reporting day. Choose what the checks say and what the people answer. The steps come from a real run of the flow file.</p>
 <div class="row" style="gap:14px 26px;align-items:end"><label class="field">The checks say<select id="p-checks"><option>Publish</option><option selected>Publish with a note</option><option value="Hold">Do not publish yet</option></select></label><label class="field" id="w-lead">The reporting lead<select id="p-lead"><option value="Approve">says yes</option><option value="Reject">says no</option><option value="silent" selected>does not answer</option></select></label><label class="field" id="w-deputy">The deputy<select id="p-deputy"><option value="Approve">says yes</option><option value="Reject">says no</option><option value="silent">does not answer</option></select></label></div>
 <div class="with-answer" style="margin-top:26px"><div><ol class="flow" id="p-steps"></ol></div><div><div class="answer in" id="p-said" aria-live="polite"><h2>&nbsp;</h2></div></div></div><div id="p-mail" style="margin-top:22px"></div>
-<p style="margin-top:22px">{folder("power-platform", "The flows, the form and the lists")} are in the repository as one solution. {code("tests/test_flows.py", f"The {tests} tests")} cover the days on which something goes wrong: nobody answers, a service is down, or the file of last month is still missing.</p></div></section>
+<p style="margin-top:22px">{folder("power-platform", "The flows, the form and the lists")} are in the repository as one solution. {
+        code("tests/test_flows.py", f"The {tests} tests")
+    } cover the days on which something goes wrong: nobody answers, a service is down, or the file of last month is still missing.</p></div></section>
 
-<section class="soft" id="salesforce"><div class="wrap two"><div><h2>The question desk in Salesforce</h2><p style="margin-top:12px">The same five questions, as fields of a case. A case cannot start while a fact is missing, and the second hand-over needs a reason.</p><p style="margin-top:12px">Every request gets one promised date: the date that was asked for when it is possible, and five working days at the latest. Weekends and holidays do not count.</p><p style="margin-top:12px">{folder("salesforce", "The package")} and {code("salesforce/apex/ReportRequestsTest.cls", "its tests")} are in the repository.</p></div>
-<div>{table(["Part", "What it prevents"], [["Rule: five facts before work", "Asking back, again and again"], ["Rule: a reason for the second hand-over", "Cases that travel from team to team"], ["Code: one promised date", "The answer: as soon as possible"], ["List: the oldest date first", "New cases that push old ones down"], ["Report: subjects with one person", "Work that stops during a holiday"], ["Permission set for the desk", "Rights that are given one by one"]])}</div></div></section>
+<section class="soft" id="salesforce"><div class="wrap two"><div><h2>The question desk in Salesforce</h2><p style="margin-top:12px">The same five questions, as fields of a case. A case cannot start while a fact is missing, and the second hand-over needs a reason.</p><p style="margin-top:12px">Every request gets one promised date: the date that was asked for when it is possible, and five working days at the latest. Weekends and holidays do not count.</p><p style="margin-top:12px">{
+        folder("salesforce", "The package")
+    } and {code("salesforce/apex/ReportRequestsTest.cls", "its tests")} are in the repository.</p></div>
+<div>{
+        table(
+            ["Part", "What it prevents"],
+            [
+                ["Rule: five facts before work", "Asking back, again and again"],
+                ["Rule: a reason for the second hand-over", "Cases that travel from team to team"],
+                ["Code: one promised date", "The answer: as soon as possible"],
+                ["List: the oldest date first", "New cases that push old ones down"],
+                ["Report: subjects with one person", "Work that stops during a holiday"],
+                ["Permission set for the desk", "Rights that are given one by one"],
+            ],
+        )
+    }</div></div></section>
 
-<section id="excel"><div class="wrap"><h2>Excel, for everybody without a new system</h2><p style="margin:10px 0 22px;max-width:78ch">Four workbooks that calculate everything with formulas. No macros and no links to other files.</p>{table(["File", "What it does"], [
-        ['<a href="/files/compare-two-lists.xlsx">Compare two lists</a>', "Paste last month and this month. Every difference gets a reason, and the page says whether it adds up"],
-        ['<a href="/files/headcount-pack.xlsx">Monthly headcount pack</a>', "Choose a unit and a month. Table, chart and one sentence follow. With the units to ask first"],
-        ['<a href="/files/test-script.xlsx">Test script</a>', "21 tests for a new report, and a decision that fills itself in"], ['<a href="/files/report-designs.xlsx">Report designs</a>', "The Workday designs, ready to be typed in"]])}
-<p style="margin-top:18px">The comparison also exists {code("excel/compare-lists.ts", "as an Office Script")}, which a flow can start by itself, and {code("excel/compare-lists.pq", "as a Power Query")}.</p></div></section>
+<section id="excel"><div class="wrap"><h2>Excel, for everybody without a new system</h2><p style="margin:10px 0 22px;max-width:78ch">Four workbooks that calculate everything with formulas. No macros and no links to other files.</p>{
+        table(
+            ["File", "What it does"],
+            [
+                [
+                    '<a href="/files/compare-two-lists.xlsx">Compare two lists</a>',
+                    "Paste last month and this month. Every difference gets a reason, and the page says whether it adds up",
+                ],
+                ['<a href="/files/headcount-pack.xlsx">Monthly headcount pack</a>', "Choose a unit and a month. Table, chart and one sentence follow. With the units to ask first"],
+                ['<a href="/files/test-script.xlsx">Test script</a>', "21 tests for a new report, and a decision that fills itself in"],
+                ['<a href="/files/report-designs.xlsx">Report designs</a>', "The Workday designs, ready to be typed in"],
+            ],
+        )
+    }
+<p style="margin-top:18px">The comparison also exists {code("excel/compare-lists.ts", "as an Office Script")}, which a flow can start by itself, and {
+        code("excel/compare-lists.pq", "as a Power Query")
+    }.</p></div></section>
 
-<section class="soft"><div class="wrap"><h2>What was tested, and what was not</h2><p style="margin:10px 0 20px;max-width:78ch">I had no paid system for this project. This table says what was tested, how, and where the work ends.</p>{proof}</div></section>"""
+<section class="soft"><div class="wrap"><h2>What was tested, and what was not</h2><p style="margin:10px 0 20px;max-width:78ch">I had no paid system for this project. This table says what was tested, how, and where the work ends.</p>{
+        proof
+    }</div></section>"""
     style = """.picks{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.picks button{padding:9px 14px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-weight:560;font-size:16px;cursor:pointer}.picks button:hover{border-color:var(--ink)}.picks [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .facts{margin-top:20px;border-top:2px solid var(--ink)}.facts div{display:grid;grid-template-columns:190px 1fr;gap:4px 22px;padding:11px 0;border-bottom:1px solid var(--line-2)}.facts dt{font-weight:640}.facts span{display:inline-block;margin:0 6px 5px 0;padding:2px 10px;border-radius:7px;background:var(--mist)}
 .form{display:grid;gap:15px;background:#fff;padding:26px 28px;border-radius:16px}.form .bad input{border-color:var(--miss);background:var(--miss-soft)}.tick{display:flex;gap:10px;align-items:center;font-weight:560;cursor:pointer}
 .flow{list-style:none;display:grid;gap:0}.flow li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:4px 16px;padding:0 0 18px}.flow li::before{content:'';width:22px;height:22px;margin:3px 0 0 3px;border-radius:7px;background:var(--out);grid-row:1/span 2}.flow li:not(:last-child)::after{content:'';position:absolute;left:13px;top:29px;bottom:0;width:2px;background:var(--line-2)}.flow .person::before{background:var(--move);border-radius:50%}.flow .stop::before{background:var(--miss)}.flow .done::before{background:var(--in)}.flow b{font-weight:640}.flow p{grid-column:2;font-size:16px;color:var(--ink-2)}
 .mail{background:#fff;border:1.5px solid var(--line-2);border-radius:12px;padding:18px 22px;max-width:74ch}.mail+.mail{margin-top:14px}.mail .head{font-size:15px;color:var(--ink-3);margin-bottom:10px}.mail p{margin-top:8px}.mail ul{margin:8px 0 0 20px}
 @media(max-width:640px){.facts div{grid-template-columns:1fr}.form{padding:20px 18px}}"""
-    page("systems", "Workday, Power Platform, Salesforce and Excel", "Report designs, flows, a request form and workbooks for people reports. Try the form and see each step.", body, "/systems", ["systems"], style=style)
+    page(
+        "systems",
+        "Workday, Power Platform, Salesforce and Excel",
+        "Report designs, flows, a request form and workbooks for people reports. Try the form and see each step.",
+        body,
+        "/systems",
+        ["systems"],
+        style=style,
+    )

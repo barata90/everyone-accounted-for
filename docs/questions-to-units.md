@@ -49,7 +49,7 @@ Short, with a number, a month, possible answers and a day. Never with names of e
 >
 > Hello,
 >
-> the headcount of June that we sent last month was too low. One file had arrived without about 82,000 people. The correct number is 2,035,533 instead of 1,953,300.
+> the headcount of June that we sent last month was too low. One file had arrived without 1,240 people. The correct number is 48,310 instead of 47,070.
 >
 > If you used the old number in a presentation, please exchange it. Turnover does not change.
 >

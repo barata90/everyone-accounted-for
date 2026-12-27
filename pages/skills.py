@@ -61,7 +61,10 @@ def skills() -> list[dict]:
         (4, "Thinks, listens and finishes", "Three places show it: the analysis of two million records, the first question to each partner, and a project that is tested, documented and renewed every month by itself.", "Open the history of the code.", [("Six partners", "/plan#partners"), ("All code", "https://github.com/barata90/everyone-accounted-for/commits/main")], "\\beq\\b|\\biq\\b|\\bdrive\\b|driven|self.motivat|proactive|energetic|initiative|hands.on|detail|motivated|resilien"),
     ]  # fmt: skip
     systems = ("Workday reports", "Power BI", "Power Platform", "Salesforce, or another system for cases", "Excel and Office 365")  # a name says more than a general word
-    return [{"g": g, "name": name, "proof": proof, "try": hint, "links": links, "words": words, "weight": 3 if name in systems or name == "Degree" else 1} for g, name, proof, hint, links, words in rows]
+    return [
+        {"g": g, "name": name, "proof": proof, "try": hint, "links": links, "words": words, "weight": 3 if name in systems or name == "Degree" else 1}
+        for g, name, proof, hint, links, words in rows
+    ]
 
 
 EXAMPLE = """People Reporting Specialist (invented example)
@@ -85,7 +88,13 @@ def write():
     items = skills()
     (DATA / "skills.json").write_text(json.dumps({"groups": GROUPS, "skills": items, "example": EXAMPLE}, ensure_ascii=False))
     lists = "".join(
-        f'<section class="group" data-g="{g}"><h2>{title}</h2><ul>' + "".join(f'<li><button type="button" data-i="{i}" aria-pressed="false"><b>{s["name"]}</b><span>{s["proof"].split(". ")[0].rstrip(".")}.</span></button></li>' for i, s in enumerate(items) if s["g"] == g) + "</ul></section>"
+        f'<section class="group" data-g="{g}"><h2>{title}</h2><ul>'
+        + "".join(
+            f'<li><button type="button" data-i="{i}" aria-pressed="false"><b>{s["name"]}</b><span>{s["proof"].split(". ")[0].rstrip(".")}.</span></button></li>'
+            for i, s in enumerate(items)
+            if s["g"] == g
+        )
+        + "</ul></section>"
         for g, title in enumerate(GROUPS)
     )
     body = f"""<div class="wrap intro"><h1>What job ads ask for, and where you can see it</h1><p class="lead">{len(items)} skills from job ads for people reporting. Each one leads to a page that you can try yourself.</p></div>
@@ -96,4 +105,12 @@ def write():
 #ad{border:2px solid var(--ink);border-radius:14px}#ad summary{padding:18px 22px;font-size:20px;font-weight:680;cursor:pointer}.ad{padding:4px 22px 24px}.ad textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:9px;font-size:16.5px;font-weight:460;line-height:1.5;resize:vertical}
 #ad-said ol{list-style:none;margin-top:14px;border-top:2px solid var(--ink)}#ad-said li{display:grid;grid-template-columns:1fr 1.05fr;gap:6px 26px;padding:12px 0;border-bottom:1px solid var(--line-2)}#ad-said .proofs{display:flex;flex-wrap:wrap;gap:7px;align-content:start}#ad-said .proofs button{padding:5px 12px;border:1.5px solid var(--in);border-radius:8px;background:var(--in-soft);font-size:15.5px;font-weight:600;text-align:left;cursor:pointer}#ad-said .proofs button:hover{border-color:var(--ink)}#ad-said h3{margin-top:22px}#ad-said details{margin-top:14px}#ad-said summary{cursor:pointer;font-weight:600}#ad-said details li{display:block}
 .go{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}@media(max-width:700px){.group button,#ad-said li{grid-template-columns:1fr}}"""
-    page("skills", "Skills, and where you can see them", "Skills that job ads for people reporting ask for. Each one leads to a page that you can try yourself. Paste a job ad and find the proof for every line.", body, "/skills", ["skills"], style=style)
+    page(
+        "skills",
+        "Skills, and where you can see them",
+        "Skills that job ads for people reporting ask for. Each one leads to a page that you can try yourself. Paste a job ad and find the proof for every line.",
+        body,
+        "/skills",
+        ["skills"],
+        style=style,
+    )
