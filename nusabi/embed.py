@@ -50,7 +50,7 @@ NEUTRAL = [
 
 def main(dist: Path) -> None:
     shutil.rmtree(OUT / "assets", ignore_errors=True)
-    shutil.copytree(dist / "assets", OUT / "assets", ignore=shutil.ignore_patterns("*.csv"))
+    shutil.copytree(dist / "assets", OUT / "assets")
     for f in (OUT / "assets").glob("*.js"):
         old = new = f.read_text()
         for a, b in NEUTRAL:

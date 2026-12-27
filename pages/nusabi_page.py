@@ -10,7 +10,7 @@ from .counts import counts
 from .nusabi_asked import ADS, COMPARED, PAGES, READ, asked
 from .shell import esc, hint, n, page, pic
 
-NUSABI, SOURCE = "https://nusabi.vercel.app/?lang=en", "https://github.com/barata90/NusaBI"
+NUSABI, SOURCE = "/report?new", "https://github.com/barata90/NusaBI"
 QUESTIONS = [
     {"q": "Why is this number different from last month's?", "pic": "nusabi-walk.webp", "alt": "Every reason as one step between the people at the start and at the end of September 2026", "name": "Headcount walk", "kind": "miss",
      "read": "Read it from top to bottom. The first bar is last month. Every step adds or takes away one group, and the last bar is this month.", "care": "The steps are small next to two million people. So the scale starts just below the smallest number, and a cut in the full bars says so.", "use": "Use it for every number that is compared with the month before."},

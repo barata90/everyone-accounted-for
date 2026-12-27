@@ -1,6 +1,6 @@
 # The dashboard, made with NusaBI
 
-[NusaBI](https://nusabi.vercel.app) is my own version of Power BI. I built it alone, and I am still developing it. It runs in the browser, has its own data model and a formula language close to that of Power BI, and needs no licence. [Its code](https://github.com/barata90/NusaBI) has its own repository.
+[NusaBI](https://everyone-accounted-for.vercel.app/report?new) is my own version of Power BI. I built it alone, and I am still developing it. It runs in the browser, has its own data model and a formula language close to that of Power BI, and needs no licence. [Its code](https://github.com/barata90/NusaBI) has its own repository.
 
 | File | What it does |
 | --- | --- |

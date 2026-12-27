@@ -239,6 +239,18 @@ def test_an_address_opens_one_part_of_the_dashboard(visit):
     assert "SELECT COUNT(*)" in page.input_value('[data-testid="lab-sql"]')
 
 
+def test_a_visitor_can_try_an_own_file(visit):
+    page = visit("/nusabi")
+    page.click("text=Try NusaBI with your own file")
+    page.wait_for_selector("text=Start with your data", timeout=60_000)
+    page.get_by_role("button", name="File", exact=True).click()
+    with page.expect_file_chooser() as chosen:
+        page.get_by_role("menuitem", name="Import data").click()
+    chosen.value.set_files({"name": "staff.csv", "mimeType": "text/csv", "buffer": b"Department,People\nSales,120\nService,75\n"})
+    page.get_by_role("button", name="Import", exact=True).click()
+    until(page, "document.body.innerText.includes('Service')", seconds=30)
+
+
 def test_a_slider_changes_the_plan_and_its_headline(visit):
     page = visit("/report#plan")
     page.wait_for_selector('[data-visual-id="f_leave"] [role=slider], [data-visual-id="f_leave"] input[type=range]', timeout=60_000)
