@@ -1,3 +1,4 @@
+/// Cases of a real IT service desk. The company and the people are anonymous.
 table Cases
 	lineageTag: f2a23375-e15e-5a51-9936-1ae097fec852
 
@@ -10,6 +11,12 @@ table Cases
 			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the cases. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " teams.")
 		lineageTag: f416affd-3ca3-5a0d-815e-61fe1cf679a3
 
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'Text, in words (Question desk)' =
+			FORMAT([Cases], "#,0") & " real cases of an IT service desk, used here to plan how a shared question queue should work. The company and the people are anonymous."
+		lineageTag: d982da69-e208-5bba-8979-51ddfdb0c310
+
+	/// Questions and problems that people sent to the service desk.
 	measure Cases = COUNTROWS(Cases)
 		formatString: "#,0"
 		lineageTag: 429f6dd9-ce7c-515b-b9d8-26882d7e08f1
@@ -19,14 +26,22 @@ table Cases
 		formatString: "0%"
 		lineageTag: 2c55e240-a2e3-5fb5-984a-8dd2d24f9993
 
+	/// Cases that missed the agreed time.
+	measure 'Late cases' = CALCULATE([Cases], Cases[In time] = "Late") + 0
+		formatString: "#,0"
+		lineageTag: 49503547-285c-5fb1-8f0e-d90bc83f44c7
+
+	/// Hours from the first message to the solution, on average.
 	measure 'Average hours to solve' = AVERAGE(Cases[Hours to solve])
 		formatString: "#,0"
 		lineageTag: 97e6e00e-77b2-5803-ba86-48b189dcc9cc
 
+	/// Cases in which the desk had to ask back, as a share of all cases.
 	measure 'Share that waited for the requester' = DIVIDE(CALCULATE([Cases], Cases[Waited for the requester] = "Yes"), [Cases]) + 0
 		formatString: "0%"
 		lineageTag: fa59ef9c-0f43-53d1-ad73-8a92020ef0c6
 
+	/// The day on which the case was opened.
 	column Day
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -34,24 +49,28 @@ table Cases
 		summarizeBy: none
 		sourceColumn: Day
 
+	/// The team that solved it. The names are replaced by codes.
 	column Team
 		dataType: string
 		lineageTag: b7997231-f1a3-5e4f-9e41-c69f1f1686d7
 		summarizeBy: none
 		sourceColumn: Team
 
+	/// What the case was about, as a code.
 	column Category
 		dataType: string
 		lineageTag: 98bfbb04-e7e1-5e19-9192-e0dfeafccc04
 		summarizeBy: none
 		sourceColumn: Category
 
+	/// How urgent the desk thought it was.
 	column Priority
 		dataType: string
 		lineageTag: 8e0895f8-c636-59a9-990d-74d47c71a902
 		summarizeBy: none
 		sourceColumn: Priority
 
+	/// How often the case went from one person to another.
 	column 'Handed over'
 		dataType: string
 		lineageTag: e3af7e25-b0bc-5cd0-a2b5-b14daaee1f33
@@ -59,6 +78,7 @@ table Cases
 		sourceColumn: Handed over
 		sortByColumn: 'Handed over order'
 
+	/// Puts the names beside it in the right order.
 	column 'Handed over order'
 		dataType: int64
 		isHidden
@@ -67,18 +87,21 @@ table Cases
 		summarizeBy: none
 		sourceColumn: Handed over order
 
+	/// Yes, if the desk had to ask back and wait for an answer.
 	column 'Waited for the requester'
 		dataType: string
 		lineageTag: 23cf6747-659f-5e1d-8f1a-066c3e842512
 		summarizeBy: none
 		sourceColumn: Waited for the requester
 
+	/// In time or late, as the desk itself recorded it.
 	column 'In time'
 		dataType: string
 		lineageTag: 5975ead9-0531-566e-90b4-635de48aa551
 		summarizeBy: none
 		sourceColumn: In time
 
+	/// Hours from the first message to the solution. Empty when the desk recorded none.
 	column 'Hours to solve'
 		dataType: double
 		lineageTag: d47cc011-6207-5532-bd04-4164a606e10e

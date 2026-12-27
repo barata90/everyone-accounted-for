@@ -5,13 +5,18 @@ The model reads the Parquet files that the site publishes. Open `Everyone Accoun
 
 Some charts of NusaBI do not exist in Power BI. The balance becomes a bar chart of the reasons, the moves become a table, the
 pyramid becomes two bars for each age, the board of checks becomes a coloured matrix, and the automatic reading becomes a measure
-that writes the sentence in DAX. The rule that hides groups with fewer than ten people is part of the measures, as in NusaBI.
+that writes the sentence in DAX. A heading with numbers in it becomes such a measure too, so it follows every filter. The rule that
+hides groups with fewer than ten people is part of the measures, as in NusaBI.
+
+Power BI has no chart for the tests, the drivers, the similar groups and the sliders of NusaBI. The pages that are made of them
+(why people quit, side by side, what if) and two charts about the question desk stay in NusaBI. Their formulas are in the model.
 
     python -m powerbi.build
 """
 
 import hashlib
 import json
+import re
 import shutil
 import uuid
 from pathlib import Path
@@ -28,12 +33,18 @@ SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/"
 TYPES = {"integer": "int64", "decimal": "double", "text": "string", "boolean": "boolean", "date": "dateTime"}
 PALETTE = ["#09A198", "#553CAC", "#CE7C11", "#DD1B51", "#8D86A3", "#2F7FC1", "#7D8F1D", "#A2542F"]  # the same order as in NusaBI
 INK, GREY = "#2B1840", "#6E6179"
+ONLY_NUSABI = {"drivers", "cohort", "breakdown", "multiples", "groups", "parameter", "sensitivity", "compare"}
 STATES = {
     "Why": {"Quit": 1, "Retired": 5, "Moved to another agency": 0, "Contract ended or dismissed": 2, "Job cuts": 3, "Other": 4},
     "Kind": {"Joined": 0, "Left": 1, "Moved": 2, "Not explained": 3, "Small numbers": 4},
     "Industry": {"All private industries": 4, "Federal government": 1, "Private education and health": 0, "Professional and business services": 2},
     "Grade": {"Grade 5": 4, "Grade 7": 0, "Grade 9": 5, "Grade 11": 1, "Grade 13": 2},
 }  # fmt: skip
+
+
+def paint(slot: int) -> str:
+    """The colour of a slot. A slot behind the palette is the dark colour of the text."""
+    return PALETTE[slot] if slot < len(PALETTE) else INK
 
 
 def guid(name: str) -> str:
@@ -66,15 +77,68 @@ def format_string(f: dict) -> str:
     return number
 
 
+def shared_pages(r: Report) -> list[dict]:
+    """The pages that both tools can show. Rows that only held a chart of NusaBI are closed up."""
+    out = []
+    for page in r.pages:
+        kept = [v for v in page["visuals"] if v["type"] not in ONLY_NUSABI]
+        if len(kept) * 2 < len(page["visuals"]) * 1.5 or any(v["type"] in ("parameter", "sensitivity") for v in page["visuals"]):
+            continue
+        used = {y for v in kept for y in range(v["layout"]["y"], v["layout"]["y"] + v["layout"]["h"])}
+        up = lambda y: sum(1 for k in range(y) if k not in used)  # noqa: B023, E731
+        moved = [v | {"layout": v["layout"] | {"y": v["layout"]["y"] - up(v["layout"]["y"])}} for v in kept]
+        out.append(page | {"visuals": [part for v in moved for part in parts(v)]})
+    return out
+
+
+LIVE = re.compile(r"\{([^{}]+)\}")
+
+
+def parts(v: dict) -> list[dict]:
+    """A block of text with numbers in it becomes two visuals, one for the heading and one for the text below it."""
+    text, box = v["options"].get("text", {}), v["layout"]
+    if v["type"] != "text" or not (LIVE.search(text.get("heading", "")) or LIVE.search(text.get("body", ""))) or not text.get("body"):
+        return [v]
+    head = v | {"layout": box | {"h": box["h"] - 2}, "options": v["options"] | {"text": text | {"body": ""}}}
+    body = v | {"id": v["id"] + "_body", "layout": box | {"y": box["y"] + box["h"] - 2, "h": 2}, "options": v["options"] | {"text": text | {"heading": ""}}}
+    return [head, body]
+
+
+def live_text(r: Report, text: str) -> str:
+    """A sentence with {Measure name} in it, as DAX."""
+    by_name, parts = {m["name"]: m for m in r.measures}, []
+    for i, part in enumerate(LIVE.split(text)):
+        if i % 2:
+            pattern = format_string(by_name[part]["format"]).replace('"', '""')
+            parts.append(f'FORMAT([{part}], "{pattern}")')
+        elif part:
+            parts.append('"' + part.replace('"', '""').replace("\n", '" & UNICHAR(10) & "') + '"')
+    return " & ".join(parts)
+
+
+def headings(r: Report) -> dict:
+    """The headings and texts that hold numbers, each as a measure that writes the sentence."""
+    out = {}
+    for page in shared_pages(r):
+        for v in page["visuals"]:
+            text = v["options"].get("text", {})
+            words, kind = (text["heading"], "Heading") if text.get("heading") else (text.get("body", ""), "Text")
+            if v["type"] == "text" and LIVE.search(words):
+                first = next(m for m in r.measures if m["name"] == LIVE.search(words)[1])
+                out[v["id"]] = {"name": f"{kind}, in words ({page['name']})", "tableId": first["tableId"], "expression": live_text(r, words)}
+    return out
+
+
 def readings(r: Report) -> dict:
     """The automatic reading of NusaBI, written as DAX: the largest item, its share, the total and how many items there are."""
     names, by_id, out = {t["id"]: t["name"] for t in r.tables()}, {m["id"]: m for m in r.measures}, {}
-    for page in r.pages:
+    for page in shared_pages(r):
         for v in page["visuals"]:
             if v["type"] != "reading":
                 continue
             axis, m, o = v["fields"]["axis"][0], by_id[v["fields"]["values"][0]["measureId"]], v["options"]
-            column, thing, words = f"{quoted(names[axis['tableId']])}[{axis['column']}]", m["name"][0].lower() + m["name"][1:], o["words"]
+            words = o["words"]
+            column, thing = f"{quoted(names[axis['tableId']])}[{axis['column']}]", words.get("what") or m["name"][0].lower() + m["name"][1:]
             show = lambda x: f"FORMAT({x}, {json.dumps(format_string(m['format'])).replace(chr(92) + chr(34), chr(34) * 2)})"  # noqa: B023, E731
             start = f'VAR items = FILTER(ADDCOLUMNS(VALUES({column}), "@v", [{m["name"]}]), [@v] <> BLANK())\nVAR best = TOPN(1, items, [@v], DESC)\nVAR name = CONCATENATEX(best, {column}, " and ")\n'
             if m["format"]["kind"] == "percent":
@@ -94,10 +158,11 @@ def described(text: str, indent: str) -> str:
 def table_tmdl(r: Report, meta: dict) -> str:
     name = meta["name"]
     hidden, sort = set(meta.get("hiddenColumns", ())), meta.get("sortBy", {})
-    out = [f"table {quoted(name)}\n\tlineageTag: {guid('table/' + name)}\n"]
+    means = lambda key: r.govern["entries"].get(key, {}).get("description", "")  # noqa: E731
+    out = [f"{described(means('table:' + meta['id']), '')}table {quoted(name)}\n\tlineageTag: {guid('table/' + name)}\n"]
     if meta.get("dateTable"):
         out[0] += "\tdataCategory: Time\n"
-    for id_, m in readings(r).items():
+    for id_, m in (readings(r) | headings(r)).items():
         if m["tableId"] == meta["id"]:
             body = m["expression"].replace("\n", "\n\t\t\t")
             out.append(
@@ -124,7 +189,7 @@ def table_tmdl(r: Report, meta: dict) -> str:
         lines += [f"\t\tlineageTag: {guid(f'column/{name}/{c["name"]}')}", "\t\tsummarizeBy: none", f"\t\tsourceColumn: {c['name']}"]
         if c["name"] in sort:
             lines.append(f"\t\tsortByColumn: {quoted(sort[c['name']])}")
-        out.append("\n".join(lines) + "\n")
+        out.append(described(means(f"column:{meta['id']}:{c['name']}"), "\t") + "\n".join(lines) + "\n")
     out.append(
         f"\tpartition {quoted(name)} = m\n\t\tmode: import\n\t\tsource =\n"
         f'\t\t\t\tlet\n\t\t\t\t    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "{slug(name)}.parquet"]))\n\t\t\t\tin\n\t\t\t\t    Source\n'
@@ -200,8 +265,8 @@ class Pages:
         self.names = {t["id"]: t["name"] for t in r.tables()}
         self.measures = {m["id"]: (self.names[m["tableId"]], m["name"]) for m in r.measures}
         self.types = {(t["id"], c["name"]): c["dataType"] for t in r.tables() for c in t["columns"]}
-        self.pages = r.pages
-        self.said = {k: (self.names[m["tableId"]], m["name"]) for k, m in readings(r).items()}
+        self.pages = shared_pages(r)
+        self.said = {k: (self.names[m["tableId"]], m["name"]) for k, m in (readings(r) | headings(r)).items()}
 
     def field(self, f: dict) -> tuple[dict, str]:
         if f["kind"] == "aggregate":
@@ -251,9 +316,11 @@ class Pages:
         plain = {"showAxisTitle": lit(False), "labelColor": color("#4A4A4A")}
         axes = {"categoryAxis": [props(**plain)], "valueAxis": [props(**plain, gridlineColor=color("#E3E3E3"))]}
         labels = {"labels": [props(show=bool(o.get("dataLabels")))]}
-        if kind == "text":
+        if kind == "text" and v["id"] not in self.said:
             runs = [("heading", "18pt", "bold"), ("body", "11pt", "normal")]
-            paragraphs = [{"textRuns": [{"value": o["text"][k], "textStyle": {"fontSize": size, "fontWeight": weight, "color": INK}}]} for k, size, weight in runs]
+            paragraphs = [
+                {"textRuns": [{"value": o["text"][k], "textStyle": {"fontSize": size, "fontWeight": weight, "color": INK}}]} for k, size, weight in runs if o["text"].get(k)
+            ]
             return {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": paragraphs}}]}}
         if kind in ("card", "kpi"):
             objects = {
@@ -262,11 +329,20 @@ class Pages:
                 "outline": [props({"id": "default"}, show=False)],
             }
             return {"visualType": "cardVisual", "query": {"queryState": {"Data": self.role(f["values"])}}, "objects": objects}
-        if kind == "reading":
+        if kind in ("reading", "text"):
             entity, name = self.said[v["id"]]
             shown = {"field": {"Measure": {"Expression": {"SourceRef": {"Entity": entity}}, "Property": name}}, "queryRef": f"{entity}.{name}", "nativeQueryRef": name}
             objects = {
-                "value": [props({"id": "default"}, fontSize=13, fontColor=color(INK), horizontalAlignment="left", textWrap=True)],
+                "value": [
+                    props(
+                        {"id": "default"},
+                        fontSize=18 if o.get("text", {}).get("heading") else 13 if kind == "reading" else 11,
+                        bold=bool(o.get("text", {}).get("heading")),
+                        fontColor=color(INK),
+                        horizontalAlignment="left",
+                        textWrap=True,
+                    )
+                ],
                 "label": [props({"id": "default"}, show=False)],
                 "outline": [props({"id": "default"}, show=False)],
             }
@@ -332,13 +408,13 @@ class Pages:
         if f.get("legend"):  # a status keeps its colour on every page
             legend_field, _ = self.field(f["legend"][0])
             objects["dataPoint"] = [
-                props({"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": legend_field, "Right": lit(k)["expr"]}}}]}, fill=color(PALETTE[n]))
+                props({"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": legend_field, "Right": lit(k)["expr"]}}}]}, fill=color(paint(n)))
                 for k, n in STATES.get(f["legend"][0]["column"], {}).items()
             ]
         elif len(f["values"]) > 1:
-            objects["dataPoint"] = [props({"metadata": self.field(x)[1]}, fill=color(PALETTE[n])) for x, n in zip(f["values"], o.get("slots") or range(8), strict=False)]
+            objects["dataPoint"] = [props({"metadata": self.field(x)[1]}, fill=color(paint(n))) for x, n in zip(f["values"], o.get("slots") or range(8), strict=False)]
         else:
-            objects["dataPoint"] = [props(fill=color(PALETTE[(o.get("slots") or [0])[0]]))]
+            objects["dataPoint"] = [props(fill=color(paint((o.get("slots") or [0])[0])))]
         return {"visualType": name, "query": query, "objects": objects}
 
     def visual(self, page: str, v: dict, order: int) -> dict:

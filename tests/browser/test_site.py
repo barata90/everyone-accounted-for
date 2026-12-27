@@ -203,13 +203,57 @@ def test_the_desk_says_why_a_case_comes_first(visit, longest):
 def test_the_dashboard_explains_a_click_and_filters_the_page(visit):
     page = visit("/report")
     page.wait_for_selector(".reader-tabs button", timeout=60_000)
-    assert page.locator(".reader-tabs button").count() == 9
+    assert page.locator(".reader-tabs button").count() == 12
     page.locator(".reader-tabs button").nth(1).click()
     page.wait_for_selector('[data-visual-id="d_walk"] svg', timeout=30_000)
     page.wait_for_timeout(2500)
     page.locator('[data-visual-id="d_walk"] svg rect').nth(3).click(force=True)
     page.wait_for_selector("text=Clear selection", timeout=15_000)
     page.click("text=Clear selection")
+
+
+@pytest.mark.parametrize("width", [1440, 768, 390])
+def test_the_dashboard_stays_still_while_it_loads(visit, width):
+    page = visit("/report", width, 1000 if width > 600 else 844)
+    page.wait_for_selector(".reader-tabs button", timeout=60_000)
+    page.wait_for_timeout(4000)
+    assert page.evaluate("window.moved") < 0.05
+
+
+def test_an_address_opens_one_part_of_the_dashboard(visit):
+    page = visit("/report?tour")
+    page.wait_for_selector('[data-testid="tour"]', timeout=60_000)
+    assert "Turnover in 12 months" in page.inner_text('[data-testid="tour-text"]')
+    page.keyboard.press("ArrowRight")
+    until(page, "document.querySelector('[data-testid=\"tour\"]').innerText.includes('2 of')")
+
+    page = visit("/report?about")
+    until(
+        page,
+        "document.querySelectorAll('[role=dialog] tr, [role=dialog] li').length > 15 || (document.querySelector('[role=dialog]')?.innerText ?? '').includes('rules are met')",
+        seconds=60,
+    )
+    assert "20 of 21 rules are met" in page.inner_text("[role=dialog]")
+
+    page = visit("/report?edit=catalog")
+    until(page, "(document.querySelector('[data-testid=\"govern-view\"]')?.innerText ?? '').includes('245 of 245 have a meaning')", seconds=60)
+
+    page = visit('/report?edit=sql&sql=SELECT COUNT(*) AS people FROM "Units"')
+    page.wait_for_selector('[data-testid="lab-result"]', timeout=60_000)
+    assert "SELECT COUNT(*)" in page.input_value('[data-testid="lab-sql"]')
+
+
+def test_a_slider_changes_the_plan_and_its_headline(visit):
+    page = visit("/report#plan")
+    page.wait_for_selector('[data-visual-id="f_leave"] [role=slider], [data-visual-id="f_leave"] input[type=range]', timeout=60_000)
+    head = '[data-visual-id="f_text"] h2'
+    until(page, "(q) => /in|from now: [\\d,]+ people/.test(document.querySelector(q)?.innerText ?? '')", head, seconds=30)
+    before = page.inner_text(head)
+    assert "1,976,981" in before.replace("\n", " ")
+    page.locator('[data-visual-id="f_leave"]').get_by_role("slider").focus()
+    page.keyboard.press("Home")
+    until(page, "([q, old]) => document.querySelector(q).innerText !== old", [head, before])
+    assert "2,094,821" in page.inner_text(head)
 
 
 # ---- privacy, training, tests, improvements
@@ -293,7 +337,13 @@ def test_no_number_goes_out_while_everybody_is_silent(visit):
 
 def test_every_question_has_a_chart_and_every_formula_two_tools(visit):
     page = visit("/nusabi")
-    for i in range(5):
+    for i in range(18):
+        explained(page, "#asked-said", lambda i=i: page.locator("#asked-chart .hit").nth(17 - i).click())
+        until(page, "document.querySelector('#asked-pic').complete && document.querySelector('#asked-pic').naturalWidth > 500")
+        assert page.get_attribute("#asked-open", "href").startswith("/report")
+    for i in range(13, -1, -1):
+        explained(page, "#versus-said", lambda i=i: page.locator("#versus tbody tr").nth(i).click())
+    for i in range(6):
         page.locator("#questions button").nth(i).click()
         until(page, "document.querySelector('#q-pic').complete && document.querySelector('#q-pic').naturalWidth > 500")
     page.select_option("#m-pick", label="Typical pay")

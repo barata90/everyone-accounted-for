@@ -1,10 +1,13 @@
+/// People by age group.
 table Ages
 	lineageTag: 76eafd6d-2432-5354-9c21-9e788a641563
 
+	/// People of this age group in the latest month.
 	measure 'People in 2026' = IF([People in the age table] >= 10, CALCULATE(SUM(Ages[People]), Months[Month name] = "Oct 2026"))
 		formatString: "#,0"
 		lineageTag: 6587d354-21f4-58ca-930e-4fee2b675060
 
+	/// People of this age group ten years before.
 	measure 'People in 2016' = IF([People in the age table] >= 10, CALCULATE(SUM(Ages[People]), Months[Month name] = "Oct 2016"))
 		formatString: "#,0"
 		lineageTag: 82fdb2d1-bb24-5387-92a3-9ed26bff5f82
@@ -14,14 +17,22 @@ table Ages
 		formatString: "#,0"
 		lineageTag: ca85a93e-6755-5319-b5e7-34964e644ae9
 
+	/// People under 30, as a share of all people with a known age.
 	measure 'Share under 30' = DIVIDE(CALCULATE(SUM(Ages[People]), Ages[Age order] <= 2), SUM(Ages[People]))
 		formatString: "0.0%"
 		lineageTag: df372332-295e-50e4-a091-848f9a2c9482
 
+	/// People aged 60 and over, as a share of all people with a known age.
 	measure 'Share 60 and over' = DIVIDE(CALCULATE(SUM(Ages[People]), Ages[Age order] >= 9, Ages[Age order] <= 10), SUM(Ages[People]))
 		formatString: "0.0%"
 		lineageTag: 0ef950d1-0ccf-54c1-8b8b-95be22a5db6e
 
+	/// People aged 60 and over in the latest month, as a share of all people with a known age.
+	measure 'Share aged 60 and over' = DIVIDE(CALCULATE(SUM(Ages[People]), Ages[Age order] >= 9, Ages[Age order] <= 10, Months[Month name] = "Oct 2026"), CALCULATE(SUM(Ages[People]), Months[Month name] = "Oct 2026"))
+		formatString: "0.0%"
+		lineageTag: 2061cb0a-3719-5d43-8ccb-e4e348f1152c
+
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -29,12 +40,14 @@ table Ages
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The department that the person works for.
 	column Department
 		dataType: string
 		lineageTag: 38014019-3520-5238-81fc-aa8020c445bc
 		summarizeBy: none
 		sourceColumn: Department
 
+	/// Age in groups of five years.
 	column Age
 		dataType: string
 		lineageTag: 9a173a08-d196-54d1-baf2-baa1815405fc
@@ -42,6 +55,7 @@ table Ages
 		sourceColumn: Age
 		sortByColumn: 'Age order'
 
+	/// Number of people. Groups of fewer than ten are put together or left out.
 	column People
 		dataType: int64
 		formatString: 0
@@ -49,6 +63,7 @@ table Ages
 		summarizeBy: none
 		sourceColumn: People
 
+	/// Puts the names beside it in the right order.
 	column 'Age order'
 		dataType: int64
 		isHidden

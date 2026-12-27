@@ -1,10 +1,13 @@
+/// The result of the six checks for every month.
 table Checks
 	lineageTag: e78eb9fe-8f4f-5ea8-8ae4-2787f5194236
 
+	/// The people behind the finding of this check.
 	measure 'People concerned' = SUM(Checks[People concerned])
 		formatString: "#,0"
 		lineageTag: 67fd2dc0-40d6-5b75-8cbc-c4bf650c2027
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -12,6 +15,7 @@ table Checks
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// One of the six checks.
 	column Check
 		dataType: string
 		lineageTag: 726a075d-a2dc-5683-addb-26b4103c2dcd
@@ -19,6 +23,7 @@ table Checks
 		sourceColumn: Check
 		sortByColumn: 'Check order'
 
+	/// Puts the names beside it in the right order.
 	column 'Check order'
 		dataType: int64
 		isHidden
@@ -27,6 +32,7 @@ table Checks
 		summarizeBy: none
 		sourceColumn: Check order
 
+	/// Fine, needs a note, or stops the number.
 	column Result
 		dataType: string
 		lineageTag: 009194c6-5f95-54c3-b486-f8ebd4021f00
@@ -34,6 +40,7 @@ table Checks
 		sourceColumn: Result
 		sortByColumn: 'Result order'
 
+	/// Puts the names beside it in the right order.
 	column 'Result order'
 		dataType: int64
 		isHidden
@@ -42,6 +49,7 @@ table Checks
 		summarizeBy: none
 		sourceColumn: Result order
 
+	/// How many people the finding is about.
 	column 'People concerned'
 		dataType: int64
 		formatString: 0

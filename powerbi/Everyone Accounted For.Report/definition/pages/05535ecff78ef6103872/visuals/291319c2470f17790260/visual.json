@@ -4,10 +4,10 @@
   "position": {
     "x": 12,
     "y": 722,
-    "z": 6000,
+    "z": 7000,
     "width": 1404,
     "height": 158,
-    "tabOrder": 6000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -41,6 +41,13 @@
               "expr": {
                 "Literal": {
                   "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },

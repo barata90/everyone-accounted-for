@@ -1,6 +1,8 @@
+/// People, joining records and leaving records of every unit and month.
 table Heads
 	lineageTag: e1ded9a9-8385-5196-8452-4bbdddb04f27
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -8,12 +10,14 @@ table Heads
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The code of the office inside the department. A person keeps it in every file.
 	column 'Unit code'
 		dataType: string
 		lineageTag: 929e9033-bee6-59e2-ae55-2fb8314ad11f
 		summarizeBy: none
 		sourceColumn: Unit code
 
+	/// Number of people. Groups of fewer than ten are put together or left out.
 	column People
 		dataType: int64
 		formatString: 0
@@ -21,6 +25,7 @@ table Heads
 		summarizeBy: none
 		sourceColumn: People
 
+	/// Joining records that name this unit. Empty means fewer than ten.
 	column 'Joined people'
 		dataType: int64
 		formatString: 0
@@ -28,6 +33,7 @@ table Heads
 		summarizeBy: none
 		sourceColumn: Joined people
 
+	/// Leaving records that name this unit. Empty means fewer than ten.
 	column 'Left people'
 		dataType: int64
 		formatString: 0

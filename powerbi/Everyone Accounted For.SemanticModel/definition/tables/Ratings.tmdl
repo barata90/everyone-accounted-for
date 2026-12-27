@@ -1,10 +1,13 @@
+/// Performance ratings of one financial year.
 table Ratings
 	lineageTag: 6a2b4ae3-8150-599b-b6e9-5cc8754c2684
 
+	/// People with this rating, as a share of everybody with a rating.
 	measure 'Share of people rated' = SUM(Ratings[Share of people])
 		formatString: "0.0%"
 		lineageTag: 4d5cc372-5231-5dd8-9bc7-ed937fabc523
 
+	/// The name of the rating.
 	column Rating
 		dataType: string
 		lineageTag: bed006f9-86f4-524e-9475-b564f13c078a
@@ -12,6 +15,7 @@ table Ratings
 		sourceColumn: Rating
 		sortByColumn: 'Rating order'
 
+	/// Puts the names beside it in the right order.
 	column 'Rating order'
 		dataType: int64
 		isHidden
@@ -20,6 +24,7 @@ table Ratings
 		summarizeBy: none
 		sourceColumn: Rating order
 
+	/// People with this rating, as a share of everybody with a rating.
 	column 'Share of people'
 		dataType: double
 		lineageTag: d429bd68-c24e-55e4-a8d5-ccd9ab3f3c85

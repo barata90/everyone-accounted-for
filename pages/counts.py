@@ -24,6 +24,7 @@ def counts() -> dict:
     boards = yaml.safe_load((ROOT / "workday" / "boards.yml").read_text())
     form = yaml.safe_load((ROOT / "power-platform" / "app" / "AskForANumber.pa.yaml").read_text())
     return {
+        "report_pages": len(json.loads((SITE / "report" / "data" / "people.nusabi.json").read_text())["report"]["pages"]),
         "books": len(books), "formulas": formulas,
         "tables": len(list(ROOT.glob(model))), "measures": _count(r"^\tmeasure ", model), "pages": len(list(ROOT.glob("powerbi/*.Report/definition/pages/*/page.json"))),
         "reports": len(yaml.safe_load((ROOT / "workday" / "reports.yml").read_text())["reports"]), "fields": len(yaml.safe_load((ROOT / "workday" / "calculated-fields.yml").read_text())["fields"]),

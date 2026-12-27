@@ -1,3 +1,4 @@
+/// One line for every month: the people in the file, the best estimate, and the decision to publish, add a note or hold.
 table Months
 	lineageTag: 50ee1469-6401-54f7-b261-256a3f93f256
 
@@ -16,10 +17,12 @@ table Months
 		formatString: "#,0"
 		lineageTag: 539b7413-5be3-5c94-8d0d-8aa3d4c8089e
 
+	/// People that no record explains, as a share of all reported people.
 	measure 'Difference, in percent of people' = DIVIDE([Not explained by records], [Reported people])
 		formatString: "0.00%"
 		lineageTag: 39ba3ee0-fd06-5864-b2af-3904402f79e2
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -27,6 +30,7 @@ table Months
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The month in words, for example Oct 2026.
 	column 'Month name'
 		dataType: string
 		lineageTag: b29e7b51-40d2-510f-b35e-ebf5a7b34538
@@ -34,6 +38,7 @@ table Months
 		sourceColumn: Month name
 		sortByColumn: 'Month order'
 
+	/// Puts the names beside it in the right order.
 	column 'Month order'
 		dataType: int64
 		isHidden
@@ -42,12 +47,14 @@ table Months
 		summarizeBy: none
 		sourceColumn: Month order
 
+	/// The calendar year.
 	column Year
 		dataType: string
 		lineageTag: a1627deb-3c10-5ff1-9234-41723dcb9a53
 		summarizeBy: none
 		sourceColumn: Year
 
+	/// Publish, add a note or hold, as the six checks propose.
 	column Decision
 		dataType: string
 		lineageTag: f88a6ccb-2dbe-5daf-9c02-214f1de0451c
@@ -55,6 +62,7 @@ table Months
 		sourceColumn: Decision
 		sortByColumn: 'Decision order'
 
+	/// Puts the names beside it in the right order.
 	column 'Decision order'
 		dataType: int64
 		isHidden
@@ -63,6 +71,7 @@ table Months
 		summarizeBy: none
 		sourceColumn: Decision order
 
+	/// Everybody in the file of this month.
 	column 'Reported people'
 		dataType: int64
 		formatString: 0
@@ -70,6 +79,7 @@ table Months
 		summarizeBy: none
 		sourceColumn: Reported people
 
+	/// Reported people, plus the ones who came back within three months, minus the ones counted twice.
 	column 'Best people'
 		dataType: int64
 		formatString: 0
@@ -77,6 +87,7 @@ table Months
 		summarizeBy: none
 		sourceColumn: Best people
 
+	/// Joining records of this month.
 	column 'Joining records'
 		dataType: int64
 		formatString: 0
@@ -84,6 +95,7 @@ table Months
 		summarizeBy: none
 		sourceColumn: Joining records
 
+	/// Leaving records of this month.
 	column 'Leaving records'
 		dataType: int64
 		formatString: 0
@@ -91,6 +103,7 @@ table Months
 		summarizeBy: none
 		sourceColumn: Leaving records
 
+	/// People that the records of this month do not explain.
 	column 'Difference people'
 		dataType: int64
 		formatString: 0

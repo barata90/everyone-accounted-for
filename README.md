@@ -14,7 +14,7 @@ In September 2026, a real employer with two million people reported 7,811 fewer 
 | --- | --- | --- |
 | One minute | [Start](https://everyone-accounted-for.vercel.app) | Click a group of badges and read who these people are |
 | Five minutes | [Headcount check](https://everyone-accounted-for.vercel.app/check) | Any month, any unit: every reason, the decision, the note and the question to the unit |
-| Ten minutes | [Dashboard](https://everyone-accounted-for.vercel.app/report) | Nine pages in NusaBI, my own version of Power BI. Every click gets an explanation |
+| Ten minutes | [Dashboard](https://everyone-accounted-for.vercel.app/report) | Twelve pages in NusaBI, my own version of Power BI. Every click gets an explanation, and [Walk me through it](https://everyone-accounted-for.vercel.app/report?tour) explains a page by itself |
 | A question | [Build a report](https://everyone-accounted-for.vercel.app/build) | Ask in plain English. Two million records are counted in your browser |
 | A job ad | [Skills](https://everyone-accounted-for.vercel.app/skills) | Paste the ad and find a page that shows each requirement |
 
@@ -34,8 +34,8 @@ In September 2026, a real employer with two million people reported 7,811 fewer 
 | Part | What it is | How it is tested |
 | --- | --- | --- |
 | [Monthly check](people/gate.py) | Looks every working day for a new month, follows every record, runs six checks, writes a draft and calls a person | Two runs from nothing give the same result, in less than a minute |
-| [Dashboard](nusabi/) | NusaBI, my own version of Power BI, with four new charts for people data. I built it alone, and it is still being developed | NusaBI passes 927 tests with these additions |
-| [Power BI project](powerbi/) | The same tables, formulas and pages, written from the same definitions | Microsoft's own library reads the model |
+| [Dashboard](nusabi/) | NusaBI, my own version of Power BI, with twelve new kinds of charts, rules for the data, a dictionary, SQL and files for PowerPoint, Excel, Power BI and dbt. I built it alone, and it is still being developed. [Compared with Power BI and Tableau](https://everyone-accounted-for.vercel.app/nusabi#compared) | NusaBI has 1,038 tests of its own, and 66 more in a real browser |
+| [Power BI project](powerbi/) | The same tables and formulas, and nine of the pages, written from the same definitions | Microsoft's own library reads the model |
 | [Workday designs](workday/) | 13 reports, 15 calculated fields, 2 discovery boards, 6 metrics | Every calculated field has an example with its result |
 | [Power Platform](power-platform/) | 3 flows, a request form, 6 lists | 30 tests follow the flows, and Microsoft's own tool packs them |
 | [Salesforce package](salesforce/) | The question desk: fields, rules, queue, reports, code | Salesforce's own library reads the package |
@@ -53,7 +53,7 @@ No page and no file shows a group of fewer than ten people. Small numbers go int
 ```text
 people/           from the publisher's files to the results: follow every person, give a reason, run the checks
 gate/             the drafts of the monthly check
-nusabi/           the dashboard for NusaBI, and what I added to NusaBI for it
+nusabi/           the dashboard for NusaBI: tables, formulas, pages, rules and the meaning of every number
 powerbi/          the same dashboard as a Power BI project
 workday/          report designs, calculated fields, boards and settings
 power-platform/   flows, request form and lists, with a small program that runs the flows step by step

@@ -1,0 +1,1 @@
+var e={rules:[],entries:{},roles:[]},t=e=>!e||e.rules.length===0&&e.roles.length===0&&Object.keys(e.entries).length===0,n=e=>`table:${e}`,r=(e,t)=>`column:${e}:${t}`,i=e=>`measure:${e}`;export{n as a,i,r as n,t as r,e as t};

@@ -1,10 +1,13 @@
+/// People by highest education.
 table Education
 	lineageTag: e1fdbbef-fe43-5420-b4a4-6018696649d3
 
+	/// People with this highest education in the latest month.
 	measure 'People by education' = CALCULATE(SUM(Education[People]), Months[Month name] = "Oct 2026")
 		formatString: "#,0"
 		lineageTag: b541c00f-9631-5e11-bd4e-578c2bc4dce6
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -12,12 +15,14 @@ table Education
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The department that the person works for.
 	column Department
 		dataType: string
 		lineageTag: 6ba90f2f-dd04-5b46-8cf2-4ffbc4b77e03
 		summarizeBy: none
 		sourceColumn: Department
 
+	/// The highest education on the record.
 	column Education
 		dataType: string
 		lineageTag: 49472d15-9f6b-5558-9df4-17e821dd84eb
@@ -25,6 +30,7 @@ table Education
 		sourceColumn: Education
 		sortByColumn: 'Education order'
 
+	/// Number of people. Groups of fewer than ten are put together or left out.
 	column People
 		dataType: int64
 		formatString: 0
@@ -32,6 +38,7 @@ table Education
 		summarizeBy: none
 		sourceColumn: People
 
+	/// Puts the names beside it in the right order.
 	column 'Education order'
 		dataType: int64
 		isHidden

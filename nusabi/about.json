@@ -1,5 +1,7 @@
 {
-  "visuals": 29,
-  "functions": 74,
-  "tests": 927
+  "visuals": 37,
+  "functions": 82,
+  "tests": 1038,
+  "browser": 66,
+  "added": 12
 }

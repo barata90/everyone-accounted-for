@@ -2,15 +2,20 @@
 
 import json
 
+import pyarrow.parquet as pq
+
 from people.paths import DATA, ROOT, SITE
 
 from .counts import counts
-from .shell import code, hint, n, page, pic, table
+from .nusabi_asked import ADS, COMPARED, PAGES, READ, asked
+from .shell import esc, hint, n, page, pic
 
 NUSABI, SOURCE = "https://nusabi.vercel.app", "https://github.com/barata90/NusaBI"
 QUESTIONS = [
     {"q": "Why is this number different from last month's?", "pic": "nusabi-walk.webp", "alt": "Every reason as one step between the people at the start and at the end of September 2026", "name": "Headcount walk", "kind": "miss",
      "read": "Read it from top to bottom. The first bar is last month. Every step adds or takes away one group, and the last bar is this month.", "care": "The steps are small next to two million people. So the scale starts just below the smallest number, and a cut in the full bars says so.", "use": "Use it for every number that is compared with the month before."},
+    {"q": "Who quits most often?", "pic": "nusabi-why.webp", "alt": "Groups of people who quit more often or less often than everybody else", "name": "What makes the difference", "kind": "out",
+     "read": "Every line is a group. The bar shows how many of them quit, and the black mark shows the share of all people.", "care": "Many groups are compared at once, so NusaBI is strict: it only shows a difference that chance can hardly explain.", "use": "Use it before somebody guesses why people leave."},
     {"q": "Where did the people go inside the company?", "pic": "nusabi-flow.webp", "alt": "Lines from the units that people left to the units that they joined", "name": "Moves between units", "kind": "move",
      "read": "Each line is a move from one unit to another. A thicker line means more people.", "care": "All lines share one scale, so two lines can be compared. Moves that do not fit are named with their number, not left out in silence.", "use": "Use it before anybody writes that a unit has high turnover."},
     {"q": "Can we trust the data of this month?", "pic": "nusabi-board.webp", "alt": "Six checks in fourteen months, with a sign for every open point", "name": "Board of checks", "kind": "out",
@@ -23,8 +28,22 @@ QUESTIONS = [
 SHOW = ["people", "best", "turnover", "gap_share", "span", "typical", "real", "can_retire", "shown", "late"]
 
 
+def facts() -> dict:
+    """Numbers for the texts, counted in the published data."""
+    report = json.loads((SITE / "report" / "data" / "people.nusabi.json").read_text())
+    cases, quits = (pq.read_table(SITE / "bi" / f"{k}.parquet").to_pandas() for k in ("cases", "quits"))
+    wait, late, new = cases["Waited for the requester"] == "Yes", cases["In time"] == "Late", quits["Service"] == "Under 1 year"
+    share = lambda part: part["Quit people"].sum() / part["People"].sum()  # noqa: E731
+    return {
+        "rules": len(report["model"]["govern"]["rules"]), "entries": len(report["model"]["govern"]["entries"]), "tables": len(report["model"]["tables"]), "numbers": len(report["model"]["measures"]),
+        "rows": sum(x["rows"] for x in report["data"].values()), "empty": int(cases["Hours to solve"].isna().sum()), "pages": len(report["report"]["pages"]),
+        "waited": late[wait].mean(), "not_waited": late[~wait].mean(), "first": share(quits[new]), "rest": share(quits[~new]),
+    }  # fmt: skip
+
+
 def write():
-    about, k = json.loads((ROOT / "nusabi" / "about.json").read_text()), counts()
+    about, k, f = json.loads((ROOT / "nusabi" / "about.json").read_text()), counts(), facts()
+    want = sorted(asked(f), key=lambda x: -x["n"])
     by = {m["id"]: m for m in json.loads((SITE / "report" / "data" / "people.nusabi.json").read_text())["model"]["measures"]}
     formulas = []
     for id_ in SHOW:
@@ -38,16 +57,59 @@ def write():
                 "rule": bool(rule),
             }
         )
-    (DATA / "nusabi.json").write_text(json.dumps({"questions": QUESTIONS, "formulas": formulas}, ensure_ascii=False))
+    compared = [{"title": c["need"], "best": c["best"], "why": c["why"], "from": [PAGES[x] for x in c["from"]]} for c in COMPARED]
+    (DATA / "nusabi.json").write_text(json.dumps({"ads": ADS, "asked": want, "compared": compared, "questions": QUESTIONS, "formulas": formulas}, ensure_ascii=False))
+    lines = "".join(
+        f'<tr tabindex="0" data-v="{i}" aria-selected="{str(i == 0).lower()}"><td><b>{c["need"]}</b></td>'
+        + "".join(
+            f'<td data-h="{h}"{" class=best" if (c["best"] == "nusabi") == (h == "NusaBI") else ""}>{c[x]}</td>'
+            for h, x in (("NusaBI", "nusabi"), ("Power BI", "bi"), ("Tableau", "tab"))
+        )
+        + "</tr>"
+        for i, c in enumerate(COMPARED)
+    )
+    sources = ", ".join(f'<a href="{url}">{esc(label)}</a>' for label, url in PAGES.values())
+    ahead = sum(c["best"] == "nusabi" for c in COMPARED)
     buttons = "".join(f'<li><button type="button" data-q="{i}" aria-pressed="{str(i == 0).lower()}">{q["q"]}</button></li>' for i, q in enumerate(QUESTIONS))
     options = "".join(f'<option value="{i}"{" selected" if f["name"] == "Turnover" else ""}>{f["name"]}</option>' for i, f in enumerate(formulas))
     body = f"""<section class="peach" style="padding-top:clamp(36px,5vw,66px)"><div class="wrap"><h1 style="max-width:17ch">NusaBI, my own version of Power BI</h1><p class="lead">I built it alone, from the calculations to the charts, and I am still developing it. It runs in the browser, needs no licence, and your data stays on your computer.</p>
-<p class="row" style="margin-top:28px"><a class="btn main" href="/report">Open the dashboard</a><a class="btn" href="/report?edit">Change it in the editor</a><a class="btn" href="{
+<p class="row" style="margin-top:28px"><a class="btn main" href="/report?tour">Let it walk you through a page</a><a class="btn" href="/report">Open the dashboard</a><a class="btn" href="/report?edit">Change it in the editor</a><a class="btn" href="{
         NUSABI
     }">Try NusaBI with your own file</a></p>
 <a href="/report" style="display:block;margin-top:40px">{
         pic("report.webp", "The dashboard of this site, made with NusaBI: 30,232 people disappeared from the report in September 2026", lazy=False)
     }</a></div></section>
+
+<section id="asked"><div class="wrap"><h2>What job ads ask for, and what NusaBI does about it</h2><p style="margin:10px 0 22px;max-width:78ch">In December 2026 I read {
+        ADS
+    } job ads for data work and counted what they ask for. Then I built what was missing. A bar shows how many of the {ADS} ads ask for it.</p>
+<div class="with-answer wide"><div>{
+        hint(
+            "Click a bar.", "The picture and the explanation change.", ("#asked-chart .hit:nth-of-type(3)", "#asked-chart .hit:nth-of-type(8)", "#asked-chart .hit:nth-of-type(12)")
+        )
+    }<div class="chart" id="asked-chart"></div></div><div class="side"><a id="asked-open" href="{want[0]["go"][1]}"><img class="shot" id="asked-pic" src="/img/{
+        want[0]["pic"]
+    }" alt="{
+        esc(want[0]["alt"])
+    }" width="1200" height="750" loading="lazy"></a><div class="answer in" id="asked-said" data-act="Click a bar" aria-live="polite" style="margin-top:22px"><h2>&nbsp;</h2></div></div></div></div></section>
+
+<section class="soft" id="compared"><div class="wrap"><h2>Next to Power BI and Tableau</h2><p style="margin:10px 0 22px;max-width:78ch">For {ahead} of these {
+        len(COMPARED)
+    } needs I would choose NusaBI, for the other {len(COMPARED) - ahead} a paid tool. My choice is in bold. Prices are for one person, in US dollars, from the official pages on {
+        READ
+    }.</p>
+<div class="with-answer"><div>{
+        hint(
+            "Click a line.",
+            "The card says why it matters and names the source.",
+            ("#compared tbody tr:nth-child(3)", "#compared tbody tr:nth-child(7)", "#compared tbody tr:nth-child(11)"),
+        )
+    }<div class="scroll"><table class="folds" id="versus"><thead><tr><th scope="col">You need</th><th scope="col">NusaBI</th><th scope="col">Power BI</th><th scope="col">Tableau</th></tr></thead><tbody>{
+        lines
+    }</tbody></table></div><p class="note" style="margin-top:14px">Sources: {
+        sources
+    }.</p></div><div class="answer in" id="versus-said" data-act="Click a line" aria-live="polite"><h2>&nbsp;</h2></div></div>
+<p style="margin-top:28px;max-width:78ch"><b>Where I would use which.</b> NusaBI is the better choice for readers without a licence, for files that must stay on one computer, and for a team that wants the main point in words. A large company with many databases and thousands of accounts should use Power BI or Tableau. Both can work side by side, because NusaBI writes Power BI projects.</p></div></section>
 
 <section><div class="wrap"><h2>New charts for people data</h2><p style="margin:10px 0 22px;max-width:78ch">I added these for this project, because standard charts did not answer the questions that HR teams ask.</p>{
         hint(
@@ -62,42 +124,30 @@ def write():
 
 <section class="soft" id="formulas"><div class="wrap"><h2>One formula, two tools</h2><p style="margin:10px 0 22px;max-width:78ch">The dashboard exists twice: in NusaBI and as a Power BI project. Both are written from the same {
         k["tables"]
-    } tables, the same formulas and the same {k["pages"]} pages, so a change reaches both. NusaBI understands {
-        about["functions"]
-    } functions of the formula language that Power BI uses.</p>
+    } tables and the same formulas, so a change reaches both. {k["pages"]} of the {f["pages"]} pages exist in both tools. The other {
+        f["pages"] - k["pages"]
+    } use charts that Power BI does not have. NusaBI understands {about["functions"]} functions of the formula language that Power BI uses.</p>
 <label class="field" style="max-width:420px">Number<select id="m-pick">{options}</select></label><p id="m-why" class="said" aria-live="polite" style="margin-top:20px"></p>
 <div class="two" style="margin-top:18px"><div><h3>In NusaBI</h3><pre class="wrapped" id="m-nusabi"></pre></div><div><h3>In Power BI</h3><pre class="wrapped" id="m-bi"></pre></div></div>
 <p style="margin-top:18px"><a href="/files/power-bi-project.zip">Download the Power BI project</a>. It opens in Power BI Desktop and reads its data from this site.</p></div></section>
 
-<section><div class="wrap"><h2>When I would use which</h2><p style="margin:10px 0 20px;max-width:78ch">NusaBI helps readers who have no licence, and files that must stay on one computer. In a large company it does not replace Power BI.</p>{
-        table(
-            ["You need", "Power BI", "NusaBI"],
-            [
-                [
-                    "<b>Rights for every reader, inside a company</b>",
-                    "Yes, with the accounts that people already have",
-                    "No. A published report is open to everybody who has the address",
-                ],
-                ["<b>New data every morning by itself</b>", "Yes, planned in the service", "Only if another program renews the files, as on this site"],
-                ["<b>A report for people without a licence</b>", "Only with a paid capacity, or as a public page", "Yes. One link, any modern browser"],
-                ["<b>A sensitive file that must not be uploaded</b>", "Power BI Desktop, on a Windows computer", "Yes. The file never leaves the browser"],
-                ["<b>A sentence for every click</b>", "Possible with measures and tooltips, one by one", "Built in, for every chart"],
-                ["<b>Help from a company when something breaks</b>", "Yes", "Only me"],
-            ],
-        )
-    }</div></section>
-
-<section class="soft"><div class="wrap two"><div><h2>How it is made</h2><p style="margin-top:12px">TypeScript and React for the screens. My own translator turns each formula into database language, and DuckDB calculates it inside the browser.</p><p style="margin-top:12px">Today it has {
+<section><div class="wrap two"><div><h2>How it is made</h2><p style="margin-top:12px">TypeScript and React for the screens. My own translator turns each formula into database language, and DuckDB calculates it inside the browser.</p><p style="margin-top:12px">Today it has {
         about["visuals"]
     } kinds of charts, tables and filters, a step-by-step editor for cleaning data, and an interface in Indonesian and English. {
         n(about["tests"])
-    } automatic tests compare its results with sums made by hand.</p><p style="margin-top:12px"><a href="{SOURCE}">The code of NusaBI</a>, and {
-        code("nusabi/additions.patch", "the additions that this dashboard uses")
-    }.</p></div>
-<div><h2>Still in development</h2><p style="margin-top:12px">I use it in every project, and every project adds something. This one added four charts, the explanations after a click, and the rule that hides small groups.</p><p style="margin-top:12px">Next on my list:</p><ul style="margin:8px 0 0 20px"><li>Sign-in for readers, so that a report can be shared with some people only</li><li>Reports that open from one link, with the data inside</li><li>Relationships in both directions between tables</li></ul></div></div></section>"""
+    } automatic tests compare its results with numbers that were calculated in another way, and {
+        about["browser"]
+    } more tests use it in a real browser, as a person would.</p><p style="margin-top:12px">NusaBI also has an assistant that builds charts from a sentence. It needs a key for an AI service, so this site runs without it. All explanations here come from fixed rules.</p><p style="margin-top:12px"><a href="{
+        SOURCE
+    }">The code of NusaBI on GitHub</a>.</p></div>
+<div><h2>Still in development</h2><p style="margin-top:12px">I use NusaBI in every project, and every project adds something. This one added {
+        about["added"]
+    } kinds of charts, the explanation after every click, the walk through a page, the rules for data, the SQL screen, and the files for PowerPoint, Excel, Power BI and dbt.</p><p style="margin-top:12px">Next on my list:</p><ul style="margin:8px 0 0 20px"><li>A direct connection to databases</li><li>Sign-in for readers, so that a report can be shared with some people only</li><li>Reports that open from one link, with the data inside</li></ul></div></div></section>"""
     style = """.picks{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.picks button{padding:9px 14px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-weight:560;font-size:16px;text-align:left;cursor:pointer}.picks button:hover{border-color:var(--ink)}.picks [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 pre.wrapped{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1.5px solid var(--line-2);min-height:120px}pre.wrapped mark{background:var(--move-soft);color:inherit;border-radius:3px}
-#q-pic{transition:opacity .18s}"""
+.go{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.with-answer.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}#asked-open{display:block}#asked-pic{aspect-ratio:1200/750;object-fit:contain;object-position:top;background:#fff}
+#versus td{width:25%}#versus .best{font-weight:620}#versus .best::before{content:'';display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--in)}
+@media(max-width:1080px){.with-answer.wide{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#versus td{width:100%}#versus .best::before{content:attr(data-h) ': ';width:auto;height:auto;margin:0;background:none;color:var(--ink-3);font-weight:400;display:inline}}"""
     page(
         "nusabi",
         "NusaBI, my own version of Power BI",

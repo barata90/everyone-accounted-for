@@ -1,3 +1,4 @@
+/// Records that the publisher itself marked as wrong.
 table Errors
 	lineageTag: 90d6c299-7015-583d-8c1f-0b7c85d05031
 
@@ -15,10 +16,12 @@ table Errors
 		formatString: "0.0%"
 		lineageTag: 78ec7e27-0461-5501-ba8c-29297594ead4
 
+	/// Records that the publisher itself marked as wrong.
 	measure 'Wrong records' = SUM(Errors[Wrong records])
 		formatString: "#,0"
 		lineageTag: ac57aaac-4a0c-5870-8a6c-97fdaa8d637c
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -26,18 +29,21 @@ table Errors
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The department that the person works for.
 	column Department
 		dataType: string
 		lineageTag: acbcf911-2d64-5509-a9f4-9bc394c6d210
 		summarizeBy: none
 		sourceColumn: Department
 
+	/// The part of the record that is wrong.
 	column Field
 		dataType: string
 		lineageTag: 75c17bf2-1639-5348-aff3-9f7703f32063
 		summarizeBy: none
 		sourceColumn: Field
 
+	/// Records that the publisher marked as wrong.
 	column 'Wrong records'
 		dataType: int64
 		formatString: 0
@@ -45,6 +51,7 @@ table Errors
 		summarizeBy: none
 		sourceColumn: Wrong records
 
+	/// Records that the publisher checked for this part.
 	column 'Checked records'
 		dataType: int64
 		formatString: 0

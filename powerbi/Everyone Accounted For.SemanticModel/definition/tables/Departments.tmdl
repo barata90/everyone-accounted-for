@@ -1,6 +1,8 @@
+/// The names of the departments. Every other table points here.
 table Departments
 	lineageTag: d2694343-9ae8-52d9-8152-55cf4b5fd4bd
 
+	/// The short name of the department. Every other table uses it.
 	column Department
 		dataType: string
 		lineageTag: 5007d0e3-8107-5366-b3b5-695b0e8c1e54
@@ -8,6 +10,7 @@ table Departments
 		sourceColumn: Department
 		sortByColumn: 'Department order'
 
+	/// Puts the names beside it in the right order.
 	column 'Department order'
 		dataType: int64
 		isHidden

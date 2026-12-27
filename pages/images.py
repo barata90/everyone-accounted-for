@@ -5,13 +5,19 @@ python -m pages.images http://127.0.0.1:8123
 """
 
 import io
+import json
 import shutil
+import subprocess
 import sys
+import tempfile
+from pathlib import Path
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 from people.paths import SITE
+
+from .nusabi_asked import ASK
 
 OUT = SITE / "img"
 CARD = """<!doctype html><meta charset=utf-8><style>@font-face{font-family:Mona;src:url('/fonts/mona.woff2');font-weight:200 900;font-stretch:75% 125%}
@@ -65,6 +71,82 @@ def dashboard(browser, base: str) -> None:
     page.close()
 
 
+def screens(browser, base: str) -> None:
+    """NusaBI at work, for the list of what job ads ask for. `nusabi-daily.webp` shows the documentation page that dbt writes from the
+    daily project of NusaBI. It is taken by hand: File, Daily refresh in the editor, then the three commands of its README."""
+    page = browser.new_context(viewport={"width": 1200, "height": 750}, device_scale_factor=1.5, accept_downloads=True).new_page()
+
+    def go(address):
+        page.goto("about:blank")
+        page.goto(f"{base}/report{address}")
+        page.wait_for_selector("header")
+        page.add_style_tag(content=".reader-invite { display: none !important }")
+        page.wait_for_timeout(6500)
+
+    for part, name in (("quality", "rules"), ("catalog", "words"), ("lineage", "source"), ("access", "rights"), ("sql", "sql")):
+        go(ASK.removeprefix("/report") if part == "sql" else f"?edit={part}")
+        if part == "catalog":
+            page.get_by_test_id("govern-view").get_by_role("button", name="People who left in 12 months").first.click()
+            page.wait_for_timeout(800)
+        save(page.screenshot(), f"nusabi-{name}.webp", 1200)
+    go("?about")
+    save(page.screenshot(), "nusabi-about.webp", 1200)
+    go("?tour")
+    page.keyboard.press("ArrowRight")
+    page.wait_for_timeout(1500)
+    save(page.screenshot(), "nusabi-tour.webp", 1200)
+    page.set_viewport_size({"width": 1200, "height": 1150})
+    for tab, id_, name in (("why", "y_drive", "why"), ("why", "y_tree", "tree"), ("side", "i_alike", "alike"), ("desk", "k_test", "test")):
+        go(f"#{tab}")
+        box, head = page.locator(f'[data-visual-id="{id_}"]'), page.locator(".reader-head").bounding_box()["height"]
+        box.evaluate(
+            """(e, head) => {
+          e.scrollIntoView({ block: 'start' });
+          let p = e.parentElement;
+          while (p && !(p.scrollHeight > p.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(p).overflowY))) p = p.parentElement;
+          (p ?? document.scrollingElement).scrollTop -= head + 14;
+        }""",
+            head,
+        )
+        page.wait_for_timeout(2500)
+        b = box.bounding_box()
+        save(page.screenshot(clip={"x": 0, "y": b["y"] - 10, "width": 1200, "height": min(1150 - b["y"], b["height"] + 20)}), f"nusabi-{name}.webp", 1200)
+    page.set_viewport_size({"width": 1200, "height": 750})
+    go("#plan")
+    slider = page.locator('[data-visual-id="f_leave"]').get_by_role("slider")
+    slider.focus()
+    for _ in range(10):
+        page.keyboard.press("ArrowLeft")
+    page.wait_for_timeout(2500)
+    save(page.screenshot(), "nusabi-plan.webp", 1200)
+    old = json.loads((SITE / "report" / "data" / "people.nusabi.json").read_text())  # an older version, made up for the picture
+    old["report"]["pages"] = [x for x in old["report"]["pages"] if x["id"] != "plan"]
+    for m in old["model"]["measures"]:
+        if m["id"] == "turnover":
+            m["expression"] = "DIVIDE(SUM(History[Left year]), SUM(History[People]))"
+    old["model"]["govern"]["rules"] = [x | {"days": 90} if x["kind"] == "fresh" else x for x in old["model"]["govern"]["rules"]]
+    old["savedAt"] = "2026-11-30T09:00:00Z"
+    go("?edit")
+    page.get_by_role("button", name="File", exact=True).click()
+    with page.expect_file_chooser() as chooser:
+        page.get_by_role("menuitem", name="Compare with another version").click()
+    chooser.value.set_files({"name": "Everyone Accounted For, November.nusabi.json", "mimeType": "application/json", "buffer": json.dumps(old).encode()})
+    page.wait_for_timeout(3500)
+    save(page.screenshot(), "nusabi-compare.webp", 1200)
+    go("#turnover")
+    page.get_by_role("button", name="Download", exact=True).click()
+    page.wait_for_timeout(500)
+    save(page.screenshot(), "nusabi-menu.webp", 1200)
+    with page.expect_download(timeout=120_000) as got:
+        page.get_by_role("menuitem", name="PowerPoint, this page").click()
+    with tempfile.TemporaryDirectory() as d:
+        got.value.save_as(f"{d}/page.pptx")
+        subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", d, f"{d}/page.pptx"], check=True, capture_output=True)
+        subprocess.run(["pdftoppm", "-png", "-r", "110", "-f", "3", "-l", "3", f"{d}/page.pdf", f"{d}/slide"], check=True)
+        save(next(Path(d).glob("slide*.png")).read_bytes(), "nusabi-slide.webp", 1200)
+    page.close()
+
+
 def site(browser, base: str) -> None:
     page = browser.new_context(viewport={"width": 1280, "height": 1000}, device_scale_factor=1.5).new_page()
     page.goto(f"{base}/check#202609/ARAF")
@@ -97,8 +179,10 @@ def main(base: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"), args=["--no-sandbox"])
-        for step in (card, dashboard, site):
-            step(browser, base)
+        wanted = sys.argv[2:]
+        for step in (card, dashboard, screens, site):
+            if not wanted or step.__name__ in wanted:
+                step(browser, base)
         browser.close()
 
 

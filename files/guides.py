@@ -20,14 +20,16 @@ def user_guide():
     p.table(["Page of the dashboard", "The question it answers"], [
         ("Summary", "How many people are we, and how did that change?"), ("Does it add up?", "Why is this month different from last month?"), ("Data quality", "Can I trust the number?"),
         ("Joined and left", "How many people come and go, and why do they leave?"), ("Who works here", "How old are we, how long do we stay, and how many people does a manager lead?"), ("Pay", "What is typical pay in each grade, and what is it worth after price increases?"),
-        ("Talent and succession", "Who can retire soon, and which jobs depend on older staff?"), ("Compared with others", "Is our turnover high or low compared with other industries?"), ("Question desk", "How quickly are requests answered?"),
+        ("Talent and succession", "Who can retire soon, and which jobs depend on older staff?"),
+        ("Why people quit", "Which groups quit most often, and how many new people stay?"), ("Side by side", "Which departments have the same pattern?"), ("What if?", "How many people will we be if more stay or more join?"),
+        ("Compared with others", "Is our turnover high or low compared with other industries?"), ("Question desk", "How quickly are requests answered?"),
     ], [5.4, WIDTH - 5.4], first_bold=True)  # fmt: skip
 
     p.h1("2. Five things to try", new_page=True)
     p.h2("Find the headcount of last month")
     p.steps(
         [
-            "Open the dashboard. The first page is called Summary.",
+            "Open the dashboard. The first page is called Summary. If you are here for the first time, press Walk me through it.",
             "Read the first line. It names the number of people and how many joined and left.",
             "Look for a note under the number. If there is one, read it before you use the number.",
         ]

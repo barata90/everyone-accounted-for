@@ -1,0 +1,40 @@
+/// People who started in one month and how many of them are still in later files.
+table Starters
+	lineageTag: 33276e93-860e-5b1a-a4c4-1cf129897394
+
+	/// People from this start month who are still in the file.
+	measure 'People still here' = SUM(Starters[People])
+		formatString: "#,0"
+		lineageTag: 8b0ffc44-66a5-51af-8144-810b1fabe115
+
+	/// The month in which the people started.
+	column 'Start month'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 0e2035c4-aae3-5938-9375-0c5d76944482
+		summarizeBy: none
+		sourceColumn: Start month
+
+	/// The month, written as its first day.
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 4a3fc81c-8956-5d2f-9d79-73eea7dd5fd8
+		summarizeBy: none
+		sourceColumn: Month
+
+	/// How many of them are in the file of this month.
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ef6ecd6-df39-5a9f-a49d-3a9fb6956948
+		summarizeBy: none
+		sourceColumn: People
+
+	partition Starters = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "starters.parquet"]))
+				in
+				    Source

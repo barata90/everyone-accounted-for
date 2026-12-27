@@ -4,10 +4,10 @@
   "position": {
     "x": 12,
     "y": 892,
-    "z": 7000,
+    "z": 8000,
     "width": 696,
-    "height": 906,
-    "tabOrder": 7000
+    "height": 940,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -171,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F7FC1'"
+                      "Value": "'#2B1840'"
                     }
                   }
                 }
@@ -253,51 +253,13 @@
           }
         }
       ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Click a department to filter this page.'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6E6179'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'People by department. Click a department to filter this page.'"
+                  "Value": "'People by department'"
                 }
               }
             }

@@ -4,10 +4,10 @@
   "position": {
     "x": 12,
     "y": 314,
-    "z": 5000,
+    "z": 6000,
     "width": 1404,
     "height": 396,
-    "tabOrder": 5000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "lineChart",
@@ -171,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F7FC1'"
+                      "Value": "'#2B1840'"
                     }
                   }
                 }

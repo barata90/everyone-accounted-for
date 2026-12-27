@@ -1,3 +1,4 @@
+/// Average pay by department, and how many records show it.
 table Averages
 	lineageTag: e8977d56-0e7d-51be-8108-4af718b0f6b3
 
@@ -16,6 +17,12 @@ table Averages
 		formatString: "0%"
 		lineageTag: 91a9b9be-5b18-5bbf-9683-f94cf79782ab
 
+	/// Average of the records that show pay.
+	measure 'Average pay today' = CALCULATE(DIVIDE(SUM(Averages[Pay amount]), SUM(Averages[Paid people])), Months[Month name] = "Oct 2026")
+		formatString: """$""#,0"
+		lineageTag: 0686c578-38e6-5ecc-800f-28c940cbd0fd
+
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -23,12 +30,14 @@ table Averages
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The department that the person works for.
 	column Department
 		dataType: string
 		lineageTag: 8394315a-fe22-569a-8ff4-d2f9b570bc5d
 		summarizeBy: none
 		sourceColumn: Department
 
+	/// Number of people. Groups of fewer than ten are put together or left out.
 	column People
 		dataType: int64
 		formatString: 0
@@ -36,6 +45,7 @@ table Averages
 		summarizeBy: none
 		sourceColumn: People
 
+	/// People whose record shows pay.
 	column 'Paid people'
 		dataType: int64
 		formatString: 0
@@ -43,6 +53,7 @@ table Averages
 		summarizeBy: none
 		sourceColumn: Paid people
 
+	/// The pay of these people, added up.
 	column 'Pay amount'
 		dataType: double
 		lineageTag: 04660520-edd1-5346-b217-77c2e9e3d905

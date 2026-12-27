@@ -1,3 +1,4 @@
+/// Hiring and leaving in all industries, from the Bureau of Labor Statistics.
 table Outside
 	lineageTag: c3f6abaa-5a02-52f4-a335-6fb3f3a1a2c1
 
@@ -15,14 +16,17 @@ table Outside
 		formatString: "0.0%"
 		lineageTag: 01658a26-6984-5920-bc57-0bb431ae6487
 
+	/// People who left a job in a month for any reason, as a share of all jobs.
 	measure 'Left in a month' = AVERAGE(Outside[Left rate])
 		formatString: "0.0%"
 		lineageTag: 391c7736-5d8f-54e0-9491-bdceb3061d7c
 
+	/// People who were hired in a month, as a share of all jobs.
 	measure 'Hired in a month' = AVERAGE(Outside[Hired rate])
 		formatString: "0.0%"
 		lineageTag: 7385f1b0-8b85-53ad-b321-9e7b1501d42e
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -30,24 +34,28 @@ table Outside
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The industry, as the Bureau of Labor Statistics names it.
 	column Industry
 		dataType: string
 		lineageTag: 32ff49b3-25a7-53aa-9573-3151ffa122da
 		summarizeBy: none
 		sourceColumn: Industry
 
+	/// People hired in the month, as a share of all jobs.
 	column 'Hired rate'
 		dataType: double
 		lineageTag: 698f9a88-c4b2-50e1-84db-c2f378aeda52
 		summarizeBy: none
 		sourceColumn: Hired rate
 
+	/// People who quit in the month, as a share of all jobs.
 	column 'Quit rate'
 		dataType: double
 		lineageTag: 3aad1a64-314f-5335-b09f-1a0966575c75
 		summarizeBy: none
 		sourceColumn: Quit rate
 
+	/// People who left for any reason, as a share of all jobs.
 	column 'Left rate'
 		dataType: double
 		lineageTag: 3cdb35ab-c04f-5417-9ba8-8398969f8c26

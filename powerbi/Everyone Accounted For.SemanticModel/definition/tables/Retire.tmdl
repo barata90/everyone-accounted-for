@@ -1,17 +1,35 @@
+/// Permanent staff who can retire, counted by the publisher.
 table Retire
 	lineageTag: dd0fe298-89ae-5f43-83c2-95c045ea55d3
+
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'Heading, in words (Talent and succession)' =
+			FORMAT([Can retire today], "0%") & " can retire today, " & FORMAT([Can retire within five years], "0%") & " within five years"
+		lineageTag: e31398ae-7738-53d3-a9fe-8a985fcc5418
 
 	/// Permanent staff who meet the age and service rules for retirement. The publisher counts them.
 	measure 'Can retire' = DIVIDE(SUM(Retire[Eligible people]), SUM(Retire[Permanent people]))
 		formatString: "0.0%"
 		lineageTag: 7d370e6b-58f7-590c-8527-b14342f91249
 
+	/// Permanent staff who can retire now, as a share of all permanent staff.
+	measure 'Can retire today' = CALCULATE([Can retire], Retire[When] = "Now")
+		formatString: "0%"
+		lineageTag: 4f14cab6-eb25-5331-9767-c656def2e71f
+
+	/// Permanent staff who can retire within five years, as a share of all permanent staff.
+	measure 'Can retire within five years' = CALCULATE([Can retire], Retire[When] = "Within 5 years")
+		formatString: "0%"
+		lineageTag: 1f1e3c3e-ab0e-512c-a036-7ce8c28d29b1
+
+	/// The department that the person works for.
 	column Department
 		dataType: string
 		lineageTag: 8c2189fc-dd31-5f2d-87f6-f70a76b6221c
 		summarizeBy: none
 		sourceColumn: Department
 
+	/// Now, or within one, two, five or ten years.
 	column When
 		dataType: string
 		lineageTag: 51b47eab-c732-529d-a656-efbea65ba438
@@ -19,6 +37,7 @@ table Retire
 		sourceColumn: When
 		sortByColumn: 'When order'
 
+	/// Puts the names beside it in the right order.
 	column 'When order'
 		dataType: int64
 		isHidden
@@ -27,6 +46,7 @@ table Retire
 		summarizeBy: none
 		sourceColumn: When order
 
+	/// All permanent staff of the department.
 	column 'Permanent people'
 		dataType: int64
 		formatString: 0
@@ -34,6 +54,7 @@ table Retire
 		summarizeBy: none
 		sourceColumn: Permanent people
 
+	/// Permanent staff who meet the rules for retirement by then.
 	column 'Eligible people'
 		dataType: int64
 		formatString: 0

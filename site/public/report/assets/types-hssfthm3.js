@@ -1,0 +1,1 @@
+var e=[`selectColumns`,`removeColumns`,`renameColumns`,`changeType`,`filterRows`,`sortRows`,`removeDuplicates`,`removeRows`,`replaceValues`,`fill`,`splitColumn`,`mergeColumns`,`formatText`,`addColumn`,`groupBy`,`merge`,`append`,`pivot`,`unpivot`,`transpose`,`promoteHeaders`];function t(e){return e.kind===`merge`?[e.tableId]:e.kind===`append`?e.tableIds:[]}export{t as n,e as t};

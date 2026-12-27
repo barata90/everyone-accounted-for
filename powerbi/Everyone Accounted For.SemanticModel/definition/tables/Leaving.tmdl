@@ -1,10 +1,13 @@
+/// Leaving records by reason, department and month.
 table Leaving
 	lineageTag: 62a89bc6-b9f9-5121-81b3-e4408ea26306
 
+	/// Leaving records with this reason.
 	measure Leavers = SUM(Leaving[People])
 		formatString: "#,0"
 		lineageTag: ffece7c9-65a2-52df-b819-73ac35ecee51
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -12,12 +15,14 @@ table Leaving
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The department that the person works for.
 	column Department
 		dataType: string
 		lineageTag: 3c171901-ef9c-5379-b12d-0588c12171a0
 		summarizeBy: none
 		sourceColumn: Department
 
+	/// The reason on the leaving record.
 	column Why
 		dataType: string
 		lineageTag: ed165f20-3eaa-55e2-8978-afba794aa512
@@ -25,6 +30,7 @@ table Leaving
 		sourceColumn: Why
 		sortByColumn: 'Why order'
 
+	/// Number of people. Groups of fewer than ten are put together or left out.
 	column People
 		dataType: int64
 		formatString: 0
@@ -32,6 +38,7 @@ table Leaving
 		summarizeBy: none
 		sourceColumn: People
 
+	/// Puts the names beside it in the right order.
 	column 'Why order'
 		dataType: int64
 		isHidden

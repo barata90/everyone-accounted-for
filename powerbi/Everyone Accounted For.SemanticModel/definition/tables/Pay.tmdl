@@ -1,3 +1,4 @@
+/// Pay in the main pay table, by grade.
 table Pay
 	lineageTag: 62c7815c-9954-5e54-b15f-1da74843971d
 
@@ -24,14 +25,17 @@ table Pay
 		formatString: """$""#,0"
 		lineageTag: bc635c7e-f919-5d42-aa39-fbf43492de15
 
+	/// The pay that one in ten people of this grade does not reach.
 	measure 'One in ten earns less than' = IF([People with pay shown, by grade] >= 10, AVERAGE(Pay[Low amount]))
 		formatString: """$""#,0"
 		lineageTag: 18acfbc4-94fb-5112-add7-08a3fecd93ad
 
+	/// The pay that one in ten people of this grade earns or passes.
 	measure 'One in ten earns more than' = IF([People with pay shown, by grade] >= 10, AVERAGE(Pay[High amount]))
 		formatString: """$""#,0"
 		lineageTag: a90c4232-4884-55af-9aa1-361701e4d114
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -39,6 +43,7 @@ table Pay
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The step in the main pay table of the government.
 	column Grade
 		dataType: string
 		lineageTag: ef59474f-c46b-5df9-8917-105a38527f8e
@@ -46,6 +51,7 @@ table Pay
 		sourceColumn: Grade
 		sortByColumn: 'Grade order'
 
+	/// Puts the names beside it in the right order.
 	column 'Grade order'
 		dataType: int64
 		isHidden
@@ -54,6 +60,7 @@ table Pay
 		summarizeBy: none
 		sourceColumn: Grade order
 
+	/// People whose record shows pay.
 	column 'Paid people'
 		dataType: int64
 		formatString: 0
@@ -61,24 +68,28 @@ table Pay
 		summarizeBy: none
 		sourceColumn: Paid people
 
+	/// Half of the people earn more, half earn less.
 	column 'Typical amount'
 		dataType: double
 		lineageTag: 5f9f9583-69de-5d77-a1fb-6f4f6b803755
 		summarizeBy: none
 		sourceColumn: Typical amount
 
+	/// One in ten people earns less.
 	column 'Low amount'
 		dataType: double
 		lineageTag: 9cc4cf44-c921-54c9-8808-4c9f6c2e266f
 		summarizeBy: none
 		sourceColumn: Low amount
 
+	/// One in ten people earns more.
 	column 'High amount'
 		dataType: double
 		lineageTag: 574e0daa-38bc-5e7c-b6e9-18d018372dd2
 		summarizeBy: none
 		sourceColumn: High amount
 
+	/// Raises the pay of an earlier year to the prices of today, by the consumer price index.
 	column 'Price factor'
 		dataType: double
 		lineageTag: 6c9c7786-d2c7-50e0-b569-1b9761699fe8

@@ -1,0 +1,154 @@
+/// People with regular hours and how many of them quit in twelve months, by six facts.
+table Quits
+	lineageTag: 44bf9514-1a71-5640-9f4d-1af6b760022f
+
+	/// People with regular hours who quit in twelve months. Retirement, dismissal and moves to another agency are not counted.
+	measure 'People who quit' = SUM(Quits[Quit people])
+		formatString: "#,0"
+		lineageTag: 29d17558-2857-5c94-a475-13856b980993
+
+	/// Average of twelve month ends. Seasonal work and work on call are left out.
+	measure 'People with regular hours' = SUM(Quits[People])
+		formatString: "#,0"
+		lineageTag: f7fcc710-32c2-587b-9e8d-91536bab7627
+
+	/// People who quit in twelve months, as a share of all people with regular hours.
+	measure 'Share who quit in twelve months' = DIVIDE([People who quit], [People with regular hours])
+		formatString: "0.0%"
+		lineageTag: 6ec3eedb-745c-5b77-aa28-7bfea5b61036
+
+	/// People with less than one year of service.
+	measure 'Share who quit in the first year' = CALCULATE([Share who quit in twelve months], Quits[Service] = "Under 1 year")
+		formatString: "0.0%"
+		lineageTag: 177ff20e-aef5-5b96-b968-011474c1509c
+
+	/// People with one year of service or more.
+	measure 'Share who quit after the first year' = CALCULATE([Share who quit in twelve months], Quits[Service] <> "Under 1 year")
+		formatString: "0.0%"
+		lineageTag: e89196ce-8275-50d3-b1e0-39fdd0d23e05
+
+	/// Age in groups.
+	column Age
+		dataType: string
+		lineageTag: 675955c7-1b9c-5599-a88a-1d754a77826d
+		summarizeBy: none
+		sourceColumn: Age
+		sortByColumn: 'Age order'
+
+	/// Puts the names beside it in the right order.
+	column 'Age order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 06a0ecd9-365b-5b4c-a3ce-1977e0ad55da
+		summarizeBy: none
+		sourceColumn: Age order
+
+	/// Years of service in groups.
+	column Service
+		dataType: string
+		lineageTag: 86626f1a-ebd6-5020-95bd-35a00d098c03
+		summarizeBy: none
+		sourceColumn: Service
+		sortByColumn: 'Service order'
+
+	/// Puts the names beside it in the right order.
+	column 'Service order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f8a81ce-39aa-5a37-9006-0f786e67e99b
+		summarizeBy: none
+		sourceColumn: Service order
+
+	/// Highest education in groups.
+	column Education
+		dataType: string
+		lineageTag: 59a0e590-ee32-57e0-b811-3658d80b0ab0
+		summarizeBy: none
+		sourceColumn: Education
+		sortByColumn: 'Education order'
+
+	/// Puts the names beside it in the right order.
+	column 'Education order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6973591b-8b05-5847-87b2-5407c7048270
+		summarizeBy: none
+		sourceColumn: Education order
+
+	/// Manager, team leader or staff.
+	column Role
+		dataType: string
+		lineageTag: fe75f7e8-60af-59ba-8803-7ba1e2860e92
+		summarizeBy: none
+		sourceColumn: Role
+		sortByColumn: 'Role order'
+
+	/// Puts the names beside it in the right order.
+	column 'Role order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b93aa1c-f2cd-582f-9ff9-51fd001fad89
+		summarizeBy: none
+		sourceColumn: Role order
+
+	/// Professional, administrative, technical or clerical work, trades and crafts, or security.
+	column 'Kind of work'
+		dataType: string
+		lineageTag: 079ce020-a5c1-558f-b5f6-36858bb9fd8a
+		summarizeBy: none
+		sourceColumn: Kind of work
+		sortByColumn: 'Kind of work order'
+
+	/// Puts the names beside it in the right order.
+	column 'Kind of work order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d60b073-1832-5962-8dac-ecf62be6962f
+		summarizeBy: none
+		sourceColumn: Kind of work order
+
+	/// Full time or part time.
+	column Hours
+		dataType: string
+		lineageTag: 4d454ea4-948e-5191-a5ee-d9235e034dca
+		summarizeBy: none
+		sourceColumn: Hours
+		sortByColumn: 'Hours order'
+
+	/// Puts the names beside it in the right order.
+	column 'Hours order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8b847fa1-9145-5f9e-8fc4-d369a53122f6
+		summarizeBy: none
+		sourceColumn: Hours order
+
+	/// Average of twelve month ends. Seasonal work and work on call are left out.
+	column People
+		dataType: int64
+		formatString: 0
+		lineageTag: 26b3ea6c-5c5f-5b1a-80a8-24968ec597cc
+		summarizeBy: none
+		sourceColumn: People
+
+	/// How many of them quit in the twelve months.
+	column 'Quit people'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0da63dd0-3fda-58e2-9155-e6c434db400b
+		summarizeBy: none
+		sourceColumn: Quit people
+
+	partition Quits = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "quits.parquet"]))
+				in
+				    Source

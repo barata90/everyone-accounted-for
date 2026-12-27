@@ -1,6 +1,8 @@
+/// Every reason why a headcount can change, what it means and what to do about it.
 table Reasons
 	lineageTag: 0fac6be8-3a57-5a16-bca7-87d771735804
 
+	/// Why a headcount can change.
 	column Reason
 		dataType: string
 		lineageTag: da19e26d-c2c0-597c-b5f2-11a7cff6159e
@@ -8,6 +10,7 @@ table Reasons
 		sourceColumn: Reason
 		sortByColumn: 'Reason order'
 
+	/// Puts the names beside it in the right order.
 	column 'Reason order'
 		dataType: int64
 		isHidden
@@ -16,6 +19,7 @@ table Reasons
 		summarizeBy: none
 		sourceColumn: Reason order
 
+	/// The group that the reason belongs to.
 	column Kind
 		dataType: string
 		lineageTag: a0b5af93-1c6d-52e3-bc4c-35d21e54a5a1
@@ -23,6 +27,7 @@ table Reasons
 		sourceColumn: Kind
 		sortByColumn: 'Kind order'
 
+	/// Puts the names beside it in the right order.
 	column 'Kind order'
 		dataType: int64
 		isHidden
@@ -31,12 +36,14 @@ table Reasons
 		summarizeBy: none
 		sourceColumn: Kind order
 
+	/// What the reason means, in one sentence.
 	column Meaning
 		dataType: string
 		lineageTag: d7924b51-ae70-5f7e-8cb6-2e11eddea617
 		summarizeBy: none
 		sourceColumn: Meaning
 
+	/// The next step when many people have this reason.
 	column 'What to do'
 		dataType: string
 		lineageTag: 435c1485-0dda-5340-a716-5d9e2bfb5980

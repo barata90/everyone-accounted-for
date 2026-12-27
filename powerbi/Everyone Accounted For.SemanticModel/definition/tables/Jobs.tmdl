@@ -1,3 +1,4 @@
+/// People by job, with typical pay and the share aged 60 or more.
 table Jobs
 	lineageTag: 6c32b0b1-7c6e-5bdf-9a4a-b4274ab82605
 
@@ -7,25 +8,30 @@ table Jobs
 			VAR best = TOPN(1, items, [@v], DESC)
 			VAR name = CONCATENATEX(best, Jobs[Job], " and ")
 			VAR total = [People in this job]
-			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the people in this job. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " jobs.")
+			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the people. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " jobs.")
 		lineageTag: 658b5059-80fa-5474-af92-33836cc74990
 
+	/// People in this job in the latest month.
 	measure 'People in this job' = CALCULATE(SUM(Jobs[People]), Months[Month name] = "Oct 2026")
 		formatString: "#,0"
 		lineageTag: f800a299-4ff9-534b-adde-1080776a1d0e
 
+	/// People in this job ten years before.
 	measure 'Ten years before' = CALCULATE(SUM(Jobs[People]), Months[Month name] = "Oct 2016")
 		formatString: "#,0"
 		lineageTag: bd56a17b-597d-5caf-b2e3-b248e208aa01
 
+	/// People aged 60 or more in this job, as a share of everybody in it.
 	measure 'Share aged 60 or more' = DIVIDE(CALCULATE(SUM(Jobs[People aged 60 or more]), Months[Month name] = "Oct 2026"), [People in this job])
 		formatString: "0%"
 		lineageTag: d01dee7b-1ece-5c47-9c77-bcc11692de5f
 
+	/// Half of the people in this job earn more, half earn less.
 	measure 'Typical pay in this job' = IF([People in this job] >= 10, CALCULATE(AVERAGE(Jobs[Typical amount]), Months[Month name] = "Oct 2026"))
 		formatString: """$""#,0"
 		lineageTag: 7eb22e5e-fa6c-5f8a-9058-07d48552d3b7
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -33,18 +39,21 @@ table Jobs
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The name of the job.
 	column Job
 		dataType: string
 		lineageTag: 025c0f10-a239-5c6e-a018-6544e812ff3a
 		summarizeBy: none
 		sourceColumn: Job
 
+	/// The group of jobs that it belongs to.
 	column 'Job family'
 		dataType: string
 		lineageTag: d862d71f-7c70-5308-8bc9-b2733e3e39a2
 		summarizeBy: none
 		sourceColumn: Job family
 
+	/// Number of people. Groups of fewer than ten are put together or left out.
 	column People
 		dataType: int64
 		formatString: 0
@@ -52,12 +61,14 @@ table Jobs
 		summarizeBy: none
 		sourceColumn: People
 
+	/// Half of the people in this job earn more, half earn less. Empty when fewer than 30 records show pay.
 	column 'Typical amount'
 		dataType: double
 		lineageTag: 7f5c3457-7d62-5ac2-842f-646e1e29fd02
 		summarizeBy: none
 		sourceColumn: Typical amount
 
+	/// People in this job who are 60 or older. Empty means fewer than ten.
 	column 'People aged 60 or more'
 		dataType: double
 		lineageTag: 1278e4da-5042-5a19-8ca3-4ef753447012

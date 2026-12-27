@@ -1,3 +1,4 @@
+/// People, joining records and leaving records of every department since 2011.
 table History
 	lineageTag: 07f52a55-fd65-5a2f-b2fc-31f9946e93c4
 
@@ -10,6 +11,16 @@ table History
 			RETURN IF(ISBLANK(total), "Nothing is left with this selection.", name & " holds " & FORMAT(DIVIDE(MAXX(best, [@v]), total), "0%") & " of the people who left in 12 months. In total " & FORMAT(total, "#,0") & ", over " & COUNTROWS(items) & " departments.")
 		lineageTag: 68abe38d-1d84-58cb-ada1-cda7c75fdffc
 
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'Heading, in words (Summary)' =
+			FORMAT([People today], "#,0") & " people. In twelve months " & FORMAT([People who left in 12 months], "#,0") & " left and " & FORMAT([People who joined in 12 months], "#,0") & " joined."
+		lineageTag: 9c165c74-919d-5176-8b9c-e2ec327d269a
+
+	/// Writes the main point in words, from the numbers that are on the page.
+	measure 'Heading, in words (Joined and left)' =
+			"Turnover is " & FORMAT([Turnover in 12 months], "0.0%") & " in twelve months"
+		lineageTag: 516a4b2c-ba6f-50bf-8d68-e42fda064103
+
 	/// Employees in the file on the last day of the last month you chose.
 	measure People = CALCULATE(SUM(History[People]), LASTDATE(Months[Month]))
 		formatString: "#,0"
@@ -20,14 +31,17 @@ table History
 		formatString: "#,0"
 		lineageTag: d0974318-9c61-5650-acac-08cdf4c71d62
 
+	/// Employees twelve months earlier.
 	measure 'People a year before' = CALCULATE(SUM(History[People]), Months[Month name] = "Oct 2025")
 		formatString: "#,0"
 		lineageTag: 79307097-8080-5437-8a3e-b00b550d69a0
 
+	/// People today, minus people a year before.
 	measure 'Change in a year' = [People today] - [People a year before]
 		formatString: "#,0"
 		lineageTag: ece27513-d61a-5c46-a1d0-1b96ab0b2f29
 
+	/// The change in a year, as a share of the people a year before.
 	measure 'Change in a year, in percent' = DIVIDE([Change in a year], [People a year before])
 		formatString: "0.0%"
 		lineageTag: b9f7505e-6f72-5801-909d-f523d2bebc83
@@ -52,18 +66,77 @@ table History
 		formatString: "0.0%"
 		lineageTag: 1c216a1c-4c94-59f7-8dcc-a75caab3e54b
 
+	/// People who left in the last twelve months, divided by the average number of people.
 	measure 'Turnover in 12 months' = CALCULATE(DIVIDE(SUM(History[Left year]), SUM(History[Average year])), Months[Month name] = "Oct 2026")
 		formatString: "0.0%"
 		lineageTag: 0584e4e8-0738-53bd-803a-57945558253a
 
+	/// Joining records of the last twelve months.
 	measure 'People who joined in 12 months' = CALCULATE(SUM(History[Joined year]), Months[Month name] = "Oct 2026")
 		formatString: "#,0"
 		lineageTag: 0d4a8556-d6ae-51e2-9166-88d5f43a86e2
 
+	/// Leaving records of the last twelve months. Moves to another agency count as leaving.
 	measure 'People who left in 12 months' = CALCULATE(SUM(History[Left year]), Months[Month name] = "Oct 2026")
 		formatString: "#,0"
 		lineageTag: e12eb7a8-c357-545e-9e9a-be5a1c69b75a
 
+	/// People who joined in the last twelve months, divided by the average number of people.
+	measure 'Hiring in 12 months' = CALCULATE(DIVIDE(SUM(History[Joined year]), SUM(History[Average year])), Months[Month name] = "Oct 2026")
+		formatString: "0.0%"
+		lineageTag: 4d6ab51a-6cc2-5147-8751-637b7e8a72f3
+
+	/// Set by the slider. Zero means that as many people leave as in the last twelve months.
+	measure 'Change in people leaving' = 0
+		formatString: "0%"
+		lineageTag: 4312aca3-5e86-5327-9684-c712401d88fc
+
+	/// Set by the slider. Zero means that as many people join as in the last twelve months.
+	measure 'Change in hiring' = 0
+		formatString: "0%"
+		lineageTag: 93bff028-23d8-5529-a6c9-bc24f9b09c52
+
+	/// Set by the slider. How long a job stays empty after somebody left.
+	measure 'Months until a job is filled' = 3
+		formatString: "#,0"
+		lineageTag: 322a69ba-40ed-50b7-b200-41647496e65c
+
+	/// Set by the slider. It covers the search, the training and the slower first months.
+	measure 'Cost of replacing one person, as a share of a year of pay' = 0.5
+		formatString: "0%"
+		lineageTag: 7aa6a290-ae89-5612-82ec-19f3a1a57b21
+
+	/// People who left in the last twelve months, changed by the slider.
+	measure 'People who leave in the plan' = [People who left in 12 months] * (1 + [Change in people leaving])
+		formatString: "#,0"
+		lineageTag: 9793fd7e-6c37-515f-93f3-e0dbb464893c
+
+	/// People who joined in the last twelve months, changed by the slider.
+	measure 'People who join in the plan' = [People who joined in 12 months] * (1 + [Change in hiring])
+		formatString: "#,0"
+		lineageTag: 85a649ba-a8d9-5d47-87f9-81b3b86cecee
+
+	/// People today, plus the people who join, minus the people who leave.
+	measure 'People in a year' = [People today] + [People who join in the plan] - [People who leave in the plan]
+		formatString: "#,0"
+		lineageTag: a8965a05-1517-5651-be28-0fac207a7237
+
+	/// People in a year, minus people today.
+	measure 'Change against today' = [People in a year] - [People today]
+		formatString: "#,0"
+		lineageTag: 6a8a677e-bbba-5870-9c1d-dfe19f9f078e
+
+	/// People who leave in a year, times the months until the job is filled, divided by twelve.
+	measure 'Jobs that wait for a new person' = [People who leave in the plan] * [Months until a job is filled] / 12
+		formatString: "#,0"
+		lineageTag: 1248b0f9-1942-562d-8ca1-ae4863925893
+
+	/// Every person who leaves, times a share of a year of average pay. The share is an assumption that you choose.
+	measure 'Cost of replacing people in a year' = [People who leave in the plan] * [Cost of replacing one person, as a share of a year of pay] * [Average pay today]
+		formatString: """$""#,0.0,,""M"""
+		lineageTag: 6314f953-661f-557d-9ab4-454393edda6e
+
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -71,12 +144,14 @@ table History
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The department that the person works for.
 	column Department
 		dataType: string
 		lineageTag: 26fd20c3-ddcc-5345-ae48-114cf60d04ed
 		summarizeBy: none
 		sourceColumn: Department
 
+	/// Number of people. Groups of fewer than ten are put together or left out.
 	column People
 		dataType: int64
 		formatString: 0
@@ -84,6 +159,7 @@ table History
 		summarizeBy: none
 		sourceColumn: People
 
+	/// Joining records of the month.
 	column 'Joined people'
 		dataType: int64
 		formatString: 0
@@ -91,6 +167,7 @@ table History
 		summarizeBy: none
 		sourceColumn: Joined people
 
+	/// Leaving records of the month.
 	column 'Left people'
 		dataType: int64
 		formatString: 0
@@ -98,18 +175,21 @@ table History
 		summarizeBy: none
 		sourceColumn: Left people
 
+	/// Joining records of the last twelve months.
 	column 'Joined year'
 		dataType: double
 		lineageTag: f7bd7d65-ba13-50e9-bfaf-6dd2eb36797d
 		summarizeBy: none
 		sourceColumn: Joined year
 
+	/// Leaving records of the last twelve months.
 	column 'Left year'
 		dataType: double
 		lineageTag: 6ea81150-e25d-5a6d-90ba-48e76af26b0a
 		summarizeBy: none
 		sourceColumn: Left year
 
+	/// The average number of people in the last twelve months.
 	column 'Average year'
 		dataType: double
 		lineageTag: 98bb021e-9349-5d2a-b1b6-ac3ccb2b4216

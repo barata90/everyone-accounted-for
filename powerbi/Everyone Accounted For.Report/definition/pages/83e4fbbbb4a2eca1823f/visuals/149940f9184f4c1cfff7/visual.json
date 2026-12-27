@@ -4,10 +4,10 @@
   "position": {
     "x": 12,
     "y": 280,
-    "z": 2000,
+    "z": 3000,
     "width": 1404,
     "height": 396,
-    "tabOrder": 2000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "lineChart",

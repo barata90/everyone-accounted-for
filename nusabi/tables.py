@@ -12,6 +12,7 @@ import pandas as pd
 from people.names import ORDER, OTHERS, department, nice
 from people.pack import families
 from people.paths import DATA, RAW, ROOT, SMALLEST, WORK
+from people.quits import by_facts, starters
 from people.source import label
 
 FIRST_UNIT_MONTH = "202311"  # units and reasons: the last three years
@@ -291,6 +292,15 @@ class Tables:
         f["Department"], f["Field"] = f.agency.map(department), f.field.map(lambda x: x.replace("_", " ").capitalize())
         out = f.groupby(["Month", "Department", "Field"], as_index=False)[["e", "r"]].sum()
         return out.rename(columns={"e": "Wrong records", "r": "Checked records"})
+
+    def quits(self) -> pd.DataFrame:
+        """Everybody with regular hours by six facts about them, and how many of them quit in the last twelve months."""
+        return by_facts(self.recent[-1])
+
+    def starters(self) -> pd.DataFrame:
+        """People who started in one month, and how many of them are still in the file later."""
+        f = starters(self.recent[-1])
+        return pd.DataFrame({"Start month": f.start.map(day), "Month": f.month.map(day), "People": f.people.astype(int)})
 
     def checks(self) -> pd.DataFrame:
         found = json.loads((DATA / "checks.json").read_text())["months"]

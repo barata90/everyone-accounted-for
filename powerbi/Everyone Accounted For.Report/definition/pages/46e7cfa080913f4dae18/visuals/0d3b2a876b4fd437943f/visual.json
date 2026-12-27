@@ -3,7 +3,7 @@
   "name": "0d3b2a876b4fd437943f",
   "position": {
     "x": 12,
-    "y": 756,
+    "y": 790,
     "z": 7000,
     "width": 1404,
     "height": 158,
@@ -41,6 +41,13 @@
               "expr": {
                 "Literal": {
                   "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },

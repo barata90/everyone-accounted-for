@@ -4,10 +4,10 @@
   "position": {
     "x": 12,
     "y": 926,
-    "z": 3000,
+    "z": 4000,
     "width": 1404,
     "height": 396,
-    "tabOrder": 3000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -171,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F7FC1'"
+                      "Value": "'#2B1840'"
                     }
                   }
                 }

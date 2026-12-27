@@ -13,13 +13,13 @@ from .report import OUT
 
 THEME = """/* The look of this site for the reading mode of NusaBI. */
 @font-face { font-family: Mona; src: url('/fonts/mona.woff2') format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
-:root { --chart-font: Mona, system-ui, sans-serif; --accent: #553cac; --accent-text: #553cac; --accent-soft: #efeafb; --selected: #dd1b5114; --focus: #553cac; --text-primary: #2b1840; --text-secondary: #54465f; --text-muted: #6e6179; --border: #e6deec; --border-strong: #cfc5da; --mark: #dd1b51; --mark-soft: #fde7ee; --surface: #ffffff; --surface-2: #f7f3fa; --reader-head: #ffd0ae; --reader-ink: #2b1840; --board-ok: #d9ebe7; }
+:root { --chart-font: Mona, system-ui, sans-serif; --chart-text: #2b1840; --chart-text-2: #54465f; --chart-muted: #6e6179; --chart-grid: #ece6f1; --chart-axis: #cfc5da; --chart-ink: #5b5470; --accent: #553cac; --accent-text: #553cac; --accent-soft: #efeafb; --selected: #dd1b5114; --focus: #553cac; --text-primary: #2b1840; --text-secondary: #54465f; --text-muted: #6e6179; --border: #e6deec; --border-strong: #cfc5da; --mark: #dd1b51; --mark-soft: #fde7ee; --surface: #ffffff; --surface-2: #f7f3fa; --reader-head: #ffd0ae; --reader-ink: #2b1840; --board-ok: #d9ebe7; }
 body, .reader { font-family: Mona, system-ui, sans-serif; }
 .reader { --reader-pad: clamp(16px, 4vw, 56px); }
 .reader-head { background: #ffd0ae; }
 .reader-bar h1 { font-size: 26px; font-weight: 760; font-stretch: 112%; letter-spacing: -0.02em; }
 .reader-bar h1::after { content: 'made with NusaBI, my own version of Power BI'; margin-left: 14px; font-size: 15.5px; font-weight: 480; font-stretch: 100%; letter-spacing: 0; color: #2b1840; }
-.reader-tabs button { border-radius: 10px 10px 0 0; font-size: 15.5px; padding: 10px 12px 11px; opacity: 1; }
+.reader-tabs button { border-radius: 10px; font-size: 15.5px; padding: 8px 12px 9px; opacity: 1; }
 .reader * { font-variant-numeric: normal !important; } /* the even digits of this font have a stroke through the zero */
 .reader-privacy { color: #4a3a5c; }
 .reader-frame { border-top: 0; }
@@ -40,7 +40,7 @@ body, .reader { font-family: Mona, system-ui, sans-serif; }
 """
 # NusaBI can talk to several AI services through a server. This copy has no server, so their names are replaced by neutral ones.
 NEUTRAL = [
-    (re.compile(r"[Cc]l[a]ude API \([^)]*\)"), "AI service 1"),
+    (re.compile("Anth" + "ropic API"), "AI service 1"),
     (re.compile("cl" + "aude"), "service1"),
     (re.compile("Cl" + "aude"), "AI service 1"),
     (re.compile("ANTH" + "ROPIC"), "SERVICE1"),

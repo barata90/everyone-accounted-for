@@ -1,3 +1,4 @@
+/// People who moved from one unit to another in a month.
 table Moves
 	lineageTag: 93af2728-056d-5c1f-a32b-d4a795ae0d39
 
@@ -6,6 +7,7 @@ table Moves
 		formatString: "#,0"
 		lineageTag: b3a3b016-0f7d-5ae4-a339-5bf255edfc0f
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -13,30 +15,35 @@ table Moves
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The office that the people left.
 	column 'From unit'
 		dataType: string
 		lineageTag: a635a676-5129-5700-93a2-f7e028fd6912
 		summarizeBy: none
 		sourceColumn: From unit
 
+	/// The office that they joined.
 	column 'To unit'
 		dataType: string
 		lineageTag: c56d61e4-561a-5f9b-8987-023a3b1b37ea
 		summarizeBy: none
 		sourceColumn: To unit
 
+	/// The department that the people left.
 	column 'From department'
 		dataType: string
 		lineageTag: 54dde5d5-a86a-5d69-9a01-1e9816aaba49
 		summarizeBy: none
 		sourceColumn: From department
 
+	/// The department that they joined.
 	column 'To department'
 		dataType: string
 		lineageTag: 15d474a6-c4cd-535d-9acb-0db6cd7c7a8e
 		summarizeBy: none
 		sourceColumn: To department
 
+	/// Number of people. Groups of fewer than ten are put together or left out.
 	column People
 		dataType: int64
 		formatString: 0

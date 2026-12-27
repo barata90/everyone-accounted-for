@@ -1,3 +1,4 @@
+/// People at the start, every change with its reason, and people at the end, for every unit and month.
 table Balance
 	lineageTag: 601e2395-510f-5055-8193-11741073d6fb
 
@@ -15,22 +16,27 @@ table Balance
 		formatString: "#,0"
 		lineageTag: 7f6962c9-3836-5816-b505-18c3c2c2c71e
 
+	/// Headcount at the end of the month before.
 	measure 'People at the start' = CALCULATE([People in the balance], Reasons[Kind] = "Headcount")
 		formatString: "#,0"
 		lineageTag: 7e6e63e9-2301-5767-966f-b19552171c69
 
+	/// Headcount at the end of the month. It is the start plus every reason.
 	measure 'People at the end' = [People in the balance]
 		formatString: "#,0"
 		lineageTag: 91dac886-f3b7-564d-bce7-f20309f331f9
 
+	/// People with a joining record that fits the month.
 	measure Joined = CALCULATE([People in the balance], Reasons[Kind] = "Joined") + 0
 		formatString: "#,0"
 		lineageTag: 200facdb-b80f-54e0-b56d-53731f8c7a29
 
+	/// People with a leaving record that fits the month.
 	measure Left = 0 - CALCULATE([People in the balance], Reasons[Kind] = "Left")
 		formatString: "#,0"
 		lineageTag: af5fb71c-f8ae-5d32-8797-add0ad48dbbb
 
+	/// People who came from another unit, minus people who went to one.
 	measure 'Moved between units' = CALCULATE([People in the balance], Reasons[Kind] = "Moved") + 0
 		formatString: "#,0"
 		lineageTag: 62e5b9c6-0134-54fc-a035-2095ffcfc42e
@@ -40,14 +46,17 @@ table Balance
 		formatString: "#,0"
 		lineageTag: 2aa0ba03-fc3f-5345-b392-e4caab288fba
 
+	/// People without a reason, as a share of the people at the start.
 	measure 'Not explained, in percent' = DIVIDE([Not explained], [People at the start])
 		formatString: "0.0%"
 		lineageTag: c81eb9f9-7c4f-557c-b438-55117c4ce39d
 
+	/// How many people this reason adds or takes away.
 	measure 'People for this reason' = SUM(Balance[People])
 		formatString: "#,0"
 		lineageTag: 847c1651-591a-5c88-9376-81f9c5457eb3
 
+	/// The month, written as its first day.
 	column Month
 		dataType: dateTime
 		formatString: d mmm yyyy
@@ -55,18 +64,21 @@ table Balance
 		summarizeBy: none
 		sourceColumn: Month
 
+	/// The code of the office inside the department. A person keeps it in every file.
 	column 'Unit code'
 		dataType: string
 		lineageTag: aacb8a47-84a2-55bc-b142-310c740cceb4
 		summarizeBy: none
 		sourceColumn: Unit code
 
+	/// The one reason that every counted person has.
 	column Reason
 		dataType: string
 		lineageTag: 0fba8db4-1735-5351-9402-d43d2abcae2f
 		summarizeBy: none
 		sourceColumn: Reason
 
+	/// People with this reason. A minus means that they are gone.
 	column People
 		dataType: int64
 		formatString: 0
