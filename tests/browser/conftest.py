@@ -41,7 +41,7 @@ def visit(chrome, base):
     """Opens a page and fails at the end if anything went wrong behind the scenes: an error, a blocked script or a missing file."""
     opened = []
 
-    def go(path, width=1440, height=1000, **more):
+    def go(path, width=1440, height=1000, before=None, **more):
         phone = width < 600
         context = chrome.new_context(
             viewport={"width": width, "height": height}, device_scale_factor=2 if phone else 1, is_mobile=phone, has_touch=phone, accept_downloads=True, **more
@@ -52,13 +52,15 @@ def visit(chrome, base):
         page.on("pageerror", lambda e: page.trouble.append(f"error: {e}"))
         page.on("console", lambda m: page.trouble.append(f"console: {m.text[:300]}") if m.type == "error" else None)
         page.on("response", lambda r: page.trouble.append(f"{r.status}: {r.url}") if r.status >= 400 else None)
+        if before:
+            before(page)
         page.goto(base + path)
         opened.append((context, page))
         return page
 
     yield go
     for context, page in opened:
-        trouble = [t for t in page.trouble if not getattr(page, "expected", None) or page.expected not in t]
+        trouble = [t for t in page.trouble if not any(x in t for x in getattr(page, "expected", ()))]
         context.close()
         assert not trouble, trouble
 

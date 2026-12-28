@@ -9,6 +9,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from pages.shell import URL
+
 from .report import OUT
 
 THEME = """/* The look of this site for the reading mode of NusaBI. */
@@ -38,6 +40,18 @@ body, .reader { font-family: Mona, system-ui, sans-serif; }
 [data-testid='open-assistant'] { display: none; } /* the assistant needs a server, and this copy has none */
 @media (max-width: 760px) { .reader-bar h1::after { display: block; margin: 4px 0 0; } .reader [data-testid='visual-card'] .\\\\@container > :first-child { font-size: 29px; } }
 """
+TITLE = "Everyone Accounted For, live dashboard in NusaBI"
+SAYS = "Twelve pages about the real records of two million employees. Click any bar, point or row, and NusaBI writes the explanation."
+ABOUT = f"""<meta name="description" content="{SAYS}" />
+    <meta property="og:title" content="{TITLE}" /><meta property="og:description" content="{SAYS}" /><meta property="og:image" content="{URL}/img/card.png" /><meta property="og:url" content="{URL}/report" /><meta name="twitter:card" content="summary_large_image" />"""
+# What a visitor sees until NusaBI runs: the head of the dashboard, just as NusaBI draws it, and a line that something is on its way.
+START = """<div id="root">
+      <div id="start" class="reader flex h-full flex-col">
+        <header class="reader-head shrink-0"><div class="reader-bar"><h1>Everyone Accounted For</h1><div class="reader-tools"></div></div></header>
+        <main class="min-w-0 flex-1"><div class="reader-wait" role="status"><p><b>Preparing the report</b></p><progress aria-label="Preparing the report"></progress></div></main>
+      </div>
+    </div>
+  </body>"""
 # NusaBI can talk to several AI services through a server. This copy has no server, so their names are replaced by neutral ones.
 NEUTRAL = [
     (re.compile("Anth" + "ropic API"), "AI service 1"),
@@ -57,11 +71,14 @@ def main(dist: Path) -> None:
             new = a.sub(b, new)
         if new != old:
             f.write_text(new)
-    shutil.copy(dist / "favicon.svg", OUT / "favicon.svg")
+    for f in ("favicon.svg", "start.js"):
+        shutil.copy(dist / f, OUT / f)
     (OUT / "theme.css").write_text(THEME.replace("\\\\@", "\\@"))
     page = (dist / "index.html").read_text().replace('lang="id"', 'lang="en"')
     start, end = page.index("<title>"), page.index("</title>") + len("</title>")
-    page = page[:start] + "<title>Everyone Accounted For, live dashboard in NusaBI</title>" + page[end:]
+    page = page[:start] + f"<title>{TITLE}</title>" + page[end:]
+    page = re.sub(r'<meta name="description" content="[^"]*" />', ABOUT, page, count=1)
+    page = page[: page.index('<div id="root">')] + START + page[page.index("</body>") + len("</body>") :]
     extra = '  <link rel="stylesheet" href="/report/theme.css" />\n    <link rel="preload" as="fetch" crossorigin href="/report/publish.json" />\n    <link rel="preload" as="fetch" crossorigin href="/report/data/people.nusabi.json" />\n  </head>'
     (OUT / "index.html").write_text(page.replace("</head>", extra, 1))
 

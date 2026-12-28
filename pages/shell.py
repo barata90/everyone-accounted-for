@@ -97,6 +97,7 @@ def page(file, title, description, body, current="", scripts=(), peach=False, st
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:image" content="{URL}/img/card.png"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script src="/arrive.js"></script>
 <link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">{f"<style>{style}</style>" if style else ""}{modules}<script type="module" src="/js/menu.js"></script>
 </head>

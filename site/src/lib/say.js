@@ -1,4 +1,5 @@
 // Words for numbers. Every sentence that the pages write by themselves goes through here.
+import { again, get } from './again.js';
 import { words } from './touch.js';
 
 const f0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -25,7 +26,7 @@ export const $$ = (q, from = document) => [...from.querySelectorAll(q)];
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kept = new Map();
 export const json = (url) => {
-  if (!kept.has(url)) kept.set(url, fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${url}: ${r.status}`)))).catch((e) => { kept.delete(url); throw e; }));
+  if (!kept.has(url)) kept.set(url, again(async () => (await get(url)).json()).catch((e) => { kept.delete(url); throw e; }));
   return kept.get(url);
 };
 /** Notes on this device only. A private window may refuse, and then nothing is kept. */
