@@ -428,7 +428,7 @@ def test_the_server_for_a_team_is_shown_step_by_step(visit):
         explained(page, "#team-said", lambda i=i: steps.nth(i).click())
         until(page, "document.querySelector('#team-pic').complete && document.querySelector('#team-pic').naturalWidth > 1000")
         assert len(page.get_attribute("#team-pic", "alt")) > 25
-    assert "12 of these 18" in page.inner_text("#compared")
+    assert "13 of these 19" in page.inner_text("#compared")
 
 
 def test_a_card_only_claims_to_be_calculated_when_it_is(visit):

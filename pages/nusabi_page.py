@@ -98,9 +98,9 @@ def write():
 
 <section class="soft" id="compared"><div class="wrap"><h2>Next to Power BI and Tableau</h2><p style="margin:10px 0 22px;max-width:78ch">For {ahead} of these {
         len(COMPARED)
-    } needs I would choose NusaBI, and for {len(COMPARED) - ahead - same} a paid tool. In {
+    } needs I would choose NusaBI, and for {len(COMPARED) - ahead - same} a paid tool. In the other {
         {1: "one", 2: "two", 3: "three"}[same]
-    } all three are equally good. My choice is in bold. Prices are for one person, in US dollars, from the official pages on {READ}.</p>
+    }, all are equally good. My choice is in bold. Prices are for one person, in US dollars, from the official pages on {READ}.</p>
 <div class="with-answer"><div>{
         hint(
             "Click a line.",
@@ -143,6 +143,13 @@ def write():
         QUESTIONS[0]["alt"]
     }" width="1200" height="569"></figure><div class="answer miss" id="q-said" data-fixed data-act="Click a question" aria-live="polite"><h2>&nbsp;</h2></div></div></div></section>
 
+<section class="peach" id="phone"><div class="wrap two"><div><h2>The same report on a phone</h2><p style="margin-top:12px">Nobody prepared a second version of the dashboard. On a small screen NusaBI puts everything in one column, and every chart is as high as its names and numbers need.</p><ul style="margin:14px 0 0 20px"><li>Long names get a second line. Columns with long names are drawn as bars.</li><li>A wide table keeps its first column in place, and its edge fades as long as there are more columns on the right.</li><li>A tap brings the explanation to the bottom of the screen. What you tapped stays visible above it.</li></ul>
+<div class="scan"><img src="/img/open-on-phone.svg" alt="A square that the camera of a phone can read. It opens the dashboard." width="132" height="132" loading="lazy"><p><b>Try it on your phone.</b><br>Point the camera at this square, and the dashboard opens.</p></div></div><a href="/report">{
+        pic("nusabi-phone.webp", "Three screens of the dashboard on a phone: every reason of the month, the explanation after a tap, and the moves between units").replace(
+            'class="shot"', 'class="screens"'
+        )
+    }</a></div></section>
+
 <section class="soft" id="formulas"><div class="wrap"><h2>One formula, two tools</h2><p style="margin:10px 0 22px;max-width:78ch">The dashboard exists twice: in NusaBI and as a Power BI project. Both are written from the same {
         k["tables"]
     } tables and the same formulas, so a change reaches both. {k["pages"]} of the {f["pages"]} pages exist in both tools. The other {
@@ -167,6 +174,8 @@ def write():
     style = """.picks{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.picks button{padding:9px 14px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-weight:560;font-size:16px;text-align:left;cursor:pointer}.picks button:hover{border-color:var(--ink)}.picks [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 pre.wrapped{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1.5px solid var(--line-2);min-height:120px}pre.wrapped mark{background:var(--move-soft);color:inherit;border-radius:3px}
 .go{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.with-answer.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}#asked-open{display:block}#asked-pic{aspect-ratio:1200/750;object-fit:contain;object-position:top;background:#fff}
+.screens{display:block;width:100%;height:auto}@media (min-width:1081px){#phone .two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center}}
+.scan{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;margin-top:26px}.scan img{border-radius:8px}@media (max-width:760px){.scan{display:none}}
 #team-pic{aspect-ratio:1200/750;object-fit:contain;object-position:top;background:#fff}#team .with-answer.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 #versus td{width:25%}#versus .best{font-weight:620}#versus .best::before{content:'';display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--in)}
 @media(min-width:641px){#team td:last-child{width:40%}}@media(max-width:1080px){.with-answer.wide,#team .with-answer.wide{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#versus td{width:100%}#versus .best::before{content:attr(data-h) ': ';width:auto;height:auto;margin:0;background:none;color:var(--ink-3);font-weight:400;display:inline}}"""

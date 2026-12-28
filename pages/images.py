@@ -12,12 +12,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
 from people.paths import SITE
 
 from .nusabi_asked import ASK
+from .shell import URL
 
 OUT = SITE / "img"
 CARD = """<!doctype html><meta charset=utf-8><style>@font-face{font-family:Mona;src:url('/fonts/mona.woff2');font-weight:200 900;font-stretch:75% 125%}
@@ -250,6 +251,49 @@ def site(browser, base: str) -> None:
     page.close()
 
 
+def phone(browser, base: str) -> None:
+    """Three screens of the dashboard on a phone, side by side, and a square that opens the dashboard on the reader's own phone."""
+    page = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True).new_page()
+    page.goto(f"{base}/report#adds")
+    page.locator('[data-visual-id="d_walk"][data-status="ready"]').wait_for(timeout=60_000)
+    page.wait_for_timeout(3000)
+
+    def top(id_):
+        page.locator(f'[data-visual-id="{id_}"]').evaluate(
+            "(e) => { const m = document.getElementById('main'); m.scrollTop += e.getBoundingClientRect().top - m.getBoundingClientRect().top - 70; }"
+        )
+        page.wait_for_timeout(1200)
+
+    shots = []
+    page.add_style_tag(content=".reader-invite { display: none !important }")
+    top("d_walk")
+    shots.append(page.screenshot())
+    row = page.locator('[data-visual-id="d_walk"] svg text').get_by_text("Gone without a leaving record", exact=True).first.bounding_box()
+    page.touchscreen.tap(200, row["y"] + row["height"] / 2)
+    page.wait_for_timeout(2500)
+    shots.append(page.screenshot())
+    page.get_by_role("button", name="Clear selection").first.click()
+    page.wait_for_timeout(1500)
+    top("d_flow")
+    shots.append(page.screenshot())
+    page.close()
+    screens = [Image.open(io.BytesIO(x)).convert("RGB") for x in shots]
+    (w, h), gap, edge = screens[0].size, 60, 4
+    whole = Image.new("RGB", (3 * w + 2 * gap + 2 * edge, h + 2 * edge), "#ffd0ae")
+    draw, round_ = ImageDraw.Draw(whole), Image.new("L", (w, h), 0)
+    ImageDraw.Draw(round_).rounded_rectangle((0, 0, w - 1, h - 1), 52, fill=255)
+    for i, im in enumerate(screens):
+        x = edge + i * (w + gap)
+        draw.rounded_rectangle((x - edge, 0, x + w + edge - 1, h + 2 * edge - 1), 56, fill="#2b1840")
+        whole.paste(im, (x, edge), round_)
+    out = io.BytesIO()
+    whole.save(out, "PNG")
+    save(out.getvalue(), "nusabi-phone.webp", 1600)
+    import segno
+
+    segno.make(f"{URL}/report", error="m").save(OUT / "open-on-phone.svg", dark="#2b1840", light="#ffffff", border=3, xmldecl=False, svgns=True, scale=4)
+
+
 def card(browser, base: str) -> None:
     page = browser.new_context(viewport={"width": 1200, "height": 630}).new_page()
     page.goto(base)
@@ -266,7 +310,7 @@ def main(base: str) -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"), args=["--no-sandbox"])
         wanted = sys.argv[2:]
-        for step in (card, dashboard, screens, site, team):
+        for step in (card, dashboard, screens, phone, site, team):
             if step.__name__ in wanted or (not wanted and step is not team):
                 step(browser, base)
         browser.close()

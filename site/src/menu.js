@@ -1,4 +1,7 @@
 import './lib/hint.js';
+import { words } from './lib/touch.js';
+
+words(document.body);
 
 const top = document.querySelector('.top');
 const button = top.querySelector('.menu');

@@ -1,4 +1,6 @@
 // Words for numbers. Every sentence that the pages write by themselves goes through here.
+import { words } from './touch.js';
+
 const f0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const f1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 export const n = (v) => f0.format(v);
@@ -48,6 +50,7 @@ export function answer(box, { kind = 'out', title, lines = [], todo = '', how = 
   told.set(box, performance.now());
   box.className = `answer ${kind}`;
   box.innerHTML = `<p class="auto">${TURN}<span>${fixed ? 'Explanation' : 'Automatic explanation'}</span><span class="state">${now ? 'Just changed' : 'Try a click'}</span></p><h2>${esc(title)}</h2>${lines.filter(Boolean).map((l) => (Array.isArray(l) ? `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(l)}</p>`)).join('')}${todo ? `<p class="do">${esc(todo)}</p>` : ''}${how ? `<p class="how">${esc(how)}</p>` : ''}<p class="self">${made} ${esc(act)} ${now ? 'again and it changes again.' : 'and it changes.'}</p>`;
+  words(box);
   if (now && !calm()) { void box.offsetWidth; box.classList.add('told'); }
 }
 export async function copy(text, button) {

@@ -109,6 +109,8 @@ PAGES = {
     "bi_react": ["How charts react to each other in Power BI", BI + "create-reports/service-reports-visual-interactions"],
     "tab_react": ["Filter actions in Tableau", TAB + "pro/desktop/en-us/actions_filter.htm"],
     "tab_mark": ["Marking a part of a chart in Tableau", TAB + "pro/desktop/en-us/actions_sets.htm"],
+    "bi_phone": ["Reports on a phone in Power BI", BI + "create-reports/power-bi-create-mobile-optimized-report-about"],
+    "tab_phone": ["Layouts for phones and tablets in Tableau", TAB + "pro/desktop/en-us/dashboards_dsd_create.htm"],
     "bi_alert": ["Alerts in Power BI", BI + "explore-reports/business-user-set-alerts"],
     "tab_alert": ["Alerts in Tableau", TAB + "server/en-us/data_alerts_admin.htm"],
 }
@@ -131,6 +133,8 @@ COMPARED = [
      "why": ["The night before a meeting somebody always wants another colour or a shorter title. With a real chart this takes a minute."], "from": ["bi_slides", "tab_slides"]},
     {"need": "A file that must not leave the computer", "nusabi": "Opens in the browser and stays there", "bi": "Works in Power BI Desktop, on Windows", "tab": "Works in Tableau Desktop", "best": "nusabi",
      "why": ["In the browser version nothing is sent anywhere. The calculation runs inside the browser."], "from": []},
+    {"need": "A report on a phone or a tablet", "nusabi": "Every report, in the browser. Nobody has to prepare it", "bi": "Somebody prepares a second layout. It shows only in the Power BI app, not in the browser", "tab": "New dashboards get a phone layout by themselves. Somebody adds a layout for tablets", "best": "nusabi",
+     "why": ["A manager often opens a link on the phone, between two meetings. The numbers must be readable there without zooming.", "NusaBI gives every chart the height that its names and numbers need. What it does not have is a way to arrange the phone page by hand. Power BI and Tableau have that."], "from": ["bi_phone", "tab_phone"]},
     {"need": "New data every morning, checked before anybody sees it", "nusabi": "Built in. Bad data is held back, and the last good data stays", "bi": "New data is built in, eight times a day with Pro. The checks are in another product", "tab": "New data is built in. The checks are in the Enterprise edition", "best": "nusabi",
      "why": ["New data is easy. The hard part is the morning on which it is wrong, and nobody notices before the meeting.", "This needs the small server of NusaBI."], "from": ["bi_limits", "bi_rules", "tab_rules"]},
     {"need": "An open page that changes by itself", "nusabi": "Built in, every minute. Nobody has to click", "bi": "Every 30 minutes with Pro, every second with a paid capacity", "tab": "Somebody clicks Refresh, or adds an extension", "best": "nusabi",

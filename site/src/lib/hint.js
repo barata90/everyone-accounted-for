@@ -1,5 +1,7 @@
 // Signs that say what can be clicked. The first click is the hardest one, so the page points at a good place for it,
 // and the button Show me how makes three clicks by itself, one after the other.
+import { words } from './touch.js';
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const HAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 12.6V4.4a1.7 1.7 0 0 1 3.4 0v5.4a1.6 1.6 0 0 1 3.1.4 1.6 1.6 0 0 1 3 .7 1.5 1.5 0 0 1 2.9.6v3.7a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.5-2.7L3.6 14.7a1.7 1.7 0 0 1 2.5-2.2z" fill="#fff" stroke="#2b1840" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 const CLICKABLE = 'button, tr[tabindex], td[tabindex], .hit, input, select, a';
@@ -24,6 +26,7 @@ function beacon(hint) {
   el.className = 'beacon';
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<i></i>${HAND}<b>Click here</b>`;
+  words(el);
   document.body.append(el);
   let last = '';
   const put = () => {
